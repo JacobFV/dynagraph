@@ -923,3 +923,9 @@ has to be written); a final MODEL_V2 §13 update.
 - The integration CPU suite finishes with 253 passed and 10 skipped.
   The subsequent 39 focused V3 and model checks pass with graph-only
   Inkling identity routing. The paper builds.
+- The pinned Inkling forward completed after the historical language
+  run released the lane. Training backward exhausted the fixed 25 GiB
+  process budget during packed expert dequantization. Kept that cap
+  and changed checkpoint recomputation to one independent graph query
+  at a time. The 39 focused checks still pass. The retry and dependent
+  pilot are queued behind the active rule-vs-model diagnostic.
