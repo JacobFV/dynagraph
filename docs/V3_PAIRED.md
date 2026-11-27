@@ -172,3 +172,19 @@ vectors as a diagnostic and compare the single CPU and CUDA assignments using
 the same CPU execution and rollout. Evaluate A3, ties, paired differences and
 realized factual and edited error. Neither training nor the 0.80 threshold
 changes. The diagnostic compares variability due to the assignment itself.
+
+## Rollout refit on physically calibrated initial state, VAL
+
+The supervised state run reduced starting-box velocity MAE from 569 to 8.6
+mm/s. The old rollout was trained with detached, unsupervised velocity
+estimates. Refit its dynamics with the supervised estimator frozen. Use the
+same TRAIN windows and paired interventions, four passes, seed 0, 2,400
+AdamW steps at 3e-4, batch size 256. Use labelled initial position and
+velocity on half the training rows and the frozen actor's physical estimates
+on the rest. Clamp true physical parameters on 50% of factual inputs and
+use the stored edited parameters on the intervention rows, sampled at 50%.
+Keep the existing paired-position loss and chain law losses. Add direct
+interval-force supervision on factual contact edges with weight 0.2. Report
+the first 100 cached VAL cases under the unchanged A1–A4 and A6 criteria
+against both the state-refit arm and the original force-pair parent. True
+initial states and forces are training targets and teacher inputs only.
