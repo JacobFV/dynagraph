@@ -153,6 +153,10 @@ def test_inkling_typed_writes_backpropagate_with_language_adapters_off(store):
     assert any(m.B.grad is not None and m.B.grad.abs().sum() > 0 for m in model.lora)
     assert all(m.mode == "off" for m in model.lora)
     with torch.no_grad():
+        factual = model(b, passes=2, ids=ids)[-1]
+        reassigned = model(b, passes=2, ids=torch.randn_like(ids))[-1]
+        torch.testing.assert_close(factual.ent, reassigned.ent, rtol=0, atol=0)
+        torch.testing.assert_close(factual.edge, reassigned.edge, rtol=0, atol=0)
         torch.testing.assert_close(tm(input_ids=language).last_hidden_state, reference, rtol=0, atol=0)
     checkpoint = model.adapter_state()
     assert checkpoint and all(name.endswith((".A", ".B")) for name in checkpoint if name.startswith("tm."))

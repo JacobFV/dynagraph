@@ -48,6 +48,14 @@ class InklingBeliefStore(LBSI):
         self.tm.eval()
         return self
 
+    def loop(self, batch, passes, ids, *args, **kwargs):
+        # Identity is used by the graph mask for addressing. Numeric entity
+        # assignments must have no effect on the physical estimate.
+        return super().loop(batch, passes, torch.zeros_like(ids), *args, **kwargs)
+
+    def write_future(self, store, batch, ids, *args, **kwargs):
+        return super().write_future(store, batch, torch.zeros_like(ids), *args, **kwargs)
+
     def _adapter_names(self):
         return {name for name, p in self.named_parameters() if p.requires_grad}
 

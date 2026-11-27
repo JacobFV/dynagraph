@@ -971,9 +971,10 @@ def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen
     loss = 0.0
     logs = {}
     boxes = b.ent_type == C.ENT_BOX
+    velocity_weight = 1.0 if model.kind == "arm_i_inkling" else 0.0
     for i, st in enumerate(tmp):
         w = 1.0 if i == len(tmp) - 1 else 0.3
-        stage_loss, l_p = estimator_stage_loss(st, targets, boxes)
+        stage_loss, l_p = estimator_stage_loss(st, targets, boxes, velocity_weight)
         loss = loss + w * stage_loss
     est = tmp[-1].pm().detach()
     tf = (torch.rand(B, 1, 1, device=dv, generator=gen) < tf_prob) & pmask
