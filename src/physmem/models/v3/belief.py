@@ -947,7 +947,8 @@ def estimator_stage_loss(st, targets, box_mask, velocity_weight=0.0):
     return total, param_loss
 
 
-def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen=None, rel=None, late_frac=0.0):
+def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen=None, rel=None, late_frac=0.0,
+               state_tf_prob=0.0, interval_force_weight=0.0):
     """estimator (loop) trained by NLL on parameters + tau0 state (every pass); rollout trained on the final pass with
     sample-form parameter input: TRUE parameters w.p. tf_prob, else the DETACHED loop estimate (v2 recipe). cf =
     (rows mask, true edited params (B,E,3), X_cf, V_cf): those rows use the edited TRUE params and the MuJoCo
@@ -990,6 +991,12 @@ def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen
         if cf is not None:
             cf = (cf[0] & ~rsel,) + tuple(cf[1:])
     st0 = Store(tmp[-1].ent.detach(), tmp[-1].edge.detach())
+    if state_tf_prob > 0:
+        teach = (torch.rand(B, 1, device=dv, generator=gen) < state_tf_prob) & xmask[..., 0]
+        means = st0.means()
+        means[..., NP] = torch.where(teach, xt[..., 0], means[..., NP])
+        means[..., NP + NT] = torch.where(teach, vt[..., 0], means[..., NP + NT])
+        st0 = Store.from_parts(means, st0.lvs(), st0.edge)
     st = model.write_future(st0, b, ids, pm_in, block_edges=blk, cl=[anchor_mask(b)])
     fm = xmask.clone(); fm[..., 0] = False
     l_x = gnll(st.xm(), st.xlv(), X, fm)
@@ -1000,6 +1007,12 @@ def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen
     bce = F.binary_cross_entropy_with_logits(st.cl(), ct, reduction="none")
     l_c = (bce * cm).sum() / cm.sum().clamp(min=1)
     loss = loss + l_x + l_v + 0.5 * l_c
+    if interval_force_weight > 0:
+        force_mask = cm[..., :-1]
+        force_err = F.smooth_l1_loss(st.f(), lab.Fint / F_SC, reduction="none")
+        force_loss = (force_err * force_mask).sum() / force_mask.sum().clamp_min(1)
+        loss = loss + interval_force_weight * force_loss
+        logs["interval_force_loss"] = force_loss.item()
     if model.paired and cf is not None and cf[0].any():
         rows, _, _, _ = cf
         pair_batch = Batch(**{name: value[rows] for name, value in vars(b).items()})

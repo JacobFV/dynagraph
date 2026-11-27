@@ -165,7 +165,16 @@ def train(args):
     va = B.ChainStore(os.path.join(args.data, "val.npz"), dev)
     if args.kind in {"arm_i_paired", "arm_i_inkling"} and (not tr.has_cf or args.cf_frac <= 0 or args.rel_frac != 0):
         raise ValueError("paired training requires TRAIN counterfactuals and positive --cf-frac, with --rel-frac 0")
-    if args.kind == "arm_i_inkling":
+    refit = args.rollout_refit_from is not None
+    if refit:
+        if args.kind != "arm_i_paired":
+            raise ValueError("A frozen estimator rollout refit requires arm_i_paired")
+        model, parent = load(args.rollout_refit_from, dev)
+        if parent["kind"] != args.kind or parent["d"] != args.d or "state_refit" not in parent:
+            raise ValueError("Expected a physically supervised estimator of the same kind and width")
+        model.requires_grad_(False)
+        model.roll.requires_grad_(True)
+    elif args.kind == "arm_i_inkling":
         model = B.build(args.kind, args.d, inkling_path=args.inkling_path, device=dev, seed=args.seed)
     else:
         model = B.build(args.kind, args.d).to(dev)
@@ -173,10 +182,14 @@ def train(args):
     nparam = sum(p.numel() for p in params)
     law_w = 0.0 if args.nolaw else args.law_w
     opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=args.steps + 1, pct_start=0.05)
+    sched = None if refit else torch.optim.lr_scheduler.OneCycleLR(
+        opt, max_lr=args.lr, total_steps=args.steps + 1, pct_start=0.05)
     gen = torch.Generator(device=dev).manual_seed(args.seed)
     rows = tr.rows()
     cfg = {k: v for k, v in vars(args).items() if k != "func"}
+    if refit:
+        with open(args.rollout_refit_from, "rb") as stream:
+            cfg["rollout_refit_parent_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
     cfg_hash = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
     os.makedirs(os.path.join(RESULTS, "checkpoints"), exist_ok=True)
     os.makedirs(os.path.join(RESULTS, "curves"), exist_ok=True)
@@ -189,7 +202,7 @@ def train(args):
         os.replace(path + ".tmp", path)
 
     curve, t0 = [], time.time()
-    for step in range(args.steps + 1):
+    for step in range(int(refit), args.steps + 1):
         idx = torch.randint(0, len(rows), (args.bs,), device=dev, generator=gen)
         drop = {}
         u = float(torch.rand((), generator=gen, device=dev))
@@ -207,14 +220,17 @@ def train(args):
             rel = tr.gather_rel(rows[idx], args.rel_frac, gen) if (tr.has_cf and getattr(tr, "has_rel", False)
                                                                   and args.rel_frac > 0) else None
             loss, logs = B.arm_i_loss(model, b, lab, passes, cf=cf, law_w=law_w, gen=gen, rel=rel,
-                                      late_frac=args.late_frac)
+                                      late_frac=args.late_frac, state_tf_prob=0.5 if refit else 0.0,
+                                      interval_force_weight=0.2 if refit else 0.0)
           else:
             loss, logs = B.total_loss(model, b, lab, passes, law_w=law_w,
                                       cf_frac=0.0 if args.nolaw else args.cf_frac, ds_w=args.ds_w, gen=gen)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         gn = torch.nn.utils.clip_grad_norm_(params, 1.0)
-        opt.step(); sched.step()
+        opt.step()
+        if sched is not None:
+            sched.step()
         if step % args.log_every == 0:
             logs.update(step=step, passes=passes, gnorm=float(gn), elapsed=round(time.time() - t0, 1),
                         peak_gb=round(torch.cuda.max_memory_allocated() / 2 ** 30, 2) if dev.type == "cuda" else 0)
@@ -264,6 +280,7 @@ def main(argv=None):
     t.add_argument("--kind", default="lbs",
                    choices=["lbs", "v1", "dense", "generic", "proj", "arm_i", "arm_i_paired", "arm_i_inkling"])
     t.add_argument("--inkling-path", help="local pinned quantized Inkling snapshot; use the heavy GPU lane")
+    t.add_argument("--rollout-refit-from", help="checkpoint with a supervised state estimator, frozen during training")
     t.add_argument("--nolaw", action="store_true")
     t.add_argument("--law-w", type=float, default=1.0)
     t.add_argument("--cf-frac", type=float, default=0.25)
