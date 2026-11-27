@@ -263,3 +263,17 @@ Relative to the original force-pair model, the paired A3 difference is
 [−2.09, +1.52]. The A3 gate remains unmet for this learned rollout.
 
 [VAL metrics and checkpoint hashes](../results/v3/calibrated_rollout_val.json)
+
+## Matched-mechanism classical diagnostic
+
+Use the same primary test3 simulator cases as the fixed confirmation. Replace
+the learned belief estimates with the pre-existing seed-0 CEM parameter fit
+and its window-start pose projection. Use zero initial velocity, as in the
+classical analytic reference. Send these estimates through the same MuJoCo
+rollout wrapper, normalization, force grid and interventions as the learned
+state estimator. The CEM identification code and its original analytic
+mechanism stay fixed. Report both CEM variants alongside the learned
+estimator, including paired learned-minus-CEM A3 and factual realized errors,
+A1–A4, and the cost of each rollout. This secondary comparison tests the value
+of the learned estimator conditional on the shared rollout. The primary
+confirmation protocol and claim remain as registered above.
