@@ -76,12 +76,17 @@ def load_candidate(args, device):
 
     model, _ = load(args.ckpt, device)
     run = os.path.basename(args.ckpt)[:-3]
-    if args.analytic_rollout:
-        from physmem.models.v3.analytic import AnalyticStoreRollout
+    if args.analytic_rollout or args.simulator_rollout:
         if not isinstance(model, LBSI):
-            raise ValueError("The analytic rollout requires an Arm I checkpoint")
-        model.roll = AnalyticStoreRollout().eval()
-        run += "_hybrid"
+            raise ValueError("An explicit dynamics rollout requires an Arm I checkpoint")
+        if args.analytic_rollout:
+            from physmem.models.v3.analytic import AnalyticStoreRollout
+            model.roll = AnalyticStoreRollout().eval()
+            run += "_hybrid"
+        else:
+            from physmem.models.v3.simulator import SimulatorStoreRollout
+            model.roll = SimulatorStoreRollout().eval()
+            run += "_simulator"
     return model, run
 
 
@@ -118,7 +123,7 @@ def predict(args):
         np.savez(_out(f"{run}_{args.split}_{args.cond}_K{K}.npz"), **out)
         fe = out["final_err"]
         summ = dict(final_err_mm=float(np.nanmean(fe) * 1e3), law=float(np.mean(out["law"])))
-        if not args.analytic_rollout:
+        if not (args.analytic_rollout or args.simulator_rollout):
             summ["final_cov80"] = central_coverage(out["final_z"])
         for j, nm in enumerate(B.P_FIELDS):
             for k in (0, 1, 3):
@@ -564,7 +569,9 @@ def main(argv=None):
     p.add_argument("--ckpt", required=True); p.add_argument("--data", default="data/v3_chain")
     p.add_argument("--split", default="test"); p.add_argument("--cond", default="full")
     p.add_argument("--passes", default="4")
-    p.add_argument("--analytic-rollout", action="store_true")
+    rollout = p.add_mutually_exclusive_group()
+    rollout.add_argument("--analytic-rollout", action="store_true")
+    rollout.add_argument("--simulator-rollout", action="store_true")
     c = sub.add_parser("classical")
     c.add_argument("--data", default="data/v3_chain"); c.add_argument("--split", default="test")
     c.add_argument("--n", type=int, default=None); c.add_argument("--seed", type=int, default=0)
@@ -576,7 +583,9 @@ def main(argv=None):
     q.add_argument("--ckpt", required=True); q.add_argument("--data", default="data/v3_chain")
     q.add_argument("--split", default="test"); q.add_argument("--n", type=int, default=200)
     q.add_argument("--seed", type=int, default=0)
-    q.add_argument("--analytic-rollout", action="store_true")
+    rollout = q.add_mutually_exclusive_group()
+    rollout.add_argument("--analytic-rollout", action="store_true")
+    rollout.add_argument("--simulator-rollout", action="store_true")
     q.add_argument("--exact-edge-removal", action="store_true")
     a = ap.parse_args(argv)
     {"predict": predict, "classical": classical, "causal": causal, "simcf": simcf}[a.cmd](a)

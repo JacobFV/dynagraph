@@ -228,3 +228,21 @@ def test_state_refit_supervises_only_unanchored_box_velocity():
     grad_v = B.Store(grad, store.edge).vm()
     assert grad_v[0, 1, 0] == -0.5
     assert torch.count_nonzero(grad_v) == 1
+
+
+def test_simulator_rollout_uses_requested_force_and_removes_blocked_box(store):
+    from physmem.models.v3.simulator import SimulatorStoreRollout
+    from physmem.v3_chain_eval import repeat_batch, with_action
+
+    r = next(row for row in store.rows(ks=(3,)) if store.L[row[0]] >= 2)
+    b, _ = store.gather(r.unsqueeze(0))
+    query = with_action(repeat_batch(b, 3), [3., 10., 10.], 0.2)
+    state = B.init_store(query)
+    blocked = torch.zeros_like(query.edge_mask)
+    blocked[2, 1] = True
+    sim = SimulatorStoreRollout()
+    x, _, _, _, _, f = sim(state.pm(), state.xm()[..., 0], state.vm()[..., 0], query, None, blocked)
+    assert torch.isfinite(x).all()
+    assert not torch.allclose(x[0, 1], x[1, 1])
+    assert torch.equal(x[2, 2], x[2, 2, :1].expand_as(x[2, 2]))
+    assert not f[2, 1:].any()
