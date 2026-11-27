@@ -224,3 +224,30 @@ support averaging identifiers as a route past the acceptance threshold.
 
 [State-refit metrics](../results/v3/initial_state_refit_val.json) ·
 [Identifier metrics](../results/v3/identity_sensitivity_val.json)
+
+### Simulator-backed VAL gate
+
+The fixed estimator and simulator rollout pass A1 (0.928 own-box sign,
+0.751 correlation, 0.892 other-box sign), A2 (1.000 and 0.941 at the
+intermediate times, 0.919 impulse sign), A3 (0.819, 77/94), and A4
+(−4.72 mm [−7.54, −1.90]). Factual error is 10.06 mm.
+
+## Fresh confirmation of the fixed simulator-backed actor
+
+The candidate is `arm_i_state_refit_s0.pt`, SHA-256
+`e488fc2da5d12d339e78f14cd71e15281e11389129f5b065653b877f8ef58f6d`,
+with the actor-legal simulator rollout in commit `92fad51`. The primary
+test is 200 fresh length 1–3 episodes (seeds 6,000,000–6,000,199).
+The separately reported length-4 test uses seeds 7,000,000–7,000,199.
+Use CPU inference with four passes and entity assignment generator
+seed 777 + episode index. Score the existing force grid, edit magnitude,
+goal generator and A1–A4 thresholds without modification. The known
+mechanism receives only the typed actor estimates and observed geometry.
+Score A6 and A7 separately. The edge test removes downstream boxes
+exactly. A5 is not applicable to the deterministic hybrid. Report A8's
+length-4 versus primary factual prediction error across windows k ≥ 1.
+Run the existing classical estimator and analytic rollout on the same
+200 primary cases, and report its A3, A4 and paired factual error. The
+fixed-checkpoint claim requires all four primary criteria on the new
+primary split. Length-4 generalization and training-seed reproducibility
+are separate claims. This freeze applies to the simulator-backed actor.
