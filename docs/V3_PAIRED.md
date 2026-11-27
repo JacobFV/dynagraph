@@ -188,3 +188,8 @@ interval-force supervision on factual contact edges with weight 0.2. Report
 the first 100 cached VAL cases under the unchanged A1–A4 and A6 criteria
 against both the state-refit arm and the original force-pair parent. True
 initial states and forces are training targets and teacher inputs only.
+
+Run the trained state-refit checkpoint with the existing analytic rollout as
+a separate actor-legal control. Use the unchanged 100 VAL cases and A1–A4
+criteria with fitted parameters and initial state. This isolates compatibility
+with known dynamics after the velocity is supervised.
