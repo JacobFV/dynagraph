@@ -175,6 +175,7 @@ class QuantExperts(nn.Module):
         self.hidden_dim, self.intermediate_dim = native.hidden_dim, native.intermediate_dim
         self.act_fn = native.act_fn
         self.gate_up, self.down = gate_up, down
+        self.checkpoint_fast = False
         self.cached = None
         if cache:
             ar = torch.arange(self.num_experts, device=gate_up.weight.device)
@@ -212,6 +213,13 @@ class QuantExperts(nn.Module):
 
     def forward(self, hidden_states, top_k_index, top_k_weights):
         if QuantExperts.FAST:
+            if self.checkpoint_fast and torch.is_grad_enabled() and hidden_states.requires_grad:
+                from torch.utils.checkpoint import checkpoint
+
+                # Keep the forward router's indices and weights. Replaying the
+                # upstream BF16 activations can select a different set of experts.
+                return checkpoint(self._forward_fast, hidden_states, top_k_index, top_k_weights,
+                                  use_reentrant=False)
             return self._forward_fast(hidden_states, top_k_index, top_k_weights)
         final_hidden_states = torch.zeros_like(hidden_states, dtype=torch.float32)
         with torch.no_grad():
