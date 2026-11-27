@@ -142,3 +142,20 @@ first 100 cached VAL cases and report A1–A4, A6, and paired A3 and factual
 error deltas against the parent. Also report initial box pose and velocity
 absolute errors for both models across those 100 cases. Optimize on TRAIN
 only. The existing ≥0.80 A3 acceptance threshold stays in force.
+
+### Decision-error decomposition results
+
+The best actor-legal cell is analytic dynamics with classical properties
+and tracker initialization (A3 0.787). Holding learned properties fixed, the
+analytic rollout improves from 0.532 with learned initial state to 0.766 with
+tracker positions and zero velocities. Factual error drops from 48.15 to
+8.80 mm. With true properties and initial state the analytic diagnostic
+reaches 0.809, while the learned rollout reaches 0.660. This implicates both
+state estimation and the learned force response. All cells use the same
+actor-sensed geometry and spring map. The learned reference here is 0.734,
+versus 0.670 in the original CUDA run. CPU and CUDA draw different numeric
+entity vectors for the same generator seed, so the comparisons use their
+within-run matched reference. The planner's dependence on those arbitrary
+vectors is itself a reproducibility problem.
+
+[All 18 VAL cells](../results/v3/decision_decomposition_val.json)
