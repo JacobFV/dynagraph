@@ -63,3 +63,29 @@ class SimulatorStoreRollout(nn.Module):
 
         xm, vm = tensor(x / B.X_SC), tensor(v / B.V_SC)
         return xm, vm, torch.zeros_like(xm), torch.zeros_like(vm), tensor(contact), tensor(force / B.F_SC)
+
+
+class SplitEstimatorSimulator(B.LBSI):
+    """Use independently fitted current-state and parameter estimates."""
+
+    def __init__(self, state, parameters):
+        nn.Module.__init__(self)
+        if not all(isinstance(model, B.LBSI) and model.paired for model in (state, parameters)):
+            raise ValueError("Both estimators must use the action-independent loop")
+        self.kind = "split_estimator_simulator"
+        self.paired = True
+        self.state = state
+        self.parameters_estimator = parameters
+        self.roll = SimulatorStoreRollout()
+
+    def loop(self, *args, **kwargs):
+        states, clamps = self.state.loop(*args, **kwargs)
+        properties, _ = self.parameters_estimator.loop(*args, **kwargs)
+        return [
+            B.Store.from_parts(
+                torch.cat([p.pm(), s.means()[..., B.NP:]], dim=-1),
+                torch.cat([p.plv(), s.lvs()[..., B.NP:]], dim=-1),
+                s.edge,
+            )
+            for s, p in zip(states, properties, strict=True)
+        ], clamps

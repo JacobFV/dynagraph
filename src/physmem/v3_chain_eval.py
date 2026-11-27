@@ -76,6 +76,14 @@ def load_candidate(args, device):
 
     model, _ = load(args.ckpt, device)
     run = os.path.basename(args.ckpt)[:-3]
+    parameter_checkpoint = getattr(args, "parameter_checkpoint", None)
+    if parameter_checkpoint:
+        if not args.simulator_rollout:
+            raise ValueError("A separate parameter checkpoint requires the simulator rollout")
+        from physmem.models.v3.simulator import SplitEstimatorSimulator
+        parameters, _ = load(parameter_checkpoint, device)
+        parameter_run = os.path.basename(parameter_checkpoint)[:-3]
+        return SplitEstimatorSimulator(model, parameters).eval(), f"{run}_using_{parameter_run}_simulator"
     if args.analytic_rollout or args.simulator_rollout:
         if not isinstance(model, LBSI):
             raise ValueError("An explicit dynamics rollout requires an Arm I checkpoint")
@@ -631,6 +639,7 @@ def main(argv=None):
     p.add_argument("--ckpt", required=True); p.add_argument("--data", default="data/v3_chain")
     p.add_argument("--split", default="test"); p.add_argument("--cond", default="full")
     p.add_argument("--passes", default="4")
+    p.add_argument("--parameter-checkpoint")
     rollout = p.add_mutually_exclusive_group()
     rollout.add_argument("--analytic-rollout", action="store_true")
     rollout.add_argument("--simulator-rollout", action="store_true")
@@ -645,11 +654,16 @@ def main(argv=None):
     q.add_argument("--ckpt", required=True); q.add_argument("--data", default="data/v3_chain")
     q.add_argument("--split", default="test"); q.add_argument("--n", type=int, default=200)
     q.add_argument("--seed", type=int, default=0)
+    q.add_argument("--parameter-checkpoint")
     rollout = q.add_mutually_exclusive_group()
     rollout.add_argument("--analytic-rollout", action="store_true")
     rollout.add_argument("--simulator-rollout", action="store_true")
     q.add_argument("--exact-edge-removal", action="store_true")
     a = ap.parse_args(argv)
+    if getattr(a, "parameter_checkpoint", None) and (
+        not a.simulator_rollout or a.ckpt in ("classical", "classical_conv", "oracle")
+    ):
+        ap.error("--parameter-checkpoint requires a learned checkpoint and --simulator-rollout")
     {"predict": predict, "classical": classical, "causal": causal, "simcf": simcf}[a.cmd](a)
 
 
