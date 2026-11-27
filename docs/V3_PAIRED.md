@@ -33,3 +33,7 @@ final-position error, and paired A3 and closed-loop differences. A positive
 difference would implicate the learned rollout as a source of decision error.
 This is a hybrid comparator using a learned estimator, so a win would leave
 the learned-dynamics acceptance threshold unchanged.
+
+The pilot launcher uses the existing training counter with optimization at
+step 0 and at each step through 4000, for 4001 optimizer updates. The paired
+causal report uses the same 100 archived VAL simulator cases.

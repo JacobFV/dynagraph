@@ -426,3 +426,54 @@ and 200 of `test2_L4`, K = 4), applied to:
 - It is not evidence that law regularisation alone does it (§0c says it does not).
 - The rollout is a learned network; MuJoCo only produces the training pairs. A failure is reported as such.
 - The Inkling port waits for a VAL pass and the lead's approval.
+
+## §0f. Selected arm on fresh test2 seeds
+
+Arm I2 passes A1, A2 and A4 in all three seeds on the length 1–3 chains. It fails A3 in
+all three, so it fails the registered causal acceptance test. The held-out length-4
+chains give lower action agreement and no significant improvement in realized outcome
+for any seed. These tables report the completed I2 and analytic reference evaluations.
+The remaining frozen learned comparators are tracked separately.
+
+| Run | A1 own-box sign | A3 action sign | A4 paired error difference (mm, 95% CI) |
+|---|---:|---:|---:|
+| I2 seed 0 | 0.881 | 0.647 | −3.12 [−4.82, −1.42] |
+| I2 seed 1 | 0.881 | 0.624 | −3.22 [−4.94, −1.47] |
+| I2 seed 2 | 0.895 | 0.439 | −1.70 [−3.18, −0.29] |
+| Classical | 0.965 | 0.821 | −8.31 [−10.79, −6.02] |
+| Labelled oracle | 0.993 | 0.827 | −9.58 [−11.94, −7.38] |
+
+I2's median own-box edit magnitude is 35–66% of the simulator's. With history,
+seed-averaged final-position error is 21.3 mm versus 11.2 mm for classical
+(paired difference 10.1 mm [9.0, 11.2], 600 episodes). Factual closed-loop
+error is 8.55 mm higher than classical [6.81, 10.26] across 200 paired episodes.
+See [test2](../results/v3/arm_i2_test2.md) and [test2_L4](../results/v3/arm_i2_test2_L4.md).
+
+**Coverage reporting erratum.** The original evaluation counted padded and
+unlabelled entries as uncovered. The report now computes coverage over labelled
+slots and recomputes it from the existing per-row predictions. Simulator runs,
+edit draws, all A1–A4 metrics and their thresholds are unchanged.
+
+### System I engineering path
+
+`arm_i_inkling` uses a graph-masked attention read with an evidence half-life of
+one window. Each entity or relation query has its own short sequence in the
+native Inkling middle layers. After pass 0, native Q/K/V/MLP message gates receive
+messages reconstructed from the current typed state and graph read. A normalized
+precision update writes the proposals before the next pass. This path reruns the
+native middle layers from typed memory at every pass. The learned rollout still
+runs outside the Inkling block and can read only the resulting parameters and
+initial conditions, the candidate command and the graph. Training applies a law
+loss to the rollout of every intermediate estimate.
+
+`AnchorEdit` schedules live sensor, derived, or estimated measurements in the
+contact-chain frame, with a value and uncertainty for each named slot. It supports
+write, replacement and retraction at pass boundaries. A retract clears the anchor
+and exposes the prior learned estimate. Privileged labels stay in the training
+and evaluator API. Checkpoints contain trainable adapters and physical heads.
+System II uses the frozen language path with adapters disabled.
+
+The engineering checks use a tiny Inkling instance and the local pinned quantized
+snapshot via `scripts/v3/inkling_smoke.py`. The pretrained comparison and any
+promotion to the general-model path still require a causal result. The paired
+development protocol is in [V3_PAIRED.md](V3_PAIRED.md).

@@ -4,6 +4,34 @@ Start here if you are new to the project. This page tells you where everything i
 are in [`RESEARCH_LOG.md`](RESEARCH_LOG.md), an append-only dated log of every effort, decision and incident. Per-track
 results are in the track docs linked below.
 
+## Integration worktree
+
+The working branch is `research/dynagraph-integration`. It combines the committed
+V3 model, environment and external-benchmark branches. Frozen environment trees
+remain the source for replaying registered results.
+
+- V3 arm I2 failed the registered action-sign criterion on fresh seeds in all
+  three runs. The motion and outcome checks passed on length 1–3 chains.
+  [Causal results](V3_GENERAL.md#0f-selected-arm-on-fresh-test2-seeds)
+- The Inkling engineering path reads a graph-masked memory, writes named
+  properties each pass and reconstructs the native messages from those writes.
+  It accepts scheduled anchors resolved through calibrated spatial frame and
+  interaction paths. Tests use a small architecture-matched model.
+  [Engineering design](V3_GENERAL.md#system-i-engineering-path)
+- The paired rollout and hybrid diagnostic use VAL data and run in
+  `~/dynagraph_integration` on gb10-direct. Their logs are
+  `logs/paired_val.log` and `logs/analytic_val.log`. The pinned-checkpoint
+  Inkling smoke job queues on the heavy lane behind the existing language
+  evaluation and logs to `logs/inkling_smoke.log`.
+  [Protocol](V3_PAIRED.md)
+- Round 6 S-lot results from the gantry, Panda, and UR5e are in the lot table.
+  The cached estimator and typed model have paired intervals spanning zero in
+  all three cells. Eight frozen envs-r7.1 replays completed for significant
+  typed-versus-ACT comparisons.
+  [Lot results](../results/v2/closed_loop/robot_table_r9lot.md)
+- The original jobs below use their existing experiment trees. Their status is
+  the 27 November handoff snapshot.
+
 ## 1. What the project is
 
 The aim is to show that a looped transformer core (Inkling-2-Mini) can hold an **explicit, editable, typed physical
@@ -25,8 +53,7 @@ README "Abstract" and "Distance to the thesis", and [`V3_GENERAL.md`](V3_GENERAL
 
 ## 3. Branch and track map
 
-Branches are **not merged into main yet**. They diverged from main and touch disjoint areas. Merging is an open
-decision (§7).
+The table records the original track worktrees and their state at handoff.
 
 | track | branch (local worktree) | doc | state |
 |---|---|---|---|

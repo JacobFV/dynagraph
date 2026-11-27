@@ -1327,3 +1327,29 @@ scp 'gb10-direct:dynagraph/results/v2/closed_loop/{robot_table_r9*,v2_r9lot_*}' 
   `il_r9t_*.pt`;
 - VAL: `results/v2_val_r9/`, `results/v2_il/val/`;
 - selection and trust: `results/v2/r9_select_*.txt`, `results/v2/trust_r9_*.json`.
+
+### Round 6 S-lot results collected during integration
+
+Thirty paired lots per completed robot. Values are good-part fractions per lot.
+Intervals are paired 95% bootstrap confidence intervals.
+
+| Robot | Typed lot memory | Classical cached estimate | Always probe | Typed − cached [95% CI] |
+|---|---:|---:|---:|---:|
+| Gantry | 0.67 | 0.69 | 0.82 | −0.01 [−0.04, +0.01] |
+| Panda | 0.19 | 0.21 | 0.19 | −0.02 [−0.07, +0.03] |
+| UR5e | 0.33 | 0.37 | 0.24 | −0.03 [−0.11, +0.06] |
+
+The learned lot memory shows no measured advantage over the cached estimator
+in any completed cell. It trails always-probe on the gantry by 0.15
+[−0.23, −0.06]. See the [full comparison](../results/v2/closed_loop/robot_table_r9lot.md).
+
+### Round 6 paired diagnostic replays
+
+The replay uses the first typed-success/ACT-failure episode in every cell with
+a significant registered P2 result. It reconstructs the frozen task and
+seed, resets both policies on envs-r7.1 and checks that the outcomes match the
+archived rows. The eight MP4s and their metadata are in
+`~/Downloads/dynagraph_gallery/r9-replays/`. Use
+`scripts/v2/r9_replay.py` with the frozen round-6 source overlay and experiment
+artifacts to reproduce them. These replays illustrate the measured comparison
+with this ACT implementation.

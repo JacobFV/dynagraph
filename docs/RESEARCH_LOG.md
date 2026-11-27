@@ -830,3 +830,30 @@ has to be written); a final MODEL_V2 §13 update.
   log is NOT in the commit (the lead commits it).
 - Next: the gb10 chain keeps running (pipelines 4-6 + gpu_share; see INKLING_SYS12.md §s). When it finishes: collect
   with the §s commands, update §c3/§c4, add §c6 (exploratory). Those land in a follow-up commit.
+
+## 2026-11-27 — Research integration and causal follow-up
+
+- Integrated the committed V3 model, environment and external tracks on
+  `research/dynagraph-integration`; the inherited jobs and frozen trees remain
+  isolated. New development jobs use `~/dynagraph_integration`.
+- Collected the selected I2 arm's full fresh-seed result. It passes A1, A2 and
+  A4 per seed on length 1–3 chains, with A3 at 0.647, 0.624 and 0.439. The
+  classical reference reaches 0.821. Added the per-seed and paired results to
+  `results/v3/` and updated the paper. Corrected labelled-slot coverage in the
+  reporting scripts without retraining or rerunning the frozen tests.
+- Registered and started VAL development for a paired trajectory-difference
+  loss. The estimator receives historical commands and the rollout receives
+  candidate commands. Registered the analytic-rollout diagnostic to hold the
+  current estimate fixed and isolate the dynamics component.
+- Implemented the experimental Inkling typed loop with native Q/K/V/MLP
+  messages rebuilt from the named state, recency-weighted graph reads, and
+  scheduled live anchors. Actor belief queries resolve typed relation paths
+  and calibrated SE(3) frame chains before projection into the contact-chain
+  model. Tiny Inkling checks exercise adapter gradients and exact language
+  isolation. The real checkpoint smoke job waits on the shared heavy lane.
+- Completed eight same-seed Round 6 typed-versus-ACT replays, one per
+  significant P2 cell, using frozen envs-r7.1. Collected the gantry, Panda and
+  UR5e S-lot results. Fixed an integration regression where Panda's calibrated
+  70 N default increased actuator drive enough to eject the light test block.
+  The integrated default restores the previous drive at 48.4 N. Frozen
+  stations and archived results retain their recorded configuration.

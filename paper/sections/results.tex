@@ -367,7 +367,7 @@ was measured on the defective arm: success and damage were measured as reported,
 % Source: docs/ENVS.md (envs-r7.1 section) and docs/MODEL_V2.md sec. 13e erratum.
 
 % ---------------------------------------------------------------------------
-\subsection{Pending work}
+\subsection{Round 6 and the Inkling comparison}
 \label{sec:res-pending}
 
 \paragraph{Round 6: outside baselines on repaired skills.}
@@ -433,46 +433,49 @@ imitation baseline that fails millimetre-level placement, not as evidence agains
 compute, typed versus generic memory gives one significant win (budget-matched \fm{fixture_place} UR5e, $+0.20$)
 and one significant loss (full-data \fm{bin_clearing} UR5e, $-0.13$). In the lot secondary on the gantry, the
 learned lot memory (0.67 good parts per lot) is matched by a classical estimator that probes once and caches the
-lot estimate (0.69), and both fall below always-probe \pta{} (0.82). \pending{lot secondary on UR5e, Panda and
-Gen3; still running.}
-
-\pending{Round 6: ACT validation-grid selection (chunk length, vision, KL weight, steps, ensembling weight).}
-
-\pending{Round 6: typed vs.\ generic vs.\ no-memory in both data regimes, with parameter counts and GPU-hours;
-cycle-time comparisons.}
+lot estimate (0.69), and both fall below always-probe \pta{} (0.82). The Panda and UR5e comparisons also
+show no significant difference between learned lot memory and the cached estimator. The paired differences
+are $-0.02$\,\ci{-0.07}{+0.03} for Panda and $-0.03$\,\ci{-0.11}{+0.06} for UR5e. Each comparison uses 30 lots.
+\pending{Gen3 lot secondary.}
 
 \paragraph{\sysI/\sysII{} closed loop.}
-The comparison is pre-registered. It has three cells (lots of \fm{bin_clearing} on UR5e,
-\fm{pouch_transfer} on UR5e, and lots of \fm{bin_clearing} on the held-out Gen3), with $n = 30$ paired tasks
-on a fresh seed range, and six comparisons
-(C1--C6) between the native variant (\sysII{} routing, pretrained-core \sysI), the delegated variant
-(\sysII{} routing, world-model ensemble as \sysI), a scripted-routing variant, the world model alone, and
-\pta. The stated predictions are that the native variant will not beat the world model alone (it saw about 6\%
-of its training samples and is a single model) and that \sysII{} will mostly agree with the scripted skill
-choice. A null is the expected outcome and will be reported as such.
+The pre-registered comparison uses 30 paired tasks per cell on envs-r6. The primary score is the
+good-part fraction for bin clearing and the success rate for pouch transfer. No \sysI/\sysII{} arm
+beats the world-model planner or \pta. On UR5e pouch transfer the native arm loses to the world-model
+planner by $-0.27$\,\ci{-0.43}{-0.13}, and delegation loses by $-0.17$\,\ci{-0.30}{-0.03}.
+Both use the same probe rule, which rarely calls a probe. The native system never probes.
 
 \begin{table}[!htbp]
   \centering\small
-  \caption{\sysI/\sysII{} closed-loop comparison. \pending{all cells; no test episode had been reported at
-  the time of writing}}
+  \caption{Pre-registered \sysI/\sysII{} outcomes. Gen3 uses the model with the base--shoulder
+  self-collision defect, subsequently repaired in envs-r7.1.}
   \label{tab:sys12}
   \begin{tabular}{@{}l c c c c c c@{}}
     \toprule
-    cell & C1 & C2 & C3 & C4 & C5 & C6 \\
+    cell & nominal & \pta & world model & native & scripted route & delegated \\
     \midrule
-    \fm{bin_clearing} lots, UR5e            & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    \fm{pouch_transfer}, UR5e               & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    \fm{bin_clearing} lots, Gen3 (held out) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \fm{bin_clearing}, UR5e & 0.16 & 0.30 & 0.21 & 0.18 & 0.20 & 0.23 \\
+    \fm{pouch_transfer}, UR5e & 0.20 & 0.57 & 0.57 & 0.30 & 0.30 & 0.40 \\
+    \fm{bin_clearing}, Gen3 & 0.12 & 0.22 & 0.22 & 0.21 & 0.20 & 0.30 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\pending{\sysI{} offline prediction quality for the gated arm and its controls (ungated adapters,
-shuffled-weight core, compact transformer, sample-matched world model).}
+\paragraph{Offline prediction and language.}
+Across 16 station families, gated pretrained \sysI{} achieves 0.844 success AUC and 0.730
+damage AUC versus 0.840 and 0.717 for its random-init control (one training seed).
+On held-out Gen3, full-data world-model damage AUC is 0.778 and gated pretrained \sysI{}
+has 0.707. Base WikiText-2 perplexity is 8.337 over 24,576 tokens and remains 8.337 with the
+gated adapters installed in \sysII{} mode. With ungated LoRA it rises to 52.8.
+Language-mode logits are bit-identical to the base checkpoint with the gate off.
 
-\pending{Language retention: measured language-task performance of the adapted model in \sysII{} mode and
-under the ungated control. By design \sysII{} runs with adapters off; the measured evaluation is not yet in.}
-
-\pending{Per-decision latency of \sysII{} and \sysI{} in closed loop.}
-
-\pending{Re-evaluation of held-out-robot (Gen3) cells on the repaired robot model.}
+\subsection{Causal edits in contact chains}
+The first explicit per-pass belief store achieves 0.52 own-box sign agreement when a typed
+property is edited. The follow-up uses interventional training data and a learned rollout
+that reads the named estimates and current position and velocity. The fresh test uses 200
+causal episodes. On chains of lengths 1--3, all three I2 seeds pass the registered motion,
+intermediate-state and realized-outcome checks. Action-sign agreement is 0.647, 0.624 and
+0.439 against the 0.80 threshold. The classical estimator reaches 0.821. With history,
+the learned variant's seed-averaged final-position error is 21.3\,mm versus 11.2\,mm
+for classical over 600 episodes. On held-out length-4 chains no I2 seed achieves a
+significant realized-outcome gain from the edit.

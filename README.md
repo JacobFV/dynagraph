@@ -41,30 +41,18 @@ domains are in progress ([`docs/V3_GENERAL.md`](docs/V3_GENERAL.md)).
 
 ## Distance to the thesis (honest status)
 
-- **Not yet built:** a recurrent loop whose *intermediate* states are named physical beliefs. Today the Inkling
-  loop refines hidden vectors, and the readout reuses the typed estimates made before the loop
-  (`src/physmem/models/inkling.py:494`). The physics losses constrain only final predictions.
-- **Not yet shown:**
-  - that pretraining helps (pretrained ≈ random-init core);
-  - that more loop passes help (1/2/4/8 passes made no difference);
-  - that interventions on a named property propagate through belief, action and outcome inside the loop;
-  - SE(3) interaction-graph traversal;
-  - other-agent modelling;
-  - multi-rate streams;
-  - any real-world (non-simulated) result.
-- **Strongest positive result:** v2 lot memory on the gantry (round 5), a hybrid of an estimator, analytic physics
-  and a planner. In round 6 a classical cached-estimate baseline **matches** learned lot memory: 0.69 vs 0.67 good
-  parts per lot on the gantry bin-clearing lots. No learned planner beat the best scripted baseline in any round-6 cell.
+- V3 writes named physical beliefs between recurrent passes in the 1-D contact-chain simulator.
+  The first pre-registered store gets the sign of named-property interventions right in 52% of trials.
+- Arm I2 uses a learned rollout that reads the typed beliefs and initial conditions directly. On fresh seeds,
+  it passes the motion, intermediate-state and realized-outcome criteria, but misses the action-sign criterion
+  in every seed (0.44–0.65 versus the 0.80 target). Classical reaches 0.82.
+- The experimental Inkling adapter reads the graph and writes named beliefs between native middle-layer
+  passes. Its current verification is at the engineering level.
+- Generalization across physical domains and modalities, SE(3) interaction-graph traversal, models of other
+  agents, multi-rate control and real-robot performance remain open.
 
-The next increment targets this centerpiece ([`docs/V3_GENERAL.md`](docs/V3_GENERAL.md) §0, branch `v3-model`). First
-results on a small contact-chain family:
-- The pre-registered per-pass belief store with law losses **fails** the causal test on TEST. Editing a named
-  property moves predicted motion in the physically correct direction only 52% of the time, which is chance.
-- An exploratory variant trained on simulator do()-pairs, with a rollout that cannot bypass the beliefs, makes the
-  beliefs causal on VAL: edit direction 0.94, intermediate states 0.98/0.94, and an outcome gain of −4.7 mm
-  [−7.4, −2.2]. It fails the chosen-action criterion (0.63 against a 0.80 bar; the classical estimator gets 0.73–0.79,
-  the oracle 0.82).
-- Its fresh-seed test is pre-registered and has not run yet.
+See the [V3 causal evaluation](docs/V3_GENERAL.md#0f-selected-arm-on-fresh-test2-seeds) and the
+[paired-rollout experiment](docs/V3_PAIRED.md).
 
 ## Main findings so far
 
@@ -86,9 +74,7 @@ results on a small contact-chain family:
    Force-ramp, nominal or probe-then-act is at or above every learned planner in all 8 cells, including the held-out
    Gen3. A classical cached estimator matches learned lot memory ([`docs/MODEL_V2.md` §13b](docs/MODEL_V2.md)).
 
-In progress: the rest of the round-6 lot comparison; Inkling follow-ups
-([`docs/INKLING_SYS12.md`](docs/INKLING_SYS12.md)); V3 fresh-seed causal test, new domains and external benchmarks
-([`docs/STATUS.md`](docs/STATUS.md)).
+See [project status](docs/STATUS.md) for the active experiments and collected results.
 
 ## Method overview
 
