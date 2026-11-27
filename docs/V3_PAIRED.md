@@ -126,3 +126,19 @@ error, and the outcome change after applying the edit. The true inputs are
 diagnostic ceilings only. No test rows or thresholds change. A3 ≥ 0.80 in an
 actor-legal arm triggers a full A1–A4 VAL evaluation of that arm before
 considering confirmation on fresh seeds.
+
+## Supervised initial-state refit, VAL
+
+The estimator's decoded initial velocity enters the rollout, but the Arm I
+fit detaches the estimate and only supervises its starting position and
+properties. Starting from the force-pair checkpoint, freeze the entire
+rollout. Refit the estimator on TRAIN with the same per-pass position and
+parameter Gaussian losses plus initial-velocity Gaussian loss of weight 1.
+Mask velocity to movable bodies with an estimated velocity, excluding the
+anchored pusher and padded slots. Use seed 0, 1,600 AdamW steps at 3e-4,
+batch size 128, four passes, and 20% late-evidence augmentation on the final
+history window. Keep the final force-grid planner unchanged. Evaluate the
+first 100 cached VAL cases and report A1–A4, A6, and paired A3 and factual
+error deltas against the parent. Also report initial box pose and velocity
+absolute errors for both models across those 100 cases. Optimize on TRAIN
+only. The existing ≥0.80 A3 acceptance threshold stays in force.
