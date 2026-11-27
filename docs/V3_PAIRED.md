@@ -159,3 +159,16 @@ within-run matched reference. The planner's dependence on those arbitrary
 vectors is itself a reproducibility problem.
 
 [All 18 VAL cells](../results/v3/decision_decomposition_val.json)
+
+## Numeric entity-identifier sensitivity, VAL
+
+On the same 100 cached VAL episodes and force-pair checkpoint, use two
+actor-legal dynamics paths. One uses the learned rollout and learned state.
+The other uses analytic dynamics and tracker initialization. For each, compare
+the first numeric identity assignment to averaging absolute goal error across
+eight assignments, sharing assignments across candidate forces and property
+edits. CPU seed for assignment j is 777 + episode + 100000*j. Include zero
+vectors as a diagnostic and compare the single CPU and CUDA assignments using
+the same CPU execution and rollout. Evaluate A3, ties, paired differences and
+realized factual and edited error. Neither training nor the 0.80 threshold
+changes. The diagnostic compares variability due to the assignment itself.
