@@ -18,17 +18,25 @@ remain the source for replaying registered results.
   It accepts scheduled anchors resolved through calibrated spatial frame and
   interaction paths. Tests use a small architecture-matched model.
   [Engineering design](V3_GENERAL.md#system-i-engineering-path)
-- The VAL paired-rollout, analytic swap and force-grid follow-up are complete.
-  The paired rollout improves closed-loop error and passes delayed evidence.
-  The force-grid follow-up reaches 0.670 action-sign agreement against the
-  0.80 threshold. The pinned-checkpoint Inkling smoke job is queued behind
-  the existing heavy-lane language run.
+- Velocity supervision improves the initial-state estimate from 568.9 to
+  8.6 mm/s mean absolute error. The calibrated learned rollout reaches 0.670
+  action-sign agreement on VAL. The known-mechanism simulator rollout with
+  learned estimates reaches 0.819 and clears all four primary VAL checks.
+  The pinned-checkpoint Inkling smoke job is queued behind the existing
+  heavy-lane language run.
   [Development results and protocol](V3_PAIRED.md)
 - Round 6 S-lot is complete on the gantry, Panda, UR5e and held-out Gen3. The
   cached estimator and typed model have paired intervals spanning zero in
   all four cells. Eight frozen envs-r7.1 replays completed for significant
   typed-versus-ACT comparisons.
   [Lot results](../results/v2/closed_loop/robot_table_r9lot.md)
+- The new domains are frozen under the local tag
+  `envs-v3-frozen-20261127`, with a 95-case stability report.
+  [Environment freeze](ENVS.md)
+- The 192-video Physion++ mass test scores 0.517 with observed tracks,
+  0.514 with extrapolated tracks and 0.729 with full trajectories.
+  DexYCB actor features are processed through VAL subject 06.
+  [External benchmark results](EXT.md)
 - The original jobs below use their existing experiment trees. Their status is
   the 27 November handoff snapshot.
 

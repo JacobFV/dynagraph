@@ -11,12 +11,18 @@ case "$SPLIT" in
 esac
 D="data/v3_confirm/$SPLIT"
 printf '%s  %s\n' 'e488fc2da5d12d339e78f14cd71e15281e11389129f5b065653b877f8ef58f6d' "$ACTOR" | sha256sum -c -
-if [[ ${2:-} == --classical ]]; then
-    test "$SPLIT" = test3
-    until [[ -f results/v3/eval/simcf_exact_edges_test3.ready ]]; do sleep 10; done
-    exec nice -n 19 "$PY" -m physmem.v3_chain_eval causal --split test3 --data "$D" --ckpt classical \
-        --n 200 --exact-edge-removal
-fi
+case "${2:-}" in
+    --classical|--classical-simulator)
+        test "$SPLIT" = test3
+        until [[ -f results/v3/eval/simcf_exact_edges_test3.ready ]]; do sleep 10; done
+        rollout=()
+        [[ "$2" != --classical-simulator ]] || rollout=(--simulator-rollout)
+        exec nice -n 19 "$PY" -m physmem.v3_chain_eval causal --split test3 --data "$D" --ckpt classical \
+            --n 200 --exact-edge-removal "${rollout[@]}"
+        ;;
+    "") ;;
+    *) exit 2 ;;
+esac
 if [[ ! -f "$D/$SPLIT.npz" ]]; then
     nice -n 19 "$PY" -m physmem.v3_chain gen --out "$D" --split "$SPLIT" --n 200
 fi
