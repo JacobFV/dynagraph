@@ -376,6 +376,44 @@ def simcf(args):
     json.dump(recs, open(_out(f"{prefix}_{args.split}.json"), "w"))
 
 
+def classical_simulator_case(cl, rollout, batch, e, k, th0, th1, goal_abs):
+    """Evaluate the classical estimate with the same simulator as the learned actor."""
+    import torch
+    from physmem.models.v3 import belief as B
+
+    L, x0, _ = cl._row_inputs(e, k)
+    origin = cl.z["xhat"][e, k, 0]
+    x = torch.zeros_like(batch.xhat)
+    x[0, :L + 1] = x.new_tensor((x0 - origin) / B.X_SC)
+    v = torch.zeros_like(x)
+
+    def slots(th):
+        pm = x.new_zeros((1, C.N_ENT, B.NP))
+        pm[0, 1:L + 1, 0] = x.new_tensor(th[:L])
+        pm[0, 1:L + 1, 1] = x.new_tensor(th[L:2 * L])
+        if len(th) > 2 * L:
+            pm[0, L, 2] = float(th[2 * L])
+        return pm
+
+    p0, p1 = slots(th0), slots(th1)
+    y0 = rollout(p0, x, v, batch, None)
+    y1 = rollout(p1, x, v, batch, None)
+    dx = (y1[0] - y0[0])[0, 1:L + 1] * B.X_SC
+    di = ((y1[-1] - y0[-1])[0, :L] * B.F_SC).sum(-1) * 0.1
+    n = len(F_GRID)
+    grid = with_action(repeat_batch(batch, n), x.new_tensor(F_GRID), PLAN_T)
+
+    def plan(pm):
+        y = rollout(pm.expand(n, -1, -1), x.expand(n, -1), v.expand(n, -1), grid, None)
+        end = y[0][:, L, -1] * B.X_SC + origin
+        return float(F_GRID[int(torch.argmin((end - goal_abs).abs()))])
+
+    force0 = plan(p0)
+    return dict(mod_dx_final=dx[:, -1].tolist(), mod_dx_t06=dx[:, 6].tolist(),
+                mod_dx_t03=dx[:, 3].tolist(), mod_dimp=di.tolist(),
+                F_plain=force0, F_m0=force0, F_m1=plan(p1))
+
+
 def causal(args):
     """T1-T3 (edit -> intermediate / future / action / outcome), T5 (delayed evidence), T6 (edge blocking) and the
     closed-loop slide-to-target task, for one model checkpoint (or 'classical' / 'oracle')."""
@@ -390,6 +428,12 @@ def causal(args):
     else:
         model, run, st = None, kind, None
         cl = Classical(z, args.seed, converged=(kind == "classical_conv"))
+    same_mechanism = kind == "classical" and args.simulator_rollout
+    if same_mechanism:
+        from physmem.models.v3.simulator import SimulatorStoreRollout
+        run += "_simulator"
+        st = B.ChainStore(os.path.join(args.data, f"{args.split}.npz"), dev)
+        simulator = SimulatorStoreRollout()
     prefix = "simcf_exact_edges" if args.exact_edge_removal else "simcf"
     if args.exact_edge_removal:
         run += "_exact_edges"
@@ -473,23 +517,28 @@ def causal(args):
                 rec["mod_blk_d"] = (xb_[1:L + 1, -1] - xb_[1:L + 1, 0]).tolist()
                 rec["mod_unblk_d"] = (xu_[1:L + 1, -1] - xu_[1:L + 1, 0]).tolist()
         else:
-            mean, sd = cl.fit(e, k)
-            D = len(mean)
+            mean, _ = cl.fit(e, k)
             if kind == "oracle":
                 from physmem.models.v3.belief import si_to_p
                 lm, mu, lk = si_to_p(p.mass, p.mu, p.k if p.spring else None)
                 mean = np.r_[lm, mu, [lk] if p.spring else []]
             j = box if prop == 0 else (L + box if prop == 1 else 2 * L)
             th0 = mean.copy(); th1 = mean.copy(); th1[j] += sign * DELTA
-            x0a = cl.predict(e, k, th0)[0]; x1a = cl.predict(e, k, th1)[0]
-            rec["mod_dx_final"] = (x1a[-1, 1:] - x0a[-1, 1:]).tolist()
-            rec["mod_dx_t06"] = (x1a[6, 1:] - x0a[6, 1:]).tolist()
-            rec["mod_dx_t03"] = (x1a[3, 1:] - x0a[3, 1:]).tolist()
-            def plan_F_an(th):
-                candidates = np.repeat(th[None], len(F_GRID), axis=0)
-                xs = cl.predict(e, k, candidates, F=F_GRID, T=PLAN_T)[:, -1, L]
-                return float(F_GRID[int(np.argmin(np.abs(xs - goal_abs)))])
-            F_plain = plan_F_an(mean); F_m0 = F_plain; F_m1 = plan_F_an(th1)
+            if same_mechanism:
+                batch, _ = st.gather(torch.tensor([[e, k]], device=dev))
+                scores = classical_simulator_case(cl, simulator, batch, e, k, th0, th1, goal_abs)
+                F_plain, F_m0, F_m1 = (scores.pop(key) for key in ("F_plain", "F_m0", "F_m1"))
+                rec.update(scores)
+            else:
+                x0a = cl.predict(e, k, th0)[0]; x1a = cl.predict(e, k, th1)[0]
+                rec["mod_dx_final"] = (x1a[-1, 1:] - x0a[-1, 1:]).tolist()
+                rec["mod_dx_t06"] = (x1a[6, 1:] - x0a[6, 1:]).tolist()
+                rec["mod_dx_t03"] = (x1a[3, 1:] - x0a[3, 1:]).tolist()
+                def plan_F_an(th):
+                    candidates = np.repeat(th[None], len(F_GRID), axis=0)
+                    xs = cl.predict(e, k, candidates, F=F_GRID, T=PLAN_T)[:, -1, L]
+                    return float(F_GRID[int(np.argmin(np.abs(xs - goal_abs)))])
+                F_plain = plan_F_an(mean); F_m0 = F_plain; F_m1 = plan_F_an(th1)
         # ---- oracle best actions in the factual and counterfactual worlds, realized outcomes
         Fo0, Fo1 = float(F_GRID[int(np.argmin(errs0))]), float(F_GRID[int(np.argmin(errs1))])
         gi = lambda F: int(np.argmin(np.abs(F_GRID - F)))
