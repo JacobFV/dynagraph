@@ -26,10 +26,9 @@ remain the source for replaying registered results.
   reference has lower factual error on the fresh episodes. On 200 held-out
   four-box chains, action direction scores 0.786 and the realized-outcome
   interval includes zero.
-  The pinned Inkling snapshot completed its first forward pass. Backward hit
-  the 25 GiB cap. A query-batched retry waits on the existing heavy-lane
-  rule-vs-model diagnostic. The training pilot starts only if the retry
-  succeeds.
+  The pinned Inkling snapshot completes the optimizer-step check with
+  exact language isolation and 20.66 GiB peak allocated. The 64-update
+  training pilot is running on the shared GPU.
   [Development results and protocol](V3_PAIRED.md)
 - Round 6 S-lot is complete on the gantry, Panda, UR5e and held-out Gen3. The
   cached estimator and typed model have paired intervals spanning zero in

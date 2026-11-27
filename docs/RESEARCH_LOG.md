@@ -929,3 +929,15 @@ has to be written); a final MODEL_V2 §13 update.
   and changed checkpoint recomputation to one independent graph query
   at a time. The 39 focused checks still pass. The retry and dependent
   pilot are queued behind the active rule-vs-model diagnostic.
+- Recovered the full Inkling smoke after the query-batched retry exposed
+  different expert choices during backward recomputation. The fixed path
+  recomputes packed expert math using the saved routing. The smoke carries
+  LoRA gradients, writes typed values over two passes and preserves the
+  language hidden state exactly, with 20.66 GiB peak allocated. The
+  64-update registered pilot started on the now-available heavy lane.
+- Collected all three completed legacy System I/II follow-ups. Exact
+  gated generation holds on the 12 shared routing prompts. Ungated
+  generation scores 0 in 60 exact routes and 0 in 16 instruction checks.
+  The exploratory same-rule diagnostic finds a native System I bin-lot
+  deficit against both MODEL-V2 references and an inconclusive pouch
+  gain. Recorded timeout handling and the original row-alignment results.

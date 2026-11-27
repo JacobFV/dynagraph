@@ -320,11 +320,13 @@ full backbone. It uses no contact-chain test episodes and cannot pass the
 learned-dynamics confirmation gate.
 
 The pinned smoke and pilot use `~/dynagraph_integration` on gb10-direct.
-The first smoke reached backward and failed under the 25 GiB allocator
-cap. The retry checkpoint-recomputes each independent graph query one at
-a time within the same cap. It writes `logs/inkling_smoke_query_batch.log`.
-The pilot requires its successful exit, uses the same shared
-`gpu_heavy.sh` lane, and writes `logs/inkling_pilot_query_batch.log` and
+The first smoke reached backward and exceeded the 25 GiB allocator cap.
+The query-batched retry fit in memory and then failed when recomputation
+selected different experts. The successful version recomputes only the
+packed expert math from the original routing. It completes the optimizer
+step and moves the typed store across two passes with exact language
+states at 20.66 GiB peak allocated. The pilot uses the same shared
+`gpu_heavy.sh` lane, and writes `logs/inkling_pilot_fixed_routing.log` and
 `results/v3/checkpoints/arm_i_inkling_pilot_s0.pt`. From that worktree the
 reproducible pilot command inside the heavy lane is:
 

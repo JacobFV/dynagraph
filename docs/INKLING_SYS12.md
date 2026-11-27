@@ -287,5 +287,27 @@ the arm may be handicapped.
 The completed base and gated conditions give identical raw generation on all
 12 shared task-routing prompts and identical cleaned answers on all three
 shared instruction prompts. The base condition parses 58 of 60 exact
-skill-and-target answers. The ungated condition was still running when this
-snapshot was collected. [Identity counts](../results/sys12/lang_eval_gen256_identity.json)
+skill-and-target answers and passes 13 of 16 instruction checks. The
+completed ungated arm gets 0 of 60 exact answers and 0 of 16 instruction
+checks. [Full generation results](../results/sys12/lang_eval_gen256.json)
+
+### Aligned MODEL-V2 references and rule diagnostic
+
+The offline row-alignment check completes for both MODEL-V2 references
+with 7,369 test rows and 1,536 held-out family rows per reference. The
+unchanged sanitizer excludes the Gen3 rows on this path. The separately
+reported aux1-masked Gen3 result remains the available robot reference.
+The full-data model's row-weighted test success and damage AUCs are
+0.852 and 0.815. The data-matched model's are 0.762 and 0.401.
+[Full-data reference](../results/sys12/eval/v2_r7_typed_s0_aligned.json) ·
+[Data-matched reference](../results/sys12/eval/v2_matched_typed_s0_aligned.json)
+
+The exploratory rule diagnostic uses 30 paired UR5e episodes in each
+cell. With the MODEL-V2 rule held fixed, native System I yields 0.178
+good parts per lot on bin clearing versus 0.289 for the single MODEL-V2
+seed (paired −0.111 [−0.200, −0.022]). Timeouts count as failures, with
+two for native and three for each reference. Native System I succeeds in
+15 of 30 pouch transfers versus 14 of 30 for each comparator
+(paired +0.033 [0.000, +0.100]). These are exploratory results.
+[Bin episodes](../results/sys12/closed_loop/explore1_bin_ur5e.json) ·
+[Pouch episodes](../results/sys12/closed_loop/explore1_pouch_ur5e.json)
