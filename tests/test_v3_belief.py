@@ -200,3 +200,18 @@ def test_analytic_rollout_edge_mask_blocks_contact_transport():
     assert np.allclose(run["x"][1, :, 2], 0.10)
     assert run["impulse"][0, -1, 1] > 0
     assert np.allclose(run["impulse"][1, :, 1], 0)
+
+
+def test_exact_edge_counterfactual_removes_downstream_spring():
+    from physmem.v3_chain_eval import sim_window
+
+    for seed in range(16):
+        p, trajectory, *_ = C.generate_episode(seed, L=2)
+        if p.spring:
+            break
+    assert p.spring
+    z = {"eval_start_x": trajectory["start_x"][None], "eval_start_v": trajectory["start_v"][None]}
+    x, impulse = sim_window(p, z, 0, 3, 10.0, 0.2, far_from=2, remove_downstream=True)
+    assert np.allclose(x[:, 2], trajectory["start_x"][3, 2])
+    assert np.allclose(impulse[1], 0)
+    assert x[-1, 1] > x[0, 1]

@@ -117,8 +117,9 @@ def predict(args):
                    p_z=cat(PZ), p_sd=cat(PS), p_mean=cat(PM), law=cat(LAW))
         np.savez(_out(f"{run}_{args.split}_{args.cond}_K{K}.npz"), **out)
         fe = out["final_err"]
-        summ = dict(final_err_mm=float(np.nanmean(fe) * 1e3), final_cov80=central_coverage(out["final_z"]),
-                    law=float(np.mean(out["law"])))
+        summ = dict(final_err_mm=float(np.nanmean(fe) * 1e3), law=float(np.mean(out["law"])))
+        if not args.analytic_rollout:
+            summ["final_cov80"] = central_coverage(out["final_z"])
         for j, nm in enumerate(B.P_FIELDS):
             for k in (0, 1, 3):
                 sel = out["rows"][:, 1] == k
@@ -268,13 +269,23 @@ def true_params(z, e):
                          pusher_gap=[float(g) for g in z["eval_pgap"][e]])
 
 
-def sim_window(p: C.ChainParams, z, e, k, F, T, far_from=None):
+def sim_window(p: C.ChainParams, z, e, k, F, T, far_from=None, *, remove_downstream=False):
     """MuJoCo re-simulation of window k from its TRUE start state with action (F, T). far_from: boxes with index >=
     far_from (1-based box index) are moved 2 m away (edge-blocking counterfactual). -> (x grid (NT, L+1), Fint)."""
     L = p.L
     q = p.copy(actions=[(float(F), float(T))], pusher_gap=[p.pusher_gap[k]])
     x0 = z["eval_start_x"][e, k, :L + 1].astype(float).copy()
     v0 = z["eval_start_v"][e, k, :L + 1].astype(float).copy()
+    if remove_downstream:
+        if far_from is None or not 2 <= far_from <= L:
+            raise ValueError("Exact edge removal requires the first downstream box index")
+        retained = far_from - 1
+        q = q.copy(L=retained, mass=q.mass[:retained], mu=q.mu[:retained],
+                   half=q.half[:retained], gaps=q.gaps[:retained - 1], spring=False, k=0.0)
+        tr = C.simulate(q, windows=1, init_state=(x0[:far_from], v0[:far_from]))
+        prefix, _, _ = C.grid_truth(tr, 0)
+        frozen = np.broadcast_to(x0[far_from:], (len(prefix), L + 1 - far_from))
+        return np.concatenate([prefix, frozen], axis=1), np.pad(tr["fint"][0], ((0, L - retained), (0, 0)))
     if far_from is not None:
         x0[far_from:] += 2.0 + 0.2 * np.arange(L + 1 - far_from)
         v0[far_from:] = 0.0
@@ -351,12 +362,13 @@ def simcf(args):
                  sim_dx_t03=(Xs1[3, 1:] - Xs0[3, 1:]).tolist(), sim_dimp=((Fs1 - Fs0).sum(1) * 0.1).tolist(),
                  sim_d=(Xs0[-1, 1:] - Xs0[0, 1:]).tolist())
         if L >= 2:
-            Xb, _ = sim_window(p, z, e, k, F0, T0, far_from=2)
+            Xb, _ = sim_window(p, z, e, k, F0, T0, far_from=2, remove_downstream=args.exact_edge_removal)
             r["sim_blk_d"] = (Xb[-1, 1:] - Xb[0, 1:]).tolist()
         recs.append(r)
         if len(recs) % 20 == 0:
             print(f"simcf {args.split} {len(recs)}/{n} {time.time() - t0:.0f}s", flush=True)
-    json.dump(recs, open(_out(f"simcf_{args.split}.json"), "w"))
+    prefix = "simcf_exact_edges" if args.exact_edge_removal else "simcf"
+    json.dump(recs, open(_out(f"{prefix}_{args.split}.json"), "w"))
 
 
 def causal(args):
@@ -373,7 +385,10 @@ def causal(args):
     else:
         model, run, st = None, kind, None
         cl = Classical(z, args.seed, converged=(kind == "classical_conv"))
-    sims = json.load(open(_out(f"simcf_{args.split}.json")))
+    prefix = "simcf_exact_edges" if args.exact_edge_removal else "simcf"
+    if args.exact_edge_removal:
+        run += "_exact_edges"
+    sims = json.load(open(_out(f"{prefix}_{args.split}.json")))
     n = min(args.n, len(sims))
     k = C.N_WIN - 1
     recs = []
@@ -521,6 +536,7 @@ def summarize_causal(recs):
         for kk in ("ontime", "late", "never"):
             out[f"p_err_{kk}"] = float(np.mean([r[f"p_err_{kk}"] for r in recs]))
             out[f"f_err_{kk}_mm"] = float(np.mean([r[f"f_err_{kk}"] for r in recs]) * 1e3)
+        out["p_err_late_minus_never_ci"] = list(boot_ci([r["p_err_late"] - r["p_err_never"] for r in recs]))
     blk = [r for r in recs if "mod_blk_d" in r]
     if blk:
         q = [abs(r["mod_blk_d"][1]) <= 0.2 * abs(r["mod_unblk_d"][1]) for r in blk if abs(r["mod_unblk_d"][1]) > 0.01]
@@ -555,11 +571,13 @@ def main(argv=None):
     sc = sub.add_parser("simcf")
     sc.add_argument("--data", default="data/v3_chain"); sc.add_argument("--split", default="test")
     sc.add_argument("--n", type=int, default=200)
+    sc.add_argument("--exact-edge-removal", action="store_true")
     q = sub.add_parser("causal")
     q.add_argument("--ckpt", required=True); q.add_argument("--data", default="data/v3_chain")
     q.add_argument("--split", default="test"); q.add_argument("--n", type=int, default=200)
     q.add_argument("--seed", type=int, default=0)
     q.add_argument("--analytic-rollout", action="store_true")
+    q.add_argument("--exact-edge-removal", action="store_true")
     a = ap.parse_args(argv)
     {"predict": predict, "classical": classical, "causal": causal, "simcf": simcf}[a.cmd](a)
 

@@ -52,17 +52,28 @@ def _load(feat_dir: Path, subjects, model_out: dict):
     return rows
 
 
-def _ridge_fit_predict(Xtr, ytr, gtr, Xte):
+def _ridge_fit_predict(Xtr, ytr, gtr, Xte, *, reduce=False):
+    from sklearn.decomposition import PCA
     from sklearn.linear_model import Ridge
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
     from sklearn.model_selection import GroupKFold, cross_val_score
-    Xtr, Xte = np.nan_to_num(np.asarray(Xtr, float)), np.nan_to_num(np.asarray(Xte, float))
+    Xtr, Xte = (np.nan_to_num(np.asarray(x, float), posinf=0.0, neginf=0.0) for x in (Xtr, Xte))
     ng = len(set(gtr))
-    best = max(ALPHAS, key=lambda a: cross_val_score(make_pipeline(StandardScaler(), Ridge(alpha=a)), Xtr, ytr,
-                                                       groups=gtr, cv=GroupKFold(min(5, ng)),
-                                                       scoring="neg_mean_absolute_error").mean())
-    m = make_pipeline(StandardScaler(), Ridge(alpha=best)).fit(Xtr, ytr)
+    if ng < 2:
+        raise ValueError("An H6 training fold needs at least two objects for grouped validation")
+    cv = list(GroupKFold(min(5, ng)).split(Xtr, ytr, groups=gtr))
+    dim = min(16, Xtr.shape[1], *(len(train) for train, _ in cv))
+
+    def pipeline(alpha):
+        steps = [StandardScaler()]
+        if reduce:
+            steps.append(PCA(n_components=dim, svd_solver="full"))
+        return make_pipeline(*steps, Ridge(alpha=alpha))
+
+    best = max(ALPHAS, key=lambda a: cross_val_score(pipeline(a), Xtr, ytr, cv=cv,
+                                                    scoring="neg_mean_absolute_error").mean())
+    m = pipeline(best).fit(Xtr, ytr)
     return m.predict(Xte), float(best)
 
 
@@ -86,7 +97,8 @@ def predict_arm(arm, tr, te):
         else:
             if any(r[arm] is None for r in tri) or any(te[i][arm] is None for i in tei):
                 return None
-            p, _ = _ridge_fit_predict([r[arm] for r in tri], ytr, [r["obj"] for r in tri], [te[i][arm] for i in tei])
+            p, _ = _ridge_fit_predict([r[arm] for r in tri], ytr, [r["obj"] for r in tri], [te[i][arm] for i in tei],
+                                      reduce=arm == "GENERIC")
             pred[tei] = p
     return pred
 
@@ -116,6 +128,8 @@ def main():
     te = _load(Path(a.feat), sorted(TEST_SUBJECTS) if a.split == "test" else VAL, mo)
     if not tr or not te:
         sys.exit(f"not enough sequences: train={len(tr)} eval={len(te)}")
+    if a.split == "test" and any(r[arm] is None for r in (*tr, *te) for arm in ("TYPED", "GENERIC")):
+        sys.exit("The frozen H6 comparison requires typed and generic outputs for every included sequence")
     y = np.array([r["y"] for r in te])
     res = dict(split=a.split, n_train=len(tr), n_eval=len(te), arms={})
     errs = {}
