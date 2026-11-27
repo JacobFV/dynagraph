@@ -935,12 +935,25 @@ class LBSI(LBS):
         return [self.write_future(apply_clamps(st, cl), b, ids, None, block_edges, cl) for st in loops]
 
 
+def estimator_stage_loss(st, targets, box_mask, velocity_weight=0.0):
+    """Supervise editable parameters and the current state at one refinement pass."""
+    pm, pmask, x, v, xmask, *_ = targets
+    param_loss = gnll(st.pm(), st.plv(), pm, pmask)
+    pose_loss = gnll(st.xm()[..., 0], st.xlv()[..., 0], x[..., 0], xmask[..., 0])
+    total = param_loss + pose_loss
+    if velocity_weight:
+        velocity_loss = gnll(st.vm()[..., 0], st.vlv()[..., 0], v[..., 0], box_mask)
+        total = total + velocity_weight * velocity_loss
+    return total, param_loss
+
+
 def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen=None, rel=None, late_frac=0.0):
     """estimator (loop) trained by NLL on parameters + tau0 state (every pass); rollout trained on the final pass with
     sample-form parameter input: TRUE parameters w.p. tf_prob, else the DETACHED loop estimate (v2 recipe). cf =
     (rows mask, true edited params (B,E,3), X_cf, V_cf): those rows use the edited TRUE params and the MuJoCo
     counterfactual trajectory as target (real do()-data)."""
-    pm_t, pmask, xt, vt, xmask, ct, cmask = label_targets(b, lab)
+    targets = label_targets(b, lab)
+    pm_t, pmask, xt, vt, xmask, ct, cmask = targets
     B = len(pm_t)
     dv = pm_t.device
     ids = torch.randn(B, b.ent_type.shape[1], ID_D, device=dv, generator=gen)
@@ -956,12 +969,11 @@ def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen
     tmp, _ = model.loop(b, passes, ids, late_ev=late, late_from=late_from)
     loss = 0.0
     logs = {}
-    x0mask = xmask.clone(); x0mask[..., 1:] = False
+    boxes = b.ent_type == C.ENT_BOX
     for i, st in enumerate(tmp):
         w = 1.0 if i == len(tmp) - 1 else 0.3
-        l_p = gnll(st.pm(), st.plv(), pm_t, pmask)
-        l_x0 = gnll(st.xm()[..., :1], st.xlv()[..., :1], xt[..., :1], x0mask[..., :1])
-        loss = loss + w * (l_p + l_x0)
+        stage_loss, l_p = estimator_stage_loss(st, targets, boxes)
+        loss = loss + w * stage_loss
     est = tmp[-1].pm().detach()
     tf = (torch.rand(B, 1, 1, device=dv, generator=gen) < tf_prob) & pmask
     pm_in = torch.where(tf, pm_t, est)
