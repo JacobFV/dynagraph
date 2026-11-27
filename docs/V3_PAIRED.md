@@ -251,3 +251,15 @@ Run the existing classical estimator and analytic rollout on the same
 fixed-checkpoint claim requires all four primary criteria on the new
 primary split. Length-4 generalization and training-seed reproducibility
 are separate claims. This freeze applies to the simulator-backed actor.
+
+### Calibrated learned rollout outcome
+
+The rollout trained on calibrated initial state passes A1, A2 and A4. It
+scores 0.670 (63/94) on A3 and misses A6. Relative to the frozen learned
+rollout with the same estimator, the paired A3 difference is +0.021
+[−0.085, +0.128] and factual error increases by 1.06 mm [−0.77, +2.87].
+Relative to the original force-pair model, the paired A3 difference is
+0.000 [−0.096, +0.096] and factual error changes by −0.20 mm
+[−2.09, +1.52]. The A3 gate remains unmet for this learned rollout.
+
+[VAL metrics and checkpoint hashes](../results/v3/calibrated_rollout_val.json)

@@ -875,3 +875,21 @@ has to be written); a final MODEL_V2 §13 update.
   closed-loop error from 8.59 to 9.99 mm. The A3 criterion remains unmet.
   Checkpoints, training cache and raw episode records are archived on
   gb10-direct. The tracked JSON records digests and statistics.
+
+### 2026-11-27 — Decisions, state calibration and simulator-backed VAL
+
+- The fixed-case VAL decomposition traced most of the analytic decision error
+  to the estimated initial state. Replaying numeric entity assignments on a
+  fixed execution device moved A3 by 0.064. Averaging assignments did not
+  improve the result.
+- Supervising starting velocity reduced its MAE from 568.9 to 8.6 mm/s.
+  A calibrated learned rollout refit passed A1, A2 and A4 on VAL, scored
+  0.670 on A3, and missed A6. The paired A3 difference against its frozen
+  rollout was +0.021 [−0.085, +0.128].
+- The calibrated estimator with the actor-legal MuJoCo mechanism passed
+  A1–A4 on VAL with A3 0.819 (77/94). Registered and launched a fresh
+  fixed-checkpoint test before generating the primary and length-4 episodes.
+- Finished the new-domain calibration, frozen source tag and stability scan,
+  and archived the 192-video Physion++ mass report. The observed and
+  extrapolated mass scores were 0.517 and 0.514. The full-trajectory readout
+  reached 0.729.
