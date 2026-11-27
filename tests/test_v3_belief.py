@@ -246,3 +246,23 @@ def test_simulator_rollout_uses_requested_force_and_removes_blocked_box(store):
     assert not torch.allclose(x[0, 1], x[1, 1])
     assert torch.equal(x[2, 2], x[2, 2, :1].expand_as(x[2, 2]))
     assert not f[2, 1:].any()
+
+
+def test_split_estimator_preserves_each_source_and_late_mask(store):
+    from physmem.models.v3.simulator import SplitEstimatorSimulator
+
+    state = B.build("arm_i_paired", d=32).eval()
+    parameters = B.build("arm_i_paired", d=32).eval()
+    model = SplitEstimatorSimulator(state, parameters).eval()
+    b, _ = store.gather(store.rows(ks=(3,))[:1])
+    ids = torch.zeros(1, C.N_ENT, B.ID_D)
+    with torch.no_grad():
+        kwargs = dict(passes=3, ids=ids, late_ev=b.ev_mask & (b.ev_age == 1), late_from=2)
+        expected_state, _ = state.loop(b, **kwargs)
+        expected_parameters, _ = parameters.loop(b, **kwargs)
+        merged, _ = model.loop(b, **kwargs)
+    for result, s, p in zip(merged, expected_state, expected_parameters, strict=True):
+        torch.testing.assert_close(result.pm(), p.pm())
+        torch.testing.assert_close(result.plv(), p.plv())
+        torch.testing.assert_close(result.xm(), s.xm())
+        torch.testing.assert_close(result.vm(), s.vm())
