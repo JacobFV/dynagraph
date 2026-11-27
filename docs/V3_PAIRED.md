@@ -21,3 +21,15 @@ On the first 100 VAL causal episodes, report A1–A4, final-position error and
 edit magnitudes using the existing evaluator. The development bar is the existing
 A1–A4 stop rule. Record any subsequent VAL attempts here. Reserve new test seeds
 and commit the confirmatory protocol separately once the development bar is met.
+
+## VAL diagnostic with the analytic rollout
+
+Evaluate the existing I2 seed-0 checkpoint twice on the first 100 VAL causal
+episodes, keeping each learned current-state and parameter estimate fixed when
+changing only the rollout. The analytic arm uses the established Coulomb and
+penalty-contact integrator, the actor's spring-map edge and the same action
+grid, with overlapping starting poses projected to contact. Report A1–A4,
+final-position error, and paired A3 and closed-loop differences. A positive
+difference would implicate the learned rollout as a source of decision error.
+This is a hybrid comparator using a learned estimator, so a win would leave
+the learned-dynamics acceptance threshold unchanged.
