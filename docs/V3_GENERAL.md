@@ -477,3 +477,18 @@ The engineering checks use a tiny Inkling instance and the local pinned quantize
 snapshot via `scripts/v3/inkling_smoke.py`. The pretrained comparison and any
 promotion to the general-model path still require a causal result. The paired
 development protocol is in [V3_PAIRED.md](V3_PAIRED.md).
+
+### Completed frozen comparator matrix
+
+All frozen comparator jobs finished. On TEST, V1 improves seed-averaged
+action-sign agreement by 0.129 [0.079, 0.178] over the original LBS and
+reduces factual closed-loop error by 3.20 mm [1.90, 4.55]. Removing the law
+loss worsens factual closed-loop error by 14.71 mm [12.32, 17.20] and
+improves action-sign agreement by 0.052 [0.014, 0.091]. This separates
+nominal prediction and control quality from agreement under intervention.
+On test2, I2 improves action-sign agreement over LBS by 0.472
+[0.405, 0.538] and increases factual closed-loop error by 4.92 mm
+[3.46, 6.38]. No learned arm in the matrix meets the registered A3 bar.
+
+[TEST](../results/v3/frozen_test.md) · [TEST L4](../results/v3/frozen_test_L4.md) ·
+[test2](../results/v3/frozen_test2.md) · [test2 L4](../results/v3/frozen_test2_L4.md)

@@ -63,8 +63,10 @@ def evaluate(args):
     nc = len(F_GRID)
     win = C.N_WIN - 1
     for i, row in enumerate(rows, 1):
-        e, length, entity, prop = row["e"], row["L"], row["box"] + 1, row["prop"]
+        e, entity, prop = row["e"], row["box"] + 1, row["prop"]
         b, lab = data.gather(torch.tensor([[e, win]]))
+        length = int((b.ent_type == C.ENT_BOX).sum())
+        spring = bool((b.edge_mask & (b.edges[..., 2] == C.EDGE_SPRING)).any())
         ids = _ids(1, "cpu", 777 + e)
         estimates, _ = model.loop(b, 4, ids)
         state = estimates[-1]
@@ -72,7 +74,7 @@ def evaluate(args):
         pm_t, valid, *_ = B.label_targets(b, lab)
         params = {
             "learned": state.pm(),
-            "classical": classical_slots(classical, e, win, state.pm(), length, bool(lab.spring[0])),
+            "classical": classical_slots(classical, e, win, state.pm(), length, spring),
             "true": torch.where(valid, pm_t, state.pm()),
         }
         _, tracker_w, _ = classical._row_inputs(e, win)
