@@ -85,9 +85,12 @@ class CoreHooks:
 
 
 def instrumented_forward(tm, inputs_embeds, hooks: Optional[CoreHooks] = None, stop_after_core: bool = False,
-                         num_passes: Optional[int] = None, checkpoint_layers: bool = False, attention_mask=None):
+                         num_passes: Optional[int] = None, checkpoint_layers: bool = False, attention_mask=None,
+                         initial_loop_messages: Optional[Callable] = None):
     """Step-by-step replica of Inkling2LoopTextModel.forward (no cache).
 
+    initial_loop_messages(layer_index) can supply typed reconstruction messages
+    to the first pass, in lieu of opaque states from an earlier physical pass.
     Returns (output, info): output is the core-exit hidden state when
     stop_after_core else the final normed last_hidden_state (native output).
     """
@@ -117,8 +120,9 @@ def instrumented_forward(tm, inputs_embeds, hooks: Optional[CoreHooks] = None, s
     # pass 0
     if hooks is not None and hooks.pass_start is not None:
         hidden = hooks.pass_start(0, hidden)
-    for layer in tm.layers[loop_start:loop_end]:
-        new = call(layer, hidden, block)
+    for li, layer in enumerate(tm.layers[loop_start:loop_end]):
+        messages = initial_loop_messages(li) if initial_loop_messages is not None else None
+        new = call(layer, hidden, block, messages)
         if layer.is_block_boundary:
             block = torch.cat([block.to(hidden.device), hidden.unsqueeze(-2)], dim=-2)
         hidden = new
@@ -247,7 +251,8 @@ class _XAttn(nn.Module):
         v = self.v(self.nk(xk)).view(B, K, self.h, self.dh).transpose(1, 2)
         am = None
         if kmask is not None:
-            am = kmask[:, None, None, :].to(torch.bool)
+            am = kmask[:, None, None, :] if kmask.ndim == 2 else kmask[:, None, :, :]
+            am = am if am.dtype == torch.bool else am.to(q.dtype)
         out = F.scaled_dot_product_attention(q, k, v, attn_mask=am)
         out = torch.nan_to_num(out)  # rows with no valid key
         return self.o(out.transpose(1, 2).reshape(B, Q, -1))

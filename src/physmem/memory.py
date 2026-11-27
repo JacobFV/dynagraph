@@ -32,7 +32,7 @@ from typing import Iterable, Optional
 
 import numpy as np
 
-from .frames import Frame2, transform_value
+from .frames import Frame2, Frame3, quat_canonical, transform_value
 from .schema import (
     LATENT_PROPS,
     PROP_DIM,
@@ -42,11 +42,13 @@ from .schema import (
     Prop,
     PropertyRecord,
     Provenance,
+    RelationStep,
     UpdateKind,
 )
 
 DYNAMIC_PROPS = {Prop.POSE2, Prop.VEL2, Prop.CONTACT, Prop.COMMAND, Prop.POSE3, Prop.WRENCH, Prop.JOINT,
                  Prop.GRIPPER, Prop.TACTILE, Prop.EE_POSE}
+SPATIAL_POSES = {Prop.POSE3, Prop.EE_POSE}
 # process-noise variance growth per second (per component) for dynamic props
 PROCESS_NOISE = {
     Prop.POSE2: np.array([0.05**2, 0.05**2, 0.1**2, 0.1**2]),
@@ -87,7 +89,7 @@ class WorldBelief:
         self.actor_boundary = actor_boundary
         self.entities: dict[str, EntityDescriptor] = {}
         self.edges: list[Edge] = []
-        self.frames: dict[str, tuple[str, Frame2, str]] = {"world": ("world", Frame2(), "cal-0")}
+        self.frames: dict[str, tuple[str, Frame2 | Frame3, str]] = {"world": ("world", Frame2(), "cal-0")}
         self._slots: dict[tuple, _Slot] = defaultdict(_Slot)
         self._seen_ids: set[str] = set()
         self._pending: list[ObservationEvent] = []
@@ -107,12 +109,11 @@ class WorldBelief:
         self.edges.append(edge)
         self._bump("add_edge", f"{edge.src}-{edge.rel.name}->{edge.dst}")
 
-    def register_frame(self, frame_id: str, parent: str, T: Frame2, calibration_revision: str = "cal-0"):
+    def register_frame(self, frame_id: str, parent: str, T: Frame2 | Frame3, calibration_revision: str = "cal-0"):
         self.frames[frame_id] = (parent, T, calibration_revision)
         self._bump("frame", frame_id)
 
-    def frame_to_world(self, frame_id: str) -> Frame2:
-        T = Frame2()
+    def frame_to_world(self, frame_id: str) -> Frame2 | Frame3:
         seen = set()
         fid = frame_id
         chain = []
@@ -123,13 +124,17 @@ class WorldBelief:
             parent, Tf, _ = self.frames[fid]
             chain.append(Tf)
             fid = parent
+        T = Frame3() if any(isinstance(Tf, Frame3) for Tf in chain) else Frame2()
         for Tf in reversed(chain):
             T = T.compose(Tf)
         return T
 
-    def transform_between(self, src: str, dst: str) -> Frame2:
+    def transform_between(self, src: str, dst: str) -> Frame2 | Frame3:
         """Pose of frame `src` expressed in frame `dst`."""
-        return self.frame_to_world(dst).inverse().compose(self.frame_to_world(src))
+        target, source = self.frame_to_world(dst), self.frame_to_world(src)
+        if isinstance(source, Frame3) and isinstance(target, Frame2):
+            target = target.as_se3()
+        return target.inverse().compose(source)
 
     # ------------------------------------------------------------- ingestion
     def _check_event(self, ev: ObservationEvent):
@@ -139,6 +144,8 @@ class WorldBelief:
             raise ValueError(f"event from episode {ev.episode_id} ingested into {self.episode_id}")
         if len(ev.value) != PROP_DIM[ev.property_type]:
             raise ValueError(f"bad value width for {ev.property_type.name}: {len(ev.value)}")
+        if ev.property_type in SPATIAL_POSES:
+            quat_canonical(ev.value[3:7])
         if ev.units is not None:
             raise ValueError("non-SI units must be converted by the sensor adapter before ingestion")
 
@@ -208,8 +215,9 @@ class WorldBelief:
         evidence; the readable record fuses it only if no stronger evidence exists."""
         key = (entity_id, prop, related_entity_id)
         slot = self._slots[key]
+        mean, var = transform_value(prop, mean, var, self.frame_to_world(frame_id))
         rec = PropertyRecord(
-            entity_id, prop, frame_id, np.asarray(mean, np.float64), np.asarray(var, np.float64), self.now,
+            entity_id, prop, "world", mean, var, self.now,
             [f"estimate:{source}@{self.now:.3f}"], self.revision + 1, True, UpdateKind.PREDICTED,
             related_entity_id, (source,),
         )
@@ -236,13 +244,18 @@ class WorldBelief:
                 if newest.measured_at - e.measured_at <= 1e-3:
                     group[e.source_id] = e
             means, precs, refs = [], [], []
+            orientation = self._to_world(newest)[0][3:7] if prop in SPATIAL_POSES else None
             for e in group.values():
                 v, var = self._to_world(e)
+                if orientation is not None and np.dot(v[3:7], orientation) < 0:
+                    v[3:7] *= -1
                 means.append(v)
                 precs.append(1.0 / np.maximum(var, 1e-12))
                 refs.append(e.event_id)
             P = np.sum(precs, 0)
             mean = np.sum([m * p for m, p in zip(means, precs)], 0) / P
+            if orientation is not None:
+                mean[3:7] = quat_canonical(mean[3:7])
             var = 1.0 / P
             rec = PropertyRecord(entity_id, prop, "world", mean, var, newest.measured_at, refs, prev_rev + 1, True,
                                  UpdateKind.OBSERVED if len(group) == 1 else UpdateKind.FUSED, rel,
@@ -282,9 +295,25 @@ class WorldBelief:
         var = np.asarray(e.variance, np.float64)
         if e.frame_id != "world":
             v, var = transform_value(e.property_type, v, var, self.frame_to_world(e.frame_id))
+        elif e.property_type in SPATIAL_POSES:
+            v = v.copy()
+            v[3:7] = quat_canonical(v[3:7])
         return v, var
 
     # ------------------------------------------------------------- queries
+    def follow_relations(self, anchor_entity: str, path: Iterable[RelationStep]) -> str:
+        """Return the unique terminal entity addressed by a typed interaction path."""
+        if anchor_entity not in self.entities:
+            raise KeyError(f"Unknown anchor entity {anchor_entity}")
+        current = {anchor_entity}
+        for step in path:
+            ends = ((edge.dst, edge.src) if step.reverse else (edge.src, edge.dst)
+                    for edge in self.edges if edge.rel == step.relation and edge.probability > 0)
+            current = {dst for src, dst in ends if src in current and dst in self.entities}
+        if len(current) != 1:
+            raise LookupError(f"Interaction path from {anchor_entity} resolves to {len(current)} entities")
+        return current.pop()
+
     def resolve_query(self, entity_id: str, prop: Prop, target_frame: str = "world", related_entity_id=None,
                       now: Optional[float] = None):
         """Return (mean, var, record) in target_frame at time `now` (defaults to

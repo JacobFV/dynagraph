@@ -34,6 +34,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from ...schema import Prop, Provenance
 from . import chain as C
 
 # normalisation (documented constants, identical for every variant)
@@ -359,6 +360,90 @@ def apply_clamps(store: Store, masks):
     return Store.from_parts(mean, lv, store.edge)
 
 
+@dataclass(frozen=True)
+class AnchorEdit:
+    """One scheduled write or removal to the current-state anchor store.
+
+    Values and log variance are in chain-store units. Pose and velocity are at
+    tau=0 in the actor's frame. A None value removes the anchor before this pass.
+    """
+
+    pass_index: int
+    row: int
+    entity: int
+    property_name: str
+    value: float | torch.Tensor | None
+    provenance: Provenance
+    log_variance: float = TF_LV
+
+    @classmethod
+    def from_belief(cls, belief, *, pass_index, row, entity, entity_id, property_name, chain_frame, relation_path=()):
+        """Resolve a current actor belief through its calibrated frame graph.
+
+        The chain frame's x axis is the slide axis and its origin is the
+        current pusher pose. The model receives only the projected quantity.
+        """
+        from ...memory import PrivilegedInputError
+
+        if not belief.actor_boundary:
+            raise PrivilegedInputError("Cannot export anchors from a label-side belief")
+        props = {"mass": Prop.MASS, "friction": Prop.FRICTION, "spring_k": Prop.STIFFNESS,
+                 "pose": Prop.POSE3, "velocity": Prop.VEL2}
+        if property_name not in props:
+            raise ValueError(f"Unsupported chain anchor property: {property_name}")
+        if relation_path:
+            entity_id = belief.follow_relations(entity_id, relation_path)
+        mean, variance, _ = belief.resolve_query(entity_id, props[property_name], target_frame=chain_frame)
+        value, var = float(mean[0]), float(variance[0])
+        if property_name in ("mass", "spring_k"):
+            if value <= 0:
+                raise ValueError("Mass and stiffness anchors require positive values")
+            loc, scale = (LM0, LM_SC) if property_name == "mass" else (LK0, LK_SC)
+            jacobian = 1 / (value * scale)
+            value = (math.log(value) - loc) / scale
+        else:
+            loc, scale = {"friction": (MU0, MU_SC), "pose": (0, X_SC), "velocity": (0, V_SC)}[property_name]
+            jacobian = 1 / scale
+            value = (value - loc) / scale
+        if not np.isfinite(value) or not np.isfinite(var) or var < 0:
+            raise ValueError("Anchor mean and variance must be finite and variance nonnegative")
+        log_variance = float(np.log(np.clip(var * jacobian ** 2, np.exp(-20), np.exp(10))))
+        return cls(pass_index, row, entity, property_name, value, Provenance.DERIVED, log_variance)
+
+
+def anchor_schedule(edits, b, passes):
+    fields = {"mass": 0, "friction": 1, "spring_k": 2, "pose": NP, "velocity": NP + NT}
+    schedule = [[] for _ in range(passes)]
+    batch_size, entities = b.ent_type.shape
+    for edit in edits:
+        if edit.provenance not in (Provenance.SENSOR, Provenance.DERIVED, Provenance.ESTIMATED):
+            from ...memory import PrivilegedInputError
+            raise PrivilegedInputError("Actor anchors require online sensor, derived, or estimated provenance")
+        if not (0 <= edit.pass_index < passes and 0 <= edit.row < batch_size
+                and 0 <= edit.entity < entities and b.ent_type[edit.row, edit.entity] >= 0):
+            raise ValueError("Anchor pass, row, or entity is out of range")
+        if edit.property_name not in fields:
+            raise ValueError(f"Unsupported chain anchor property: {edit.property_name}")
+        value = edit.value
+        if value is not None:
+            value = torch.as_tensor(value, device=b.xhat.device, dtype=torch.float32)
+            if value.ndim != 0 or not torch.isfinite(value) or not -20 <= edit.log_variance <= 10:
+                raise ValueError("Anchor value and log variance must be finite scalars")
+        key = (edit.row, edit.entity, fields[edit.property_name])
+        schedule[edit.pass_index].append((key, value, edit.log_variance))
+    return schedule
+
+
+def overlay_anchors(store, anchors):
+    mean, lv = store.means(), store.lvs()
+    mask = torch.zeros_like(mean, dtype=torch.bool)
+    for key, (value, log_variance) in anchors.items():
+        mask[key] = True
+        mean[key] = value
+        lv[key] = log_variance
+    return Store.from_parts(mean, lv, store.edge), mask
+
+
 class Embedder(nn.Module):
     def __init__(self, d):
         super().__init__()
@@ -408,12 +493,18 @@ class LBS(nn.Module):
         gi = torch.gather(ids, 1, b.ev_ent[..., None].expand(-1, -1, ids.shape[-1]))
         return self.evenc(b) + self.ev_id(gi)
 
-    def step(self, store, b, ids, evtok, mask, k):
+    def encode_state(self, store, b, ids, k):
         se, sg = self.emb(store, b, ids)
-        s = torch.cat([se, sg], 1) + self.pass_emb.weight[min(k, self.pass_emb.num_embeddings - 1)]
+        return torch.cat([se, sg], 1) + self.pass_emb.weight[min(k, self.pass_emb.num_embeddings - 1)]
+
+    def step(self, store, b, ids, evtok, mask, k):
+        s = self.encode_state(store, b, ids, k)
         for layer in self.core:
             s = layer(s, evtok, mask)
-        E = se.shape[1]
+        return self.write_state(store, s)
+
+    def write_state(self, store, s):
+        E = store.ent.shape[1]
         de, dg = self.dec_ent(s[:, :E]).float(), self.dec_edge(s[:, E:]).float()
         nf = NP + 2 * NT
         pmean, plv, gate = de[..., :nf], de[..., nf:2 * nf].clamp(-10, 4), de[..., 2 * nf:]
@@ -544,13 +635,20 @@ class V1(nn.Module):
         return [st]
 
 
-def build(kind, d=128):
+def build(kind, d=128, *, inkling_path=None, device=None, seed=0):
     """kinds: lbs | dense | v1 | generic (LBS backbone whose parameter fields are an UNNAMED latent: no property
     supervision, no laws, never clamped by name -- the matched generic-memory twin)."""
     if kind == "v1":
         return V1(d)
     if kind in {"arm_i", "arm_i_paired"}:
         return LBSI(d, paired=kind == "arm_i_paired")
+    if kind == "arm_i_inkling":
+        from ..inkling_quant import load_inkling_quant
+        from .inkling import InklingBeliefStore
+        if inkling_path is None or device is None or torch.device(device).type != "cuda":
+            raise ValueError("arm_i_inkling requires --inkling-path and CUDA")
+        _, tm, _, _ = load_inkling_quant(inkling_path, device=str(device), keep_lm_head=False)
+        return InklingBeliefStore(tm, d, seed=seed)
     m = LBS(d, dense=(kind == "dense"))
     if kind == "proj":
         m.kind = "proj"
@@ -785,7 +883,7 @@ class LBSI(LBS):
                                torch.cat([c_, f_], -1))
         return apply_clamps(out, cl)
 
-    def loop(self, b, passes, ids, clamps=(), block_edges=None, late_ev=None, late_from=None):
+    def loop(self, b, passes, ids, clamps=(), block_edges=None, late_ev=None, late_from=None, anchors=()):
         """the learned loop over evidence: writes parameter slots and the tau0 state only (future fields are reset
         to their uninformative init after every pass, so the loop carries no future-motion channel)."""
         if self.paired:
@@ -798,25 +896,41 @@ class LBSI(LBS):
         b0 = b if late_ev is None else Batch(**{**b.__dict__, "ev_mask": b.ev_mask & ~late_ev})
         mask0 = graph_mask(b0, False, block_edges)
         mask1 = graph_mask(b, False, block_edges)
+        schedule = anchor_schedule(anchors, b, passes) if anchors else None
+        active = {}
+        keep = torch.zeros_like(init.ent, dtype=torch.bool)
+        keep[..., :2 * NP] = True
+        keep[..., [2 * NP + i * NT for i in range(4)]] = True
         outs = []
         for k in range(passes):
             mask = mask1 if (late_ev is not None and k >= late_from) else mask0
-            st = apply_clamps(self.step(store, b, ids, evtok, mask, k), cl)
-            keep = torch.zeros_like(st.ent, dtype=torch.bool)
-            keep[..., :2 * NP] = True
-            keep[..., 2 * NP] = True; keep[..., 2 * NP + NT] = True              # x(tau0), xlv(tau0)
-            keep[..., 2 * NP + 2 * NT] = True; keep[..., 2 * NP + 3 * NT] = True  # v(tau0), vlv(tau0)
+            if schedule is not None:
+                for key, value, lv in schedule[k]:
+                    if value is None:
+                        active.pop(key, None)
+                    else:
+                        active[key] = (value, lv)
+            visible, anchor_fields = overlay_anchors(store, active) if active else (store, None)
+            if anchor_fields is not None:
+                visible = apply_clamps(visible, cl)
+            st = self.step(visible, b, ids, evtok, mask, k)
+            if anchor_fields is not None:
+                # Keep the underlying estimate so deleting an anchor does not
+                # leave its old precision clamped in the recurrent state.
+                st = Store.from_parts(torch.where(anchor_fields, store.means(), st.means()),
+                                      torch.where(anchor_fields, store.lvs(), st.lvs()), st.edge)
+            st = apply_clamps(st, cl)
             store = Store(torch.where(keep, st.ent, init.ent), init.edge)
-            outs.append(store)
+            outs.append(apply_clamps(overlay_anchors(store, active)[0], cl) if active else store)
         return outs, cl
 
-    def forward(self, b, passes=4, ids=None, clamps=(), block_edges=None, late_ev=None, late_from=None):
+    def forward(self, b, passes=4, ids=None, clamps=(), block_edges=None, late_ev=None, late_from=None, anchors=()):
         B, E = b.ent_type.shape
         if ids is None:
             ids = torch.randn(B, E, ID_D, device=b.xhat.device)
         # do(property): the evidence loop is NOT clamped (an intervention on a property does not change what was
         # observed or the current-state estimate); the clamp acts on the slots the rollout reads, at every pass.
-        loops, cl0 = self.loop(b, passes, ids, (), block_edges, late_ev, late_from)
+        loops, cl0 = self.loop(b, passes, ids, (), block_edges, late_ev, late_from, anchors)
         cl = cl0 + list(clamps)
         return [self.write_future(apply_clamps(st, cl), b, ids, None, block_edges, cl) for st in loops]
 
@@ -893,5 +1007,12 @@ def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen
         r = law_residuals(st.xm() * X_SC, st.vm() * V_SC, st.f() * F_SC, mass, si["mu"], si["k"], b)
         loss = loss + law_w * sum(r.values())
         logs.update({f"law_{k}": v.item() for k, v in r.items()})
+        if model.kind == "arm_i_inkling":
+            # Audit every written estimate by rolling it forward with the model's own properties.
+            # No teacher forcing or label-based clamps in this path.
+            stage_laws = [sum(store_law(model.write_future(s, b, ids), b).values()) for s in tmp]
+            pass_law = torch.stack(stage_laws).mean()
+            loss = loss + 0.25 * law_w * pass_law
+            logs["pass_law"] = pass_law.item()
     logs.update(l_p=l_p.item(), l_x=l_x.item(), l_v=l_v.item(), l_c=l_c.item(), loss=loss.item())
     return loss, logs

@@ -418,28 +418,37 @@ class AnalyticChain:
     KC, CC, DTA = 1.0e4, 20.0, 0.001
 
     @staticmethod
-    def run(x0, half, mass, mu, k, spring, F, T, x_rest=0.0, v0=None, span=WIN, rec_dt=REC):
-        """x0 (L+1,) initial positions (pusher first); half (L,); mass/mu (P,L); k (P,); F/T scalars or (P,).
-        -> dict t (n,), x (P,n,L+1), fp (P,n) pusher-B1 contact force."""
+    def run(x0, half, mass, mu, k, spring, F, T, x_rest=0.0, v0=None, span=WIN, rec_dt=REC, *,
+            contact_mask=None, record_dynamics=False):
+        """Vectorized over P candidates, each with L boxes.
+
+        x0/v0 and half may be shared or batched. When requested, also record
+        velocities and cumulative contact impulses (in N s) at every sample.
+        """
         mass, mu = np.atleast_2d(mass), np.atleast_2d(mu)
         P, L = mass.shape
         F = np.broadcast_to(np.asarray(F, float), (P,)); T = np.broadcast_to(np.asarray(T, float), (P,))
         k = np.broadcast_to(np.asarray(k, float), (P,))
-        x = np.tile(np.asarray(x0, float), (P, 1))
-        v = np.zeros((P, L + 1)) if v0 is None else np.tile(np.asarray(v0, float), (P, 1))
+        x = np.broadcast_to(np.asarray(x0, float), (P, L + 1)).copy()
+        v = np.zeros((P, L + 1)) if v0 is None else np.broadcast_to(np.asarray(v0, float), (P, L + 1)).copy()
         m_all = np.concatenate([np.full((P, 1), PUSHER_M), mass], 1)
-        rad = np.r_[PUSHER_R, half]
+        rad = np.column_stack([np.full(P, PUSHER_R), np.broadcast_to(half, (P, L))])
         dt = AnalyticChain.DTA
         n = int(round(span / dt)); ev = int(round(rec_dt / dt))
         ts, xs, fps = [0.0], [x.copy()], [np.zeros(P)]
+        if record_dynamics:
+            impulse = np.zeros((P, L))
+            velocities, impulses = [v.copy()], [impulse.copy()]
         for s in range(n):
             t = s * dt
             f = np.zeros((P, L + 1))
             fc = np.zeros((P, L))
             for e in range(L):
-                pen = rad[e] + rad[e + 1] - (x[:, e + 1] - x[:, e])
+                pen = rad[:, e] + rad[:, e + 1] - (x[:, e + 1] - x[:, e])
                 rel = v[:, e] - v[:, e + 1]
                 fe = np.where(pen > 0, np.maximum(AnalyticChain.KC * pen + AnalyticChain.CC * rel, 0.0), 0.0)
+                if contact_mask is not None:
+                    fe *= contact_mask[:, e]
                 fc[:, e] = fe
                 f[:, e] -= fe; f[:, e + 1] += fe
             u = cmd_force(t, F, T, v[:, 0])
@@ -458,9 +467,17 @@ class AnalyticChain:
             vs = np.where(start, (fb - fr * np.sign(fb)) / mb * dt, 0.0)
             v[:, 1:] = np.where(moving, vn, vs)
             x += v * dt
+            if record_dynamics:
+                impulse += fc * dt
             if (s + 1) % ev == 0:
                 ts.append((s + 1) * dt); xs.append(x.copy()); fps.append(fc[:, 0].copy())
-        return dict(t=np.array(ts), x=np.stack(xs, 1), fp=np.stack(fps, 1))
+                if record_dynamics:
+                    velocities.append(v.copy())
+                    impulses.append(impulse.copy())
+        out = dict(t=np.array(ts), x=np.stack(xs, 1), fp=np.stack(fps, 1))
+        if record_dynamics:
+            out.update(v=np.stack(velocities, 1), impulse=np.stack(impulses, 1))
+        return out
 
 
 def analytic_grid(run, P_idx=None):

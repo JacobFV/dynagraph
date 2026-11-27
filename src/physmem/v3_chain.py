@@ -163,12 +163,16 @@ def train(args):
         torch.cuda.set_per_process_memory_fraction(min(1.0, args.gpu_cap_gb * 2 ** 30 / tot))
     tr = B.ChainStore(os.path.join(args.data, "train.npz"), dev, args.max_episodes)
     va = B.ChainStore(os.path.join(args.data, "val.npz"), dev)
-    if args.kind == "arm_i_paired" and (not tr.has_cf or args.cf_frac <= 0 or args.rel_frac != 0):
-        raise ValueError("arm_i_paired requires TRAIN counterfactuals and positive --cf-frac, with --rel-frac 0")
-    model = B.build(args.kind, args.d).to(dev)
-    nparam = sum(p.numel() for p in model.parameters())
+    if args.kind in {"arm_i_paired", "arm_i_inkling"} and (not tr.has_cf or args.cf_frac <= 0 or args.rel_frac != 0):
+        raise ValueError("paired training requires TRAIN counterfactuals and positive --cf-frac, with --rel-frac 0")
+    if args.kind == "arm_i_inkling":
+        model = B.build(args.kind, args.d, inkling_path=args.inkling_path, device=dev, seed=args.seed)
+    else:
+        model = B.build(args.kind, args.d).to(dev)
+    params = [p for p in model.parameters() if p.requires_grad]
+    nparam = sum(p.numel() for p in params)
     law_w = 0.0 if args.nolaw else args.law_w
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+    opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=args.steps + 1, pct_start=0.05)
     gen = torch.Generator(device=dev).manual_seed(args.seed)
     rows = tr.rows()
@@ -178,6 +182,12 @@ def train(args):
     os.makedirs(os.path.join(RESULTS, "curves"), exist_ok=True)
     print(f"[{args.run}] kind={args.kind} law_w={law_w} params={nparam} rows={len(rows)} dev={dev} cfg={cfg_hash}",
           flush=True)
+    def save(path, **metadata):
+        state = (model.adapter_state() if args.kind == "arm_i_inkling" else model.state_dict())
+        torch.save(dict(state=state, kind=args.kind, d=args.d, cfg=cfg, cfg_hash=cfg_hash,
+                        params=nparam, **metadata), path + ".tmp")
+        os.replace(path + ".tmp", path)
+
     curve, t0 = [], time.time()
     for step in range(args.steps + 1):
         idx = torch.randint(0, len(rows), (args.bs,), device=dev, generator=gen)
@@ -203,7 +213,7 @@ def train(args):
                                       cf_frac=0.0 if args.nolaw else args.cf_frac, ds_w=args.ds_w, gen=gen)
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        gn = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        gn = torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step(); sched.step()
         if step % args.log_every == 0:
             logs.update(step=step, passes=passes, gnorm=float(gn), elapsed=round(time.time() - t0, 1),
@@ -211,14 +221,12 @@ def train(args):
             curve.append(logs)
             print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in logs.items()}), flush=True)
         if step > 0 and (step % args.eval_every == 0 or step == args.steps):
-            ev = quick_eval(model, va)
+            ev = quick_eval(model, va, bs=8 if args.kind == "arm_i_inkling" else 1024)
             curve.append(dict(step=step, val=ev))
             print(json.dumps(dict(step=step, val={k: round(v, 3) for k, v in ev.items()})), flush=True)
-            torch.save(dict(state=model.state_dict(), kind=args.kind, d=args.d, cfg=cfg, cfg_hash=cfg_hash,
-                            params=nparam, partial_step=step),
-                       os.path.join(RESULTS, "checkpoints", f"{args.run}.partial.pt"))
+            save(os.path.join(RESULTS, "checkpoints", f"{args.run}.partial.pt"), partial_step=step)
     ck = os.path.join(RESULTS, "checkpoints", f"{args.run}.pt")
-    torch.save(dict(state=model.state_dict(), kind=args.kind, d=args.d, cfg=cfg, cfg_hash=cfg_hash, params=nparam), ck)
+    save(ck)
     json.dump(curve, open(os.path.join(RESULTS, "curves", f"{args.run}.json"), "w"))
     with open(os.path.join(RESULTS, "train_runs.jsonl"), "a") as f:
         f.write(json.dumps(dict(run=args.run, kind=args.kind, law_w=law_w, seed=args.seed, params=nparam,
@@ -232,8 +240,12 @@ def load(ck, device=None):
     from physmem.models.v3 import belief as B
     dev = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     c = torch.load(ck, map_location=dev, weights_only=False)
-    m = B.build(c["kind"], c["d"]).to(dev)
-    m.load_state_dict(c["state"])
+    if c["kind"] == "arm_i_inkling":
+        m = B.build(c["kind"], c["d"], inkling_path=c["cfg"]["inkling_path"], device=dev, seed=c["cfg"]["seed"])
+        m.load_adapter_state(c["state"])
+    else:
+        m = B.build(c["kind"], c["d"]).to(dev)
+        m.load_state_dict(c["state"])
     m.eval()
     return m, c
 
@@ -249,7 +261,9 @@ def main(argv=None):
     t = sub.add_parser("train")
     t.add_argument("--data", default="data/v3_chain")
     t.add_argument("--run", required=True)
-    t.add_argument("--kind", default="lbs", choices=["lbs", "v1", "dense", "generic", "proj", "arm_i", "arm_i_paired"])
+    t.add_argument("--kind", default="lbs",
+                   choices=["lbs", "v1", "dense", "generic", "proj", "arm_i", "arm_i_paired", "arm_i_inkling"])
+    t.add_argument("--inkling-path", help="local pinned quantized Inkling snapshot; use the heavy GPU lane")
     t.add_argument("--nolaw", action="store_true")
     t.add_argument("--law-w", type=float, default=1.0)
     t.add_argument("--cf-frac", type=float, default=0.25)

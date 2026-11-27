@@ -12,9 +12,9 @@ type so that vectors, poses, twists and scalars transform consistently:
   CONTACT, MASS, FRICTION, BEHAVIOR, RELATION : invariant scalars
   STIFFNESS: N/m  -> scales with 1/length ; DAMPING N s/m -> 1/length
 
-Variances transform with the same Jacobian (diagonal approximation for
-rotations: the xy block is rotated as a full 2x2 covariance and re-diagonalised
-only if the caller requests a diagonal).
+Spatial poses use xyz and unit quaternions in wxyz order. Wrenches refer to
+the same physical point before and after a change of frame. Variances are
+diagonal approximations propagated through each transform's Jacobian.
 """
 from __future__ import annotations
 
@@ -50,19 +50,84 @@ class Frame2:
         p = self.rot() @ np.array([other.x, other.y]) + np.array([self.x, self.y])
         return Frame2(float(p[0]), float(p[1]), self.yaw + other.yaw)
 
+    def as_se3(self) -> "Frame3":
+        return Frame3((self.x, self.y, 0.0), (math.cos(self.yaw / 2), 0.0, 0.0, math.sin(self.yaw / 2)))
+
+
+def _quat_left(q):
+    w, x, y, z = q
+    return np.array([[w, -x, -y, -z], [x, w, -z, y], [y, z, w, -x], [z, -y, x, w]])
+
+
+@dataclass(frozen=True)
+class Frame3:
+    """Pose of a spatial frame in its parent, in metres and wxyz order."""
+
+    translation: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    quaternion: tuple[float, float, float, float] = (1.0, 0.0, 0.0, 0.0)
+
+    def __post_init__(self):
+        t, q = np.asarray(self.translation, dtype=float), np.asarray(self.quaternion, dtype=float)
+        if t.shape != (3,) or q.shape != (4,) or not np.isfinite(t).all() or not np.isfinite(q).all():
+            raise ValueError("Frame3 requires finite xyz and wxyz fields")
+        if np.linalg.norm(q) < 1e-12:
+            raise ValueError("Frame3 quaternion must be nonzero")
+        object.__setattr__(self, "translation", tuple(t))
+        object.__setattr__(self, "quaternion", tuple(quat_canonical(q)))
+
+    def rot(self) -> np.ndarray:
+        w, x, y, z = self.quaternion
+        return np.array([
+            [1 - 2 * (y*y + z*z), 2 * (x*y - z*w), 2 * (x*z + y*w)],
+            [2 * (x*y + z*w), 1 - 2 * (x*x + z*z), 2 * (y*z - x*w)],
+            [2 * (x*z - y*w), 2 * (y*z + x*w), 1 - 2 * (x*x + y*y)],
+        ])
+
+    def inverse(self) -> "Frame3":
+        w, x, y, z = self.quaternion
+        return Frame3(tuple(-self.rot().T @ self.translation), (w, -x, -y, -z))
+
+    def compose(self, other: "Frame3 | Frame2") -> "Frame3":
+        other = other.as_se3() if isinstance(other, Frame2) else other
+        t = self.rot() @ other.translation + self.translation
+        return Frame3(tuple(t), tuple(_quat_left(self.quaternion) @ other.quaternion))
+
+    def as_se2(self) -> Frame2:
+        if not np.allclose(self.rot()[2], [0, 0, 1], atol=1e-9, rtol=0):
+            raise ValueError("A tilted frame cannot transform a planar pose or velocity")
+        return Frame2(*self.translation[:2], quat_to_yaw(self.quaternion))
+
 
 def _rot_cov(R: np.ndarray, var2: np.ndarray) -> np.ndarray:
     C = R @ np.diag(var2) @ R.T
     return np.diag(C).copy()
 
 
-def transform_value(prop: Prop, value, variance, T: Frame2):
+def transform_value(prop: Prop, value, variance, T: Frame2 | Frame3):
     """Map a value expressed in frame A to frame B, where T = pose of A in B.
 
     Returns (value, variance) as float64 arrays.
     """
     v = np.asarray(value, np.float64).copy()
     var = np.asarray(variance, np.float64).copy()
+    if prop in (Prop.POSE3, Prop.EE_POSE, Prop.WRENCH):
+        spatial = T.as_se3() if isinstance(T, Frame2) else T
+        R = spatial.rot()
+        v[:3] = R @ v[:3]
+        var[:3] = _rot_cov(R, var[:3])
+        if prop == Prop.WRENCH:
+            v[3:6] = R @ v[3:6]
+            var[3:6] = _rot_cov(R, var[3:6])
+        else:
+            v[:3] += spatial.translation
+            Q = _quat_left(spatial.quaternion)
+            v[3:7] = quat_canonical(Q @ v[3:7])
+            var[3:7] = _rot_cov(Q, var[3:7])
+        return v, var
+    if prop not in (Prop.POSE2, Prop.VEL2, Prop.COMMAND):
+        return v, var
+    if isinstance(T, Frame3):
+        T = T.as_se2()
     R = T.rot()
     if prop == Prop.POSE2:
         p = R @ v[:2] + np.array([T.x, T.y])
@@ -91,6 +156,12 @@ def convert_length_units(prop: Prop, value, variance, from_scale: float, to_scal
     if prop == Prop.POSE2:
         v[:2] *= k
         var[:2] *= k * k
+    elif prop in (Prop.POSE3, Prop.EE_POSE):
+        v[:3] *= k
+        var[:3] *= k * k
+    elif prop == Prop.WRENCH:
+        v[3:6] *= k
+        var[3:6] *= k * k
     elif prop in (Prop.VEL2,):
         v[:2] *= k
         var[:2] *= k * k
@@ -127,8 +198,14 @@ def quat_canonical(q):
     """Canonicalise a unit quaternion (w,x,y,z) sign: q and -q are the same
     orientation; returns the representative with w >= 0."""
     q = np.asarray(q, np.float64)
+    if q.shape != (4,):
+        raise ValueError("Expected a wxyz quaternion")
+    scale = np.max(np.abs(q))
+    if not np.isfinite(scale) or scale == 0:
+        raise ValueError("Expected a finite nonzero quaternion")
+    q = q / scale
     q = q / np.linalg.norm(q)
-    return -q if q[0] < 0 else q
+    return -q if q[np.flatnonzero(q)[0]] < 0 else q
 
 
 def quat_to_yaw(q) -> float:

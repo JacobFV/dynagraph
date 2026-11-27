@@ -64,21 +64,41 @@ def repeat_batch(b, n):
 
 
 # ----------------------------------------------------------------------------- prediction metrics
+def central_coverage(z, threshold=1.2816):
+    """Coverage over labelled slots; NaN denotes a padded or unlabelled slot."""
+    valid = ~np.isnan(z)
+    return float(np.mean(np.abs(z[valid]) < threshold)) if valid.any() else float("nan")
+
+
+def load_candidate(args, device):
+    from physmem.models.v3.belief import LBSI
+    from physmem.v3_chain import load
+
+    model, _ = load(args.ckpt, device)
+    run = os.path.basename(args.ckpt)[:-3]
+    if args.analytic_rollout:
+        from physmem.models.v3.analytic import AnalyticStoreRollout
+        if not isinstance(model, LBSI):
+            raise ValueError("The analytic rollout requires an Arm I checkpoint")
+        model.roll = AnalyticStoreRollout().eval()
+        run += "_hybrid"
+    return model, run
+
+
 def predict(args):
     import torch
     from physmem.models.v3 import belief as B
-    from physmem.v3_chain import load
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model, ck = load(args.ckpt, dev)
-    run = os.path.basename(args.ckpt)[:-3]
+    model, run = load_candidate(args, dev)
     st = B.ChainStore(os.path.join(args.data, f"{args.split}.npz"), dev)
     drop = {} if args.cond == "full" else {args.cond: True}
     rows = st.rows()
     res = {}
+    bs = 8 if model.kind == "arm_i_inkling" else 1024
     for K in [int(x) for x in args.passes.split(",")]:
         FE, PE, PZ, PS, PM, XS, XZ, LAW = [], [], [], [], [], [], [], []
-        for i in range(0, len(rows), 1024):
-            r = rows[i:i + 1024]
+        for i in range(0, len(rows), bs):
+            r = rows[i:i + bs]
             b, lab = st.gather(r, drop)
             s = model_predict(model, b, K, _ids(len(r), dev, 1000 + i))
             box = b.ent_type == C.ENT_BOX
@@ -97,7 +117,7 @@ def predict(args):
                    p_z=cat(PZ), p_sd=cat(PS), p_mean=cat(PM), law=cat(LAW))
         np.savez(_out(f"{run}_{args.split}_{args.cond}_K{K}.npz"), **out)
         fe = out["final_err"]
-        summ = dict(final_err_mm=float(np.nanmean(fe) * 1e3), final_cov80=float(np.nanmean(np.abs(out["final_z"]) < 1.2816)),
+        summ = dict(final_err_mm=float(np.nanmean(fe) * 1e3), final_cov80=central_coverage(out["final_z"]),
                     law=float(np.mean(out["law"])))
         for j, nm in enumerate(B.P_FIELDS):
             for k in (0, 1, 3):
@@ -108,7 +128,7 @@ def predict(args):
                     pm_ = out["p_mean"][sel][..., j]; ok = np.isfinite(pm_)
                     tgt = (pm_ - (out["p_z"][sel][..., j] * out["p_sd"][sel][..., j]))[ok]
                     summ[f"{nm}:corr@k{k}"] = float(np.corrcoef(pm_[ok], tgt)[0, 1])
-                    summ[f"{nm}:cov80@k{k}"] = float(np.nanmean(np.abs(out["p_z"][sel][..., j]) < 1.2816))
+                    summ[f"{nm}:cov80@k{k}"] = central_coverage(out["p_z"][sel][..., j])
         res[f"K{K}"] = summ
         print(run, args.split, args.cond, f"K={K}", json.dumps({k: round(v, 3) for k, v in summ.items()}), flush=True)
     json.dump(res, open(_out(f"{run}_{args.split}_{args.cond}.json"), "w"), indent=1)
@@ -154,7 +174,8 @@ class Classical:
 
     def fit(self, e, k_row):
         z = self.z
-        L = int(z["L"][e]); spring = bool(z["lab_spring"][e])
+        L = int(z["L"][e])
+        spring = bool(np.any(z["edge_mask"][e] & (z["edges"][e, :, 2] == C.EDGE_SPRING)))
         D = 2 * L + (1 if spring else 0)
         mean, sd = np.zeros(D), np.ones(D)
         if k_row == 0:
@@ -193,7 +214,7 @@ class Classical:
         """analytic prediction of window k_row from the actor's window-start estimates. th (P,D) -> x (P,NT,L+1)."""
         z = self.z
         L, x0, half = self._row_inputs(e, k_row)
-        spring = bool(z["lab_spring"][e])
+        spring = bool(np.any(z["edge_mask"][e] & (z["edges"][e, :, 2] == C.EDGE_SPRING)))
         th = np.atleast_2d(th)
         m, mu, kk = self.theta_to_params(np.c_[th, np.zeros((len(th), 1))] if not spring else th, L, spring)
         if F is None:
@@ -347,9 +368,7 @@ def causal(args):
     z = dict(np.load(os.path.join(args.data, f"{args.split}.npz")))
     kind = args.ckpt
     if kind not in ("classical", "oracle", "classical_conv"):
-        from physmem.v3_chain import load
-        model, _ = load(args.ckpt, dev)
-        run = os.path.basename(args.ckpt)[:-3]
+        model, run = load_candidate(args, dev)
         st = B.ChainStore(os.path.join(args.data, f"{args.split}.npz"), dev)
     else:
         model, run, st = None, kind, None
@@ -394,9 +413,21 @@ def causal(args):
             bq = with_action(repeat_batch(b, len(F_GRID)), torch.as_tensor(F_GRID, dtype=torch.float32, device=dev),
                              PLAN_T)
             idq = ids.repeat_interleave(len(F_GRID), 0)
+            cached = None
+            if isinstance(model, B.LBSI) and model.paired:
+                # Candidates differ only in the future command. Estimate the current world once.
+                with torch.no_grad():
+                    stores, _ = model.loop(b, 4, ids)
+                cached = B.Store(stores[-1].ent.repeat_interleave(len(F_GRID), 0),
+                                 stores[-1].edge.repeat_interleave(len(F_GRID), 0))
             def plan_F(cl_):
                 cls = tuple((mm.repeat_interleave(len(F_GRID), 0), val.repeat_interleave(len(F_GRID), 0)) for mm, val in cl_)
-                s = model_predict(model, bq, 4, idq, clamps=cls)
+                if cached is None:
+                    s = model_predict(model, bq, 4, idq, clamps=cls)
+                else:
+                    with torch.no_grad():
+                        clamps = [B.anchor_mask(bq), *cls]
+                        s = model.write_future(B.apply_clamps(cached, clamps), bq, idq, cl=clamps)
                 pred = s.xm()[:, L, -1].cpu().numpy() * B.X_SC + org
                 return float(F_GRID[int(np.argmin(np.abs(pred - goal_abs)))])
             F_plain = plan_F(())
@@ -517,6 +548,7 @@ def main(argv=None):
     p.add_argument("--ckpt", required=True); p.add_argument("--data", default="data/v3_chain")
     p.add_argument("--split", default="test"); p.add_argument("--cond", default="full")
     p.add_argument("--passes", default="4")
+    p.add_argument("--analytic-rollout", action="store_true")
     c = sub.add_parser("classical")
     c.add_argument("--data", default="data/v3_chain"); c.add_argument("--split", default="test")
     c.add_argument("--n", type=int, default=None); c.add_argument("--seed", type=int, default=0)
@@ -527,6 +559,7 @@ def main(argv=None):
     q.add_argument("--ckpt", required=True); q.add_argument("--data", default="data/v3_chain")
     q.add_argument("--split", default="test"); q.add_argument("--n", type=int, default=200)
     q.add_argument("--seed", type=int, default=0)
+    q.add_argument("--analytic-rollout", action="store_true")
     a = ap.parse_args(argv)
     {"predict": predict, "classical": classical, "causal": causal, "simcf": simcf}[a.cmd](a)
 

@@ -120,3 +120,83 @@ def test_human_trackset_adapter_duck_typed():
     ev, av = K.human_evidence(ts)
     assert av[0] and ev.shape == (1, 32, len(K.HUMAN_CH)) and np.isfinite(ev).all()
     assert ev[0, -1, 1] < ev[0, 0, 1]                              # wrist moves up (-y)
+
+
+def test_paired_estimator_is_independent_of_future_command(store):
+    from dataclasses import replace
+
+    b, _ = store.gather(store.rows(ks=(3,))[:4])
+    model = B.build("arm_i_paired", d=32).eval()
+    ids = torch.zeros(len(b.xhat), C.N_ENT, B.ID_D)
+    changed = replace(b, action=b.action + torch.tensor([8.0, 0.0]))
+    with torch.no_grad():
+        factual = model(b, passes=2, ids=ids)[-1]
+        edited = model(changed, passes=2, ids=ids)[-1]
+    torch.testing.assert_close(factual.pm(), edited.pm(), rtol=0, atol=0)
+    assert not torch.equal(factual.xm(), edited.xm())
+
+
+def test_inkling_typed_writes_backpropagate_with_language_adapters_off(store):
+    from physmem.models.inkling import tiny_text_model
+    from physmem.models.v3.inkling import InklingBeliefStore
+
+    tm = tiny_text_model(device="cpu")
+    language = torch.arange(8)[None]
+    with torch.no_grad():
+        reference = tm(input_ids=language).last_hidden_state
+    model = InklingBeliefStore(tm, d=32, lora_rank=2)
+    b, _ = store.gather(store.rows(ks=(3,))[:1])
+    ids = torch.zeros(len(b.xhat), C.N_ENT, B.ID_D)
+    stages, _ = model.loop(b, 2, ids)
+    assert not torch.equal(stages[0].pm(), stages[1].pm())
+    stages[-1].pm().square().mean().backward()
+    assert any(m.B.grad is not None and m.B.grad.abs().sum() > 0 for m in model.lora)
+    assert all(m.mode == "off" for m in model.lora)
+    with torch.no_grad():
+        torch.testing.assert_close(tm(input_ids=language).last_hidden_state, reference, rtol=0, atol=0)
+    checkpoint = model.adapter_state()
+    assert checkpoint and all(name.endswith((".A", ".B")) for name in checkpoint if name.startswith("tm."))
+    model.load_adapter_state(checkpoint)
+
+
+def test_scheduled_actor_anchors_replace_retract_and_reject_labels(store):
+    from physmem.schema import Provenance
+    from physmem.memory import PrivilegedInputError
+
+    b, _ = store.gather(store.rows(ks=(3,))[:1])
+    m = B.build("arm_i_paired", d=32).eval()
+    ids = torch.zeros(1, C.N_ENT, B.ID_D)
+    source = Provenance.ESTIMATED
+    updated = torch.tensor(2.1, requires_grad=True)
+    edits = (
+        B.AnchorEdit(0, 0, 1, "mass", 1.9, source),
+        B.AnchorEdit(1, 0, 1, "mass", updated, source, log_variance=-3.0),
+        B.AnchorEdit(2, 0, 1, "mass", None, source),
+    )
+    stages = m(b, passes=3, ids=ids, anchors=edits)
+    torch.testing.assert_close(stages[0].pm()[0, 1, 0], torch.tensor(1.9))
+    torch.testing.assert_close(stages[1].pm()[0, 1, 0], updated)
+    torch.testing.assert_close(stages[1].plv()[0, 1, 0], torch.tensor(-3.0))
+    assert not torch.isclose(stages[2].pm()[0, 1, 0], updated)
+    stages[1].pm()[0, 1, 0].backward()
+    torch.testing.assert_close(updated.grad, torch.ones_like(updated))
+    with pytest.raises(PrivilegedInputError):
+        m(b, passes=1, ids=ids, anchors=(B.AnchorEdit(0, 0, 1, "mass", 1.0, Provenance.PRIVILEGED_LABEL),))
+
+
+def test_coverage_ignores_unlabelled_slots():
+    from physmem.v3_chain_eval import central_coverage
+
+    assert central_coverage(np.array([0.0, np.nan, 1.28, 2.0, np.nan, np.inf])) == 0.5
+
+
+def test_analytic_rollout_edge_mask_blocks_contact_transport():
+    run = C.AnalyticChain.run(
+        x0=(0.0, 0.04, 0.10), half=(0.023, 0.024), mass=np.full((2, 2), 0.5),
+        mu=np.full((2, 2), 0.2), k=0.0, spring=False, F=10.0, T=0.2,
+        contact_mask=np.array([[True, True], [True, False]]), record_dynamics=True,
+    )
+    assert run["x"][0, -1, 2] > 0.10
+    assert np.allclose(run["x"][1, :, 2], 0.10)
+    assert run["impulse"][0, -1, 1] > 0
+    assert np.allclose(run["impulse"][1, :, 1], 0)

@@ -123,3 +123,33 @@ def test_galilean_shift_preserves_relative_quantities():
     a, _ = galilean_shift(Prop.POSE2, p1, np.zeros(4), u, t)
     b, _ = galilean_shift(Prop.POSE2, p2, np.zeros(4), u, t)
     assert np.allclose(b[:2] - a[:2], p2[:2] - p1[:2])
+
+
+def test_spatial_pose_through_sensor_and_robot_frames():
+    from physmem.frames import Frame3
+    from physmem.schema import Edge, Rel, RelationStep
+
+    s = math.sqrt(0.5)
+    b = WorldBelief("ep")
+    b.register_frame("pusher", "world", Frame2(0.5, 0.0, 0.0))
+    camera = Frame3((0.1, 0.2, 0.3), (s, 0.0, s, 0.0))
+    b.register_frame("camera", "pusher", camera)
+    b.add_entity(EntityDescriptor("box", EntityType.OBJECT))
+    b.add_entity(EntityDescriptor("hand", EntityType.PUSHER))
+    b.add_edge(Edge("hand", "box", Rel.CONTACTING))
+    measured = (0.1, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0)
+    b.ingest_events([ObservationEvent("e3", "ep", "box", Prop.POSE3, measured, (1e-6,) * 7,
+                                      "camera", 0, 0, "rgbd")], now=0)
+    world, _, _ = b.resolve_query("box", Prop.POSE3)
+    assert np.allclose(world, (0.6, 0.2, 0.2, s, 0, s, 0))
+    localized, _, _ = b.resolve_query("box", Prop.POSE3, target_frame="camera")
+    assert np.allclose(localized, measured)
+    wrench, var = transform_value(Prop.WRENCH, (1, 0, 0, 2, 0, 0), (1,) * 6, camera)
+    assert np.allclose(wrench, (0, 0, -1, 0, 0, -2))
+    assert np.allclose(var, 1)
+    from physmem.models.v3.belief import AnchorEdit, X_SC
+
+    anchor = AnchorEdit.from_belief(b, pass_index=0, row=0, entity=1, entity_id="hand",
+                                    property_name="pose", chain_frame="pusher",
+                                    relation_path=(RelationStep(Rel.CONTACTING),))
+    assert math.isclose(anchor.value, 0.1 / X_SC)

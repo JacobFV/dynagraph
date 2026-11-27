@@ -12,7 +12,7 @@ import os
 
 import numpy as np
 
-from physmem.v3_chain_eval import RESULTS, boot_ci, summarize_causal
+from physmem.v3_chain_eval import RESULTS, boot_ci, central_coverage, summarize_causal
 
 
 def ev(name):
@@ -142,7 +142,7 @@ def main(argv=None):
                         t_ = (m_ - pz[..., j] * ps[..., j])[ok]
                         return np.corrcoef(m_[ok], t_)[0, 1] if ok.sum() > 10 else np.nan
                     lines.append(f"| {r} | {cond} | {K} | {np.nanmean(fe) * 1e3:.1f} | {np.nanmean(sd) * 1e3:.1f} | "
-                                 f"{np.nanmean(np.abs(fz) < 1.2816):.3f} | {np.nanmean(pe[..., 0]):.3f} | "
+                                 f"{central_coverage(fz):.3f} | {np.nanmean(pe[..., 0]):.3f} | "
                                  f"{np.nanmean(pe[..., 1]):.3f} | {np.nanmean(pe[..., 2]):.3f} | {corr(0):.3f} | "
                                  f"{corr(1):.3f} |")
             if os.path.exists(ev(f"{r}_{a.split}_full_K4.npz")) and os.path.exists(ev(f"{r}_{a.split}_no_anchor_K4.npz")):

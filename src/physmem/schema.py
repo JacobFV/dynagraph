@@ -197,6 +197,14 @@ class Edge:
 
 
 @dataclass(frozen=True)
+class RelationStep:
+    """Follow an actor-known relation toward its destination or in reverse."""
+
+    relation: Rel
+    reverse: bool = False
+
+
+@dataclass(frozen=True)
 class CapabilityDescriptor:
     """Embodiment capability contract (no vendor constants in the core)."""
 
