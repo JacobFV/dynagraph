@@ -113,3 +113,16 @@ still misses 0.80, and the factual closed-loop error rises from 8.59 to
 9.99 mm (paired +1.40 mm [−0.45, +3.34]). The candidate remains a
 development model, with no confirmatory test run.
 [Metrics and artifact digests](../results/v3/arm_i_force_pairs_val.json)
+
+## Decision-error decomposition, VAL
+
+Use the first 100 cached VAL causal episodes, the force-pair checkpoint, four
+passes, and the existing force library and goals. Evaluate a factorial of
+rollout (learned / analytic), parameter input (learned / classical / true),
+and initial-state input (learned / actor tracker with zero velocity / true).
+Use the same ±0.67 property edit and action selection in every arm. Report
+A3, paired 95% intervals, action ties, endpoint picks, factual closed-loop
+error, and the outcome change after applying the edit. The true inputs are
+diagnostic ceilings only. No test rows or thresholds change. A3 ≥ 0.80 in an
+actor-legal arm triggers a full A1–A4 VAL evaluation of that arm before
+considering confirmation on fresh seeds.
