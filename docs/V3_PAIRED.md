@@ -291,3 +291,13 @@ parameter blending or further fit. Score A1–A4 and A6 on the same 100
 registered VAL cases, alongside the single-estimator simulator arm.
 Report paired A3 and factual error differences. This diagnostic uses VAL
 only and is independent of the frozen test3 run.
+
+### Separate-estimator outcome
+
+The frozen force-pair parameter estimate with the calibrated pose and velocity
+improves factual error from 10.06 to 8.00 mm (paired difference −2.06 mm
+[−3.51, −0.66]) and passes A6. Action-sign agreement falls from 0.819 to
+0.766 (paired difference −0.053 [−0.128, +0.021], 94 eligible episodes).
+This VAL candidate misses the primary action criterion.
+
+[Paired metrics and checkpoint hashes](../results/v3/split_estimator_val.json)

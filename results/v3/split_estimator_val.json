@@ -1,0 +1,85 @@
+{
+  "checkpoints": {
+    "arm_i_state_refit_s0": "e488fc2da5d12d339e78f14cd71e15281e11389129f5b065653b877f8ef58f6d",
+    "arm_i_force_pairs_s0": "2a251bf75ab8221090e451054ff539d6458fcc1448fd01448558a3e1c57af2cb"
+  },
+  "scores": {
+    "sign_own_final": 0.927536231884058,
+    "n_own_final": 69,
+    "sign_other_final": 0.8918918918918919,
+    "n_other_final": 74,
+    "corr_own_final": 0.7891487029594447,
+    "ratio_own_final": 0.8339050323308249,
+    "sign_own_t06": 0.9558823529411765,
+    "n_own_t06": 68,
+    "sign_other_t06": 0.9583333333333334,
+    "n_other_t06": 72,
+    "corr_own_t06": 0.876665267015307,
+    "ratio_own_t06": 0.8239314675302143,
+    "sign_own_t03": 1.0,
+    "n_own_t03": 59,
+    "sign_other_t03": 0.9696969696969697,
+    "n_other_t03": 66,
+    "corr_own_t03": 0.9271186440677968,
+    "ratio_own_t03": 0.8455469534128092,
+    "sign_imp_in": 0.9418604651162791,
+    "n_imp_in": 86,
+    "sign_action": 0.7659574468085106,
+    "n_action": 94,
+    "real_cf_edit_minus_noedit_mm": -4.862969060369984,
+    "real_cf_ci_mm": [
+      -7.2215623097744235,
+      -2.466291215512383
+    ],
+    "closed_loop_err_mm": 7.996698538553542,
+    "closed_loop_succ15": 0.83,
+    "oracle_closed_loop_err_mm": 0.0,
+    "p_err_ontime": 0.42551394931972025,
+    "f_err_ontime_mm": 9.40663760091411,
+    "p_err_late": 0.42785793013870715,
+    "f_err_late_mm": 9.600675658439286,
+    "p_err_never": 0.4401203011348844,
+    "f_err_never_mm": 10.420045354403555,
+    "p_err_late_minus_never_ci": [
+      -0.020540178755298257,
+      -0.005035596231929958
+    ],
+    "edge_block_frac_B2_suppressed": 1.0,
+    "n_edge_block": 48,
+    "edge_block_B1_sign": 0.6133333333333333,
+    "n_edge_block_B1": 75
+  },
+  "passed": {
+    "A1": true,
+    "A2": true,
+    "A3": false,
+    "A4": true,
+    "A6": true
+  },
+  "paired_candidate_minus_reference": {
+    "own_box_sign": {
+      "mean": 0.0,
+      "ci95": [
+        -0.043478260869565216,
+        0.043478260869565216
+      ],
+      "n": 69
+    },
+    "action_sign": {
+      "mean": -0.05319148936170213,
+      "ci95": [
+        -0.1276595744680851,
+        0.02127659574468085
+      ],
+      "n": 94
+    },
+    "factual_error_m": {
+      "mean": -0.0020612386186972505,
+      "ci95": [
+        -0.003511355541020363,
+        -0.0006557415047820134
+      ],
+      "n": 100
+    }
+  }
+}
