@@ -193,3 +193,15 @@ Run the trained state-refit checkpoint with the existing analytic rollout as
 a separate actor-legal control. Use the unchanged 100 VAL cases and A1–A4
 criteria with fitted parameters and initial state. This isolates compatibility
 with known dynamics after the velocity is supervised.
+
+## Simulator-backed actor control, VAL
+
+Evaluate the supervised state-estimator checkpoint with a model-based
+rollout using the known chain mechanism and actor-observed shape and spring
+rest map. The simulator receives only the model's parameter and state slots,
+the observations' geometry and graph, and the requested force and duration.
+Use projected nonpenetrating starting poses and the existing force grid.
+Sample no true parameters or true start state for the actor. Run unchanged
+A1–A4 on the first 100 cached VAL episodes. This is a hybrid engineering
+control using the known simulator family. Report it separately from learned
+rollouts and keep held-out seeds sealed unless the VAL criteria pass.
