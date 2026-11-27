@@ -110,7 +110,14 @@ class InklingBeliefStore(LBSI):
         prefix = self.context_proj(context)
         sequence = torch.stack([mode, prefix, query], dim=2).flatten(0, 1)
         sequence = sequence.to(self.tm.embed_tokens.weight.dtype)
-        readout = (checkpoint(self._core, sequence, k > 0, use_reentrant=False)
-                   if torch.is_grad_enabled() else self._core(sequence, k > 0))
+        if torch.is_grad_enabled():
+            # Queries have independent native sequences. Recompute one at a
+            # time so frozen expert weights saved for backward fit the GPU cap.
+            readout = torch.cat([
+                checkpoint(self._core, query_sequence, k > 0, use_reentrant=False)
+                for query_sequence in sequence.split(1)
+            ])
+        else:
+            readout = self._core(sequence, k > 0)
         update = self.output_proj(readout).reshape_as(state)
         return self.write_state(store, state + update)
