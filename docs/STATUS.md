@@ -23,7 +23,9 @@ remain the source for replaying registered results.
   action-sign agreement on VAL. The known-mechanism simulator rollout with
   learned estimates reaches 0.819 on VAL and 0.829 on 200 fresh length-1–3
   chains, clearing all four primary checks on both. The classical analytic
-  reference has lower factual error on the fresh episodes.
+  reference has lower factual error on the fresh episodes. On 200 held-out
+  four-box chains, action direction scores 0.786 and the realized-outcome
+  interval includes zero.
   The pinned-checkpoint Inkling smoke job is queued behind the existing
   heavy-lane language run. A bounded training pilot checks starting-velocity
   supervision and graph-only entity routing after the smoke succeeds.

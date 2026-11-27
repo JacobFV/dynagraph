@@ -333,3 +333,38 @@ PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
     --inkling-path ~/dynagraph/ckpt/Inkling-2-Mini \
     --out results/v3/checkpoints/arm_i_inkling_pilot_s0.pt
 ```
+
+## Fresh confirmation outcomes
+
+The same fixed estimator and MuJoCo rollout clear all four primary checks
+on 200 fresh chains of lengths 1–3. On 200 held-out four-box chains the
+motion and intermediate-state checks pass, while action direction and
+realized outcome miss their criteria.
+
+| Test | Lengths 1–3 | Held-out length 4 |
+|---|---|---|
+| A1 own final sign, Spearman, other-box sign | 0.928, 0.855, 0.902 | 0.918, 0.834, 0.940 |
+| A2 sign at 0.3 s, 0.6 s, impulse sign | 0.986, 0.922, 0.936 | 0.989, 0.929, 0.821 |
+| A3 action sign | 0.829 (155/187, CI [0.775, 0.882]) | 0.786 (125/159, CI [0.723, 0.849]) |
+| A4 edit minus no edit, realized error | −6.35 mm [−8.69, −4.10] | −1.18 mm [−2.77, +0.38] |
+| A6 delayed evidence | Pass | Pass |
+| A7 downstream suppression, upstream sign | 1.000, 0.654 (fail) | 1.000, 0.868 (pass) |
+| Historical-window final-position error | 10.85 mm | 10.06 mm |
+
+A8 passes with a held-out length-to-primary error ratio of 0.927 against
+the maximum 1.50. A5 is unscored for the deterministic rollout.
+
+The original CEM-plus-analytic reference scores 0.813 on action direction
+and 8.61 mm factual closed-loop error. CEM with the same MuJoCo rollout
+scores 0.770 and 8.92 mm. The hybrid's 10.97 mm factual error is higher by
+2.36 mm [0.54, 4.17] against the analytic reference and by 2.05 mm
+[0.15, 3.91] against CEM with MuJoCo. Its paired action-sign difference
+is +0.016 [−0.048, +0.080] against the analytic reference and +0.059
+[0.000, +0.123] against CEM with MuJoCo.
+
+The complete CPU causal harness took 422 seconds for the learned
+estimator and MuJoCo, 283 for CEM and analytic dynamics, and approximately
+473 for CEM and MuJoCo. Each run processed 200 episodes. These wall times
+include estimation and the full causal evaluation and reflect shared-box load.
+
+[Complete scores, paired intervals and dataset hashes](../results/v3/simulator_confirmation.json)

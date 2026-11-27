@@ -915,3 +915,11 @@ has to be written); a final MODEL_V2 §13 update.
   identifier reassignment. Added explicit starting-velocity supervision.
   The bounded pinned-backbone pilot is queued on the shared heavy lane,
   conditional on the full-backbone smoke succeeding.
+- The 200 held-out four-box chains pass A1, A2, A6 and A7. A3 is
+  0.786 (125/159) and fails. A4 is −1.18 mm [−2.77, +0.38] and
+  fails. A8 passes with a 0.927 length-4 to primary prediction-error
+  ratio. Archived all four arms' scores, wall times and dataset
+  hashes in `results/v3/simulator_confirmation.json`.
+- The integration CPU suite finishes with 253 passed and 10 skipped.
+  The subsequent 39 focused V3 and model checks pass with graph-only
+  Inkling identity routing. The paper builds.
