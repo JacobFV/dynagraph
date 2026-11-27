@@ -55,3 +55,21 @@ The evaluator now supports an exact downstream-removal counterfactual with
 bodies 2 m and could leave a stretched spring attached. The exact mode
 removes those boxes and their spring from the simulator and writes a separate
 cache and result file. Existing A7 fixtures and results retain their protocol.
+
+### Action-grid diagnostic from the archived I2 test2 runs
+
+Among the 173 rows where the oracle changes force, I2 ties in 46, 53 and 80
+rows in seeds 0–2. It moves in the wrong direction in 15, 12 and 17 rows.
+The unedited model chooses a force-grid endpoint in 49–81 rows per seed.
+The oracle chooses an endpoint in three rows, and its median change is
+1.5 N. This is a descriptive post-hoc breakdown of the existing frozen
+results. It supports testing candidate-force response curves directly on
+TRAIN scenes.
+
+Pilot data hashes verified on gb10-direct:
+
+| File | SHA-256 |
+|---|---|
+| `train.npz` | `60017dd01bcf9201d433aaa0372874221f0da054ee265ef5e10cb0d5fa63bbb7` |
+| `val.npz` | `65f22ce3f38afc245a180f5c6a8c3b0fa38a98dd05a4424fef59fe93829da912` |
+| `train_cf.npz` | `a49c867997c7b4ee59113ba38afef988a30c7e92253b0fcf9e9b0ab0a7cbe04d` |
