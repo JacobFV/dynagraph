@@ -215,3 +215,16 @@ def test_exact_edge_counterfactual_removes_downstream_spring():
     assert np.allclose(x[:, 2], trajectory["start_x"][3, 2])
     assert np.allclose(impulse[1], 0)
     assert x[-1, 1] > x[0, 1]
+
+
+def test_state_refit_supervises_only_unanchored_box_velocity():
+    store = B.Store.from_parts(torch.zeros(1, 3, B.NP + 2*B.NT, requires_grad=True),
+                               torch.zeros(1, 3, B.NP + 2*B.NT), torch.zeros(1, C.N_EDGE, B.GFD))
+    target_v = torch.full_like(store.vm(), 0.5)
+    box = torch.tensor([[False, True, False]])
+    targets = (torch.zeros_like(store.pm()), box[..., None].expand_as(store.pm()),
+               torch.zeros_like(store.xm()), target_v, box[..., None].expand_as(store.xm()))
+    grad = torch.autograd.grad(B.estimator_stage_loss(store, targets, box, 1.0)[0], store.ent)[0]
+    grad_v = B.Store(grad, store.edge).vm()
+    assert grad_v[0, 1, 0] == -0.5
+    assert torch.count_nonzero(grad_v) == 1
