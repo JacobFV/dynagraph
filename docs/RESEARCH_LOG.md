@@ -857,3 +857,12 @@ has to be written); a final MODEL_V2 §13 update.
   70 N default increased actuator drive enough to eject the light test block.
   The integrated default restores the previous drive at 48.4 N. Frozen
   stations and archived results retain their recorded configuration.
+
+- The analytic-rollout diagnostic finished on VAL. Its A3 difference from the
+  learned I2 rollout is −0.011 [−0.128, +0.107] with the estimates held fixed.
+- The paired rollout finished on VAL. A1, A2, A4 and A6 pass. A3 is 0.596 and
+  A7 fails. Factual closed-loop error improves by 3.51 mm versus I2 on matching
+  episodes. The registered force-pair follow-up was launched because A3 missed
+  the threshold. Its one-step cache and optimization smoke test passed.
+- Final CPU test run on the integration sources: 250 passed, 10 skipped.
+  All eight Round 6 replay files decode. The paper builds.

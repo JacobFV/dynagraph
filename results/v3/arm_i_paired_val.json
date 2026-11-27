@@ -1,0 +1,74 @@
+{
+  "sign_own_final": 0.9130434782608695,
+  "n_own_final": 69,
+  "sign_other_final": 0.918918918918919,
+  "n_other_final": 74,
+  "corr_own_final": 0.8390573620752649,
+  "ratio_own_final": 0.8134157610730104,
+  "sign_own_t06": 0.9411764705882353,
+  "n_own_t06": 68,
+  "sign_other_t06": 0.9444444444444444,
+  "n_other_t06": 72,
+  "corr_own_t06": 0.8879642707180211,
+  "ratio_own_t06": 0.8659327010371167,
+  "sign_own_t03": 1.0,
+  "n_own_t03": 59,
+  "sign_other_t03": 0.9696969696969697,
+  "n_other_t03": 66,
+  "corr_own_t03": 0.9261835184102865,
+  "ratio_own_t03": 0.8176265943040094,
+  "sign_imp_in": 0.9302325581395349,
+  "n_imp_in": 86,
+  "sign_action": 0.5957446808510638,
+  "n_action": 94,
+  "real_cf_edit_minus_noedit_mm": -4.380023953366859,
+  "real_cf_ci_mm": [
+    -7.152893047615053,
+    -1.7428064374567622
+  ],
+  "closed_loop_err_mm": 8.589961316751054,
+  "closed_loop_succ15": 0.81,
+  "oracle_closed_loop_err_mm": 0.0,
+  "p_err_ontime": 0.4252805983275175,
+  "f_err_ontime_mm": 12.187596377916634,
+  "p_err_late": 0.4283627324551344,
+  "f_err_late_mm": 12.04512552707456,
+  "p_err_never": 0.44117424488067625,
+  "f_err_never_mm": 13.024702217662707,
+  "p_err_late_minus_never_ci": [
+    -0.02090614269301295,
+    -0.0058761295937001705
+  ],
+  "edge_block_frac_B2_suppressed": 0.019230769230769232,
+  "n_edge_block": 52,
+  "edge_block_B1_sign": 0.6933333333333334,
+  "n_edge_block_B1": 75,
+  "prediction_final_error_mm": 16.58610725402832,
+  "paired_minus_i2": {
+    "own_sign": {
+      "mean": -0.028985507246376812,
+      "ci95": [
+        -0.10144927536231885,
+        0.043478260869565216
+      ],
+      "n": 69
+    },
+    "action_sign": {
+      "mean": -0.0425531914893617,
+      "ci95": [
+        -0.14893617021276595,
+        0.06382978723404255
+      ],
+      "n": 94
+    },
+    "closed_loop_error_m": {
+      "mean": -0.0035101573197985196,
+      "ci95": [
+        -0.005595591438127257,
+        -0.0016348962052502487
+      ],
+      "n": 100
+    }
+  },
+  "checkpoint_sha256": "c710c7c5d709d2bfb585b83ef41ce98eeb955574d99ac60ed18ab13ed9a720dc"
+}

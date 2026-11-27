@@ -89,3 +89,17 @@ absolute motion, the effect of a force change and the effect of a property
 edit. Evaluate on the same 100 VAL episodes with the unchanged criteria.
 Retain every attempted checkpoint and corresponding report. Fresh test seeds
 remain unavailable for any development decision.
+
+### Paired-rollout outcome
+
+The paired model passes A1, A2 and A4 on VAL. It misses A3 at 0.596,
+against 0.638 for I2 and a threshold of 0.80. The paired A3 difference is
+−0.043 [−0.149, +0.064] over 94 eligible episodes. Factual closed-loop error
+is 8.59 mm versus 12.10 mm for I2 (paired difference −3.51 mm
+[−5.60, −1.63], 100 episodes). Median own-box edit magnitude is 0.81 times
+the simulator's and mean final-position error over all VAL windows is 16.59 mm.
+
+A6 passes. Parameter error is 0.425 on time, 0.428 with late evidence and
+0.441 when the evidence is withheld. The paired late-minus-withheld interval
+is [−0.021, −0.006]. A7 still fails under the historical edge protocol.
+[Metrics and checkpoint digest](../results/v3/arm_i_paired_val.json)
