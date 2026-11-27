@@ -467,7 +467,9 @@ damage AUC versus 0.840 and 0.717 for its random-init control (one training seed
 On held-out Gen3, full-data world-model damage AUC is 0.778 and gated pretrained \sysI{}
 has 0.707. Base WikiText-2 perplexity is 8.337 over 24,576 tokens and remains 8.337 with the
 gated adapters installed in \sysII{} mode. With ungated LoRA it rises to 52.8.
-Language-mode logits are bit-identical to the base checkpoint with the gate off.
+Language-mode logits are bit-identical to the base checkpoint with the gate off. In a
+256-token generation check, all 12 paired raw skill-routing outputs are identical, as
+are the cleaned outputs of the three paired instruction prompts.
 
 \subsection{Causal edits in contact chains}
 The first explicit per-pass belief store achieves 0.52 own-box sign agreement when a typed

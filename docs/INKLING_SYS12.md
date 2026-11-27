@@ -281,3 +281,11 @@ then `pipeline2.sh` ... `pipeline6.sh`. Unit tests: `python -m pytest -q tests/t
 (~1.8 MN, 12 mm penetration). It produces the constant out-of-range `aux1` (max robot contact / 150) that made the
 v2 sanitize drop every Gen3 row; our Gen3 offline eval masks `aux1`. Success and damage are measured correctly, but
 the arm may be handicapped.
+
+### Integration readout from the 256-token run
+
+The completed base and gated conditions give identical raw generation on all
+12 shared task-routing prompts and identical cleaned answers on all three
+shared instruction prompts. The base condition parses 58 of 60 exact
+skill-and-target answers. The ungated condition was still running when this
+snapshot was collected. [Identity counts](../results/sys12/lang_eval_gen256_identity.json)

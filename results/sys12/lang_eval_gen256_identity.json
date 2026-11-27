@@ -1,0 +1,32 @@
+{
+  "generation_budget": 256,
+  "source": "lang_eval_gen256.json",
+  "completed_arms": [
+    "base",
+    "gated_system2"
+  ],
+  "task_routing_raw": {
+    "n": 12,
+    "identical": 12
+  },
+  "instructions_cleaned": {
+    "n": 3,
+    "identical": 3
+  },
+  "base_all": {
+    "n": 60,
+    "format_valid": 0.9666666666666667,
+    "skill_acc": 0.9666666666666667,
+    "target_acc": 0.9666666666666667,
+    "exact": 0.9666666666666667,
+    "constrained_acc": 0.8333333333333334
+  },
+  "gated_subset": {
+    "n": 12,
+    "format_valid": 0.9166666666666666,
+    "skill_acc": 0.9166666666666666,
+    "target_acc": 0.9166666666666666,
+    "exact": 0.9166666666666666,
+    "constrained_acc": 0.9166666666666666
+  }
+}
