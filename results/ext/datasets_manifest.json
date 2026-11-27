@@ -1,0 +1,158 @@
+{
+ "clevrer": {
+  "README.txt": {
+   "bytes": 4425,
+   "fetched_utc": "2026-11-27T02:50:15Z",
+   "file": "README.txt",
+   "license": "CC0 (README.txt: 'Our dataset is under the CC0.')",
+   "license_source": "http://data.csail.mit.edu/clevrer/README.txt",
+   "local_path": "/home/brandonin/datasets/clevrer/raw/README.txt",
+   "sha256": "a4838cc68b79ba049b54f95def1714cdbbd1380193d7d2a5d1a85440ac862e7b",
+   "url": "http://data.csail.mit.edu/clevrer/README.txt"
+  },
+  "annotation_validation.zip": {
+   "bytes": 78386966,
+   "deleted_after_extraction": true,
+   "deleted_utc": "2026-11-27T02:52:36Z",
+   "extracted_to": "/home/brandonin/datasets/clevrer/extracted",
+   "fetched_utc": "2026-11-27T02:51:30Z",
+   "file": "annotation_validation.zip",
+   "license": "CC0 (README.txt: 'Our dataset is under the CC0.')",
+   "license_source": "http://data.csail.mit.edu/clevrer/README.txt",
+   "local_path": "/home/brandonin/datasets/clevrer/raw/annotation_validation.zip",
+   "n_members": 5000,
+   "sha256": "d89e74714dff7a1117fd113b54af99fbbc51583ebd742c788c484d708eb426d2",
+   "url": "http://data.csail.mit.edu/clevrer/annotations/validation/annotation_validation.zip"
+  },
+  "video_validation.zip": {
+   "bytes": 6206059321,
+   "deleted_after_extraction": true,
+   "deleted_utc": "2026-11-27T05:05:12Z",
+   "extracted_to": "/home/brandonin/datasets/clevrer/extracted",
+   "fetched_utc": "2026-11-27T05:02:27Z",
+   "file": "video_validation.zip",
+   "license": "CC0 (README.txt: 'Our dataset is under the CC0.')",
+   "license_source": "http://data.csail.mit.edu/clevrer/README.txt",
+   "local_path": "/home/brandonin/datasets/clevrer/raw/video_validation.zip",
+   "n_members": 5000,
+   "sha256": "07f6d48bd708c80428684fcf17a7874f6c01fbb82a59b2f79ede199a63db7aae",
+   "url": "http://data.csail.mit.edu/clevrer/videos/validation/video_validation.zip"
+  }
+ },
+ "dexycb": {
+  "20200709-subject-01.tar.gz": {
+   "bytes": 12412314463,
+   "deleted_after_extraction": true,
+   "deleted_utc": "2026-11-27T06:05:00Z",
+   "extracted_to": "/home/brandonin/datasets/dexycb/extracted",
+   "fetched_utc": "2026-11-27T05:58:56Z",
+   "file": "20200709-subject-01.tar.gz",
+   "license": "CC BY-NC 4.0 (non-commercial; research use allowed)",
+   "license_source": "https://dex-ycb.github.io/",
+   "local_path": "/home/brandonin/datasets/dexycb/raw/20200709-subject-01.tar.gz",
+   "n_members": 174680,
+   "sha256": "ce44e97a7567f7fb128b474ae33f327715314956a1c7b24cb08b08bc51cf4303",
+   "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Ehh92wDE3CWAiKG7E9E73HjN2Xk2XfEk"
+  },
+  "20200813-subject-02.tar.gz": {
+   "bytes": 12004145048,
+   "deleted_after_extraction": true,
+   "deleted_utc": "2026-11-27T08:42:04Z",
+   "extracted_to": "/home/brandonin/datasets/dexycb/extracted",
+   "fetched_utc": "2026-11-27T08:41:13Z",
+   "file": "20200813-subject-02.tar.gz",
+   "license": "CC BY-NC 4.0 (non-commercial; research use allowed)",
+   "license_source": "https://dex-ycb.github.io/",
+   "local_path": "/home/brandonin/datasets/dexycb/raw/20200813-subject-02.tar.gz",
+   "n_members": 174008,
+   "sha256": "df785049fdaf9266cbba4102084bd435e72ae12836fa603bdce00182c449bd89",
+   "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Uo7MLqTbXEa-8s7YQZ3duugJ1nXFEo62"
+  },
+  "calibration.tar.gz": {
+   "bytes": 14464,
+   "fetched_utc": "2026-11-27T01:11:34Z",
+   "file": "calibration.tar.gz",
+   "license": "CC BY-NC 4.0 (non-commercial; research use allowed)",
+   "license_source": "https://dex-ycb.github.io/",
+   "local_path": "/home/brandonin/datasets/dexycb/raw/calibration.tar.gz",
+   "sha256": "1f6cb30cfe290833ac66edec919c3b9b3f3937af2ba7bb78f0700a5349edd645",
+   "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1UAwVKT4Rgb1fLcFoa1o71_-0NtSvvLAQ"
+  },
+  "models.tar.gz": {
+   "bytes": 1455399753,
+   "deleted_after_extraction": true,
+   "deleted_utc": "2026-11-27T06:06:18Z",
+   "extracted_to": "/home/brandonin/datasets/dexycb/extracted",
+   "fetched_utc": "2026-11-27T01:33:40Z",
+   "file": "models.tar.gz",
+   "license": "CC BY-NC 4.0 (non-commercial; research use allowed)",
+   "license_source": "https://dex-ycb.github.io/",
+   "local_path": "/home/brandonin/datasets/dexycb/raw/models.tar.gz",
+   "n_members": 226,
+   "sha256": "7b066c369be56d8cd84314d01c0c9169d543f00792f0e26bb787c657bad75d7d",
+   "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1cAzlQBpcTatI5ykYQ8ziQiHLUG_a_UpM"
+  }
+ },
+ "mediapipe_models": {
+  "hand_landmarker.task": {
+   "bytes": 7819105,
+   "fetched_utc": "2026-11-27T00:48:34Z",
+   "file": "hand_landmarker.task",
+   "license": "Apache-2.0 (MediaPipe model cards)",
+   "license_source": "https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker",
+   "local_path": "/home/brandonin/datasets/mediapipe_models/raw/hand_landmarker.task",
+   "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+   "url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task"
+  },
+  "pose_landmarker_full.task": {
+   "bytes": 9398198,
+   "fetched_utc": "2026-11-27T00:48:38Z",
+   "file": "pose_landmarker_full.task",
+   "license": "Apache-2.0 (MediaPipe model cards)",
+   "license_source": "https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker",
+   "local_path": "/home/brandonin/datasets/mediapipe_models/raw/pose_landmarker_full.task",
+   "sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+   "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task"
+  }
+ },
+ "physionpp": {
+  "human_data.zip": {
+   "bytes": 882404,
+   "fetched_utc": "2026-11-27T00:48:40Z",
+   "file": "human_data.zip",
+   "license": "MIT (NeurIPS 2023 D&B supplement: 'All products ... shared under the MIT license')",
+   "license_source": "https://proceedings.nips.cc/paper_files/paper/2023/file/d3e8011c912e651ab2a76e7935a1e464-Supplemental-Datasets_and_Benchmarks.pdf",
+   "local_path": "/home/brandonin/datasets/physionpp/raw/human_data.zip",
+   "sha256": "2441787cec4771d92d869957259c4bd4b5e999dda9e8fd7577d89229b708e3dc",
+   "url": "https://physion-v2.s3.amazonaws.com/human_data.zip"
+  },
+  "readout_data.zip": {
+   "bytes": 2971891321,
+   "deleted_after_extraction": true,
+   "deleted_utc": "2026-11-27T02:04:44Z",
+   "extracted_to": "/home/brandonin/datasets/physionpp/extracted",
+   "fetched_utc": "2026-11-27T02:03:58Z",
+   "file": "readout_data.zip",
+   "license": "MIT (NeurIPS 2023 D&B supplement: 'All products ... shared under the MIT license')",
+   "license_source": "https://proceedings.nips.cc/paper_files/paper/2023/file/d3e8011c912e651ab2a76e7935a1e464-Supplemental-Datasets_and_Benchmarks.pdf",
+   "local_path": "/home/brandonin/datasets/physionpp/raw/readout_data.zip",
+   "n_members": 4896,
+   "sha256": "1bf291c742c29728919d55393d1132a7c039b714d0d1b6e406e601f626a2a137",
+   "url": "https://physion-v2.s3.amazonaws.com/readout_data.zip"
+  },
+  "test_data.zip": {
+   "bytes": 3892107787,
+   "deleted_after_extraction": true,
+   "deleted_utc": "2026-11-27T02:50:49Z",
+   "extracted_to": "/home/brandonin/datasets/physionpp/extracted",
+   "fetched_utc": "2026-11-27T02:50:13Z",
+   "file": "test_data.zip",
+   "license": "MIT (NeurIPS 2023 D&B supplement: 'All products ... shared under the MIT license')",
+   "license_source": "https://proceedings.nips.cc/paper_files/paper/2023/file/d3e8011c912e651ab2a76e7935a1e464-Supplemental-Datasets_and_Benchmarks.pdf",
+   "local_path": "/home/brandonin/datasets/physionpp/raw/test_data.zip",
+   "n_members": 5955,
+   "sha256": "166627f988739cf37b6b4673a5a63727c4dfd68501bee64d802086e5fa5c4f5c",
+   "url": "https://physion-v2.s3.amazonaws.com/test_data.zip"
+  }
+ }
+}
