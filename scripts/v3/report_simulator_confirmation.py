@@ -1,6 +1,7 @@
 """Summarize the complete fixed-checkpoint simulator-backed confirmation."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -20,7 +21,26 @@ def complete_records(path):
     return rows
 
 
-def report(directory, data):
+def compare(actor, reference):
+    keys = ("e", "box", "prop", "sign", "goal_abs", "F_or0", "F_or1")
+    if any(any(a[k] != b[k] for k in keys) for a, b in zip(actor, reference)):
+        raise ValueError("Classical and learned-estimator cases do not match")
+    comparison = {}
+    for key, a, b in zip(("own_box_sign", "action_sign", "factual_error_m"),
+                         causal_episode(actor), causal_episode(reference)):
+        mean, low, high, n = paired(a, b)
+        comparison[key] = dict(mean=mean, ci95=[low, high], n=n)
+    return comparison
+
+
+def causal_seconds(path):
+    progress = re.findall(rf"causal {N_EPISODES}/{N_EPISODES} (\d+)s", path.read_text())
+    if len(progress) != 1:
+        raise ValueError(f"Missing unique final causal timing: {path}")
+    return int(progress[0])
+
+
+def report(directory, data, logs):
     records, arms = {}, {}
     for split in ("test3", "test3_L4"):
         manifest = json.loads((data / split / "manifest.json").read_text())[f"{split}.npz"]
@@ -39,16 +59,18 @@ def report(directory, data):
         arms[split] = dict(scores=scores, passed=verdict, history_error_mm=float(np.mean(list(errors.values())) * 1e3),
                            manifest=manifest)
     classical = complete_records(directory / "classical_exact_edges_test3_causal.json")
-    keys = ("e", "box", "prop", "sign", "goal_abs", "F_or0", "F_or1")
-    if any(any(a[k] != b[k] for k in keys) for a, b in zip(records["test3"], classical)):
-        raise ValueError("Classical and learned-estimator cases do not match")
-    comparison = {}
-    for key, a, b in zip(("own_box_sign", "action_sign", "factual_error_m"),
-                         causal_episode(records["test3"]), causal_episode(classical)):
-        mean, low, high, n = paired(a, b)
-        comparison[key] = dict(mean=mean, ci95=[low, high], n=n)
+    matched = complete_records(directory / "classical_simulator_exact_edges_test3_causal.json")
+    matched_scores = summarize_causal(matched)
+    timing = {
+        arm: causal_seconds(logs / f"confirm_{arm}_test3.log")
+        for arm in ("simulator", "classical", "classical_simulator")
+    }
     ratio = arms["test3_L4"]["history_error_mm"] / arms["test3"]["history_error_mm"]
-    return dict(actor=arms, classical_test3=summarize_causal(classical), actor_minus_classical=comparison,
+    return dict(actor=arms, classical_test3=summarize_causal(classical),
+                actor_minus_classical=compare(records["test3"], classical),
+                classical_simulator_test3=dict(scores=matched_scores, passed=primary_criteria(matched_scores)),
+                actor_minus_classical_simulator=compare(records["test3"], matched),
+                causal_run_wall_seconds=timing,
                 held_out_length_ratio=ratio, A8=ratio <= 1.5)
 
 
@@ -56,5 +78,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--eval", type=Path, default=Path("results/v3/eval"))
     parser.add_argument("--data", type=Path, default=Path("data/v3_confirm"))
+    parser.add_argument("--logs", type=Path, default=Path("logs"))
     args = parser.parse_args()
-    print(json.dumps(report(args.eval, args.data), indent=2, allow_nan=False))
+    print(json.dumps(report(args.eval, args.data, args.logs), indent=2, allow_nan=False))
