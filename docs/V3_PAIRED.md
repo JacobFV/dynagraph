@@ -277,3 +277,17 @@ estimator, including paired learned-minus-CEM A3 and factual realized errors,
 A1–A4, and the cost of each rollout. This secondary comparison tests the value
 of the learned estimator conditional on the shared rollout. The primary
 confirmation protocol and claim remain as registered above.
+
+## Separate state and parameter estimates, VAL
+
+Test whether supervising velocity can improve current-state calibration
+while preserving the original model's use of late evidence for parameters.
+Use the four-pass original force-pair checkpoint for all physical parameter
+means and variances, and the four-pass state-refit checkpoint for current
+pose and velocity. Both are frozen and see the same observations, masking
+schedule, and episode-seeded CPU identifiers. Merge corresponding outputs
+at each pass immediately before the known simulator rollout. Make no
+parameter blending or further fit. Score A1–A4 and A6 on the same 100
+registered VAL cases, alongside the single-estimator simulator arm.
+Report paired A3 and factual error differences. This diagnostic uses VAL
+only and is independent of the frozen test3 run.
