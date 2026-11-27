@@ -27,7 +27,9 @@ ROBOTS = {
         name='panda', kind='arm', xml='menagerie_extra/franka_emika_panda/panda.xml',
         effectors=(EffectorCfg(name='hand', joints=tuple(f'joint{i}' for i in range(1, 8)), site_body='hand',
                                tcp_pos=(0, 0, 0.1034), home=(0, -0.1104, 0, -2.273, 0, 2.1626, -0.7854),
-                               gripper=GripperCfg(kind='parallel', actuators=('actuator8',), closed=(0.0,), opened=(0.04,), max_width=0.08, tip=0.009, pad_per_drive=0.47, grip_n=70.0, pad_friction=1.2,
+                               # Preserve the nominal drive across the pad-force recalibration. A 70 N
+                               # default raises drive enough to eject light boxes during closure.
+                               gripper=GripperCfg(kind='parallel', actuators=('actuator8',), closed=(0.0,), opened=(0.04,), max_width=0.08, tip=0.009, pad_per_drive=0.47, grip_n=48.4, pad_friction=1.2,
                                                   force=(70.0,), kd_ratio=0.0, pad_bodies=('left_finger', 'right_finger'))),),
         torque_override={'actuator8': (-280.0, 280.0)},
         reach_m=0.855, payload_kg=3.0, max_ee_speed=1.0, max_ee_force=70.0,
