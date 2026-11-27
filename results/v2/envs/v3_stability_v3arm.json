@@ -1,0 +1,52 @@
+{
+ "cloth_fold/ur5e_2f85": {
+  "n": 5,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.0,
+  "wall_s": 7.91496958732605
+ },
+ "cable_route/ur5e_2f85": {
+  "n": 5,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.0,
+  "wall_s": 13.551095533370972
+ },
+ "stack_overhang/ur5e_2f85": {
+  "n": 5,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 7.243737884898611e-08,
+  "wall_s": 1.9597597122192383
+ },
+ "handover/ur5e_2f85": {
+  "n": 5,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.28035342868861746,
+  "wall_s": 1.5476102828979492
+ },
+ "pour/ur5e_2f85": {
+  "n": 5,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.002951061552030244,
+  "wall_s": 13.902945852279663
+ }
+}

@@ -1240,3 +1240,18 @@ ROBOTS round 7 (shelf_restock / TidyBot):
   about 7 cm before the base reaches the depth round 5 achieved by pushing. Contact-free operation therefore loses
   peg/connector/tool (deep targets). Please consider more under-bench clearance or a 0.55 m top for the
   mobile-manipulator bench.
+
+### V3 environment freeze
+
+All v31 ceiling and stability jobs completed. On granular dosing the
+probe gantry scores 0.45 under nominal, PTA and oracle. On UR5e the three
+rates are 0.40, 0.40 and 0.35. This family measures competence and
+generalization under the current tasks. The 95 stability cases reported
+no errors, instability, acceleration warnings, redraws or integrity
+violations. This scan does not establish task success.
+
+The simulation sources are tagged locally as `envs-v3-frozen-20261127`.
+The `src` tree on gb10-direct is read-only. The sorted source-file SHA-256
+manifest digest matches that tag and is
+`95be72d4d6891f9af6a8f48842a1bb6587c116acbc743e706d12ba7b4b5e826a`.
+[Final paired ceilings](../results/v2/envs/ceiling_v31_vol.md)

@@ -1,0 +1,149 @@
+{
+  "arms": {
+    "learned/learned/learned": {
+      "actor_legal": true,
+      "a3": 0.7340425531914894,
+      "a3_paired_delta": 0.0,
+      "a3_paired_ci": [
+        0.0,
+        0.0
+      ],
+      "ties": 19,
+      "endpoint": 14,
+      "factual_mm": 9.148560577485133,
+      "edit_delta_mm": -4.188849030951644,
+      "edit_delta_ci_mm": [
+        -6.742318978982995,
+        -1.8895786264997403
+      ],
+      "n_eligible": 94
+    },
+    "learned/averaged": {
+      "actor_legal": true,
+      "a3": 0.6808510638297872,
+      "a3_paired_delta": -0.05319148936170213,
+      "a3_paired_ci": [
+        -0.1276595744680851,
+        0.02127659574468085
+      ],
+      "ties": 23,
+      "endpoint": 15,
+      "factual_mm": 8.727589584255007,
+      "edit_delta_mm": -3.4237279059757326,
+      "edit_delta_ci_mm": [
+        -5.463776876795764,
+        -1.6066208992839366
+      ],
+      "n_eligible": 94
+    },
+    "learned/zero": {
+      "actor_legal": true,
+      "a3": 0.7127659574468085,
+      "a3_paired_delta": -0.02127659574468085,
+      "a3_paired_ci": [
+        -0.10638297872340426,
+        0.06382978723404255
+      ],
+      "ties": 19,
+      "endpoint": 14,
+      "factual_mm": 9.178958749354123,
+      "edit_delta_mm": -3.9138250359835745,
+      "edit_delta_ci_mm": [
+        -6.37971091135383,
+        -1.5602364288710195
+      ],
+      "n_eligible": 94
+    },
+    "learned/cuda_assignment": {
+      "actor_legal": true,
+      "a3": 0.6702127659574468,
+      "a3_paired_delta": -0.06382978723404255,
+      "a3_paired_ci": [
+        -0.13829787234042554,
+        0.010638297872340425
+      ],
+      "ties": 23,
+      "endpoint": 18,
+      "factual_mm": 9.985335322405547,
+      "edit_delta_mm": -4.435079596853717,
+      "edit_delta_ci_mm": [
+        -6.893866726195898,
+        -2.2032417230759402
+      ],
+      "n_eligible": 94
+    },
+    "analytic/single": {
+      "actor_legal": true,
+      "a3": 0.7659574468085106,
+      "a3_paired_delta": 0.031914893617021274,
+      "a3_paired_ci": [
+        -0.0425531914893617,
+        0.10638297872340426
+      ],
+      "ties": 11,
+      "endpoint": 10,
+      "factual_mm": 8.803965963992006,
+      "edit_delta_mm": -4.784820688184191,
+      "edit_delta_ci_mm": [
+        -7.117581919146304,
+        -2.558247248665206
+      ],
+      "n_eligible": 94
+    },
+    "analytic/averaged": {
+      "actor_legal": true,
+      "a3": 0.7553191489361702,
+      "a3_paired_delta": 0.02127659574468085,
+      "a3_paired_ci": [
+        -0.06382978723404255,
+        0.10638297872340426
+      ],
+      "ties": 13,
+      "endpoint": 13,
+      "factual_mm": 8.803045282589963,
+      "edit_delta_mm": -4.73785089873,
+      "edit_delta_ci_mm": [
+        -7.172940887965677,
+        -2.365279670222859
+      ],
+      "n_eligible": 94
+    },
+    "analytic/zero": {
+      "actor_legal": true,
+      "a3": 0.7340425531914894,
+      "a3_paired_delta": 0.0,
+      "a3_paired_ci": [
+        -0.0851063829787234,
+        0.0851063829787234
+      ],
+      "ties": 13,
+      "endpoint": 13,
+      "factual_mm": 7.763462743182945,
+      "edit_delta_mm": -5.3274986214184965,
+      "edit_delta_ci_mm": [
+        -7.662966485574286,
+        -3.0645325228443747
+      ],
+      "n_eligible": 94
+    },
+    "analytic/cuda_assignment": {
+      "actor_legal": true,
+      "a3": 0.7127659574468085,
+      "a3_paired_delta": -0.02127659574468085,
+      "a3_paired_ci": [
+        -0.10638297872340426,
+        0.06382978723404255
+      ],
+      "ties": 14,
+      "endpoint": 16,
+      "factual_mm": 8.916309851762236,
+      "edit_delta_mm": -5.236556052628088,
+      "edit_delta_ci_mm": [
+        -7.661538467809784,
+        -2.970228227438507
+      ],
+      "n_eligible": 94
+    }
+  },
+  "n": 100
+}

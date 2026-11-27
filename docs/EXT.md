@@ -534,3 +534,18 @@ has 100 sequences. Of those, 88 and 89 respectively meet the hand-detection
 and lift criteria. The feature queue stages subjects 05 and 06 after their
 archives verify. The H6 evaluator now fits the generic arm's PCA inside each
 grouped TRAIN fold, then applies that fitted transform to the held-out objects.
+
+### Completed Physion++ mass tracking and readout
+
+The official mass test consists of 192 videos. SAM2 agent and patient
+track recall are 0.919 and 0.700 overall, or 0.875 and 0.537 in the
+observation window. A hand-engineered readout fitted on 200 mass videos
+scores 0.517 with observed tracks, 0.514 with constant-velocity
+extrapolation and 0.729 using full videos. Some logistic fits reached
+the readout's iteration cap. The first two results are near chance.
+The full-video figure measures outcome detection.
+
+DexYCB feature processing completed for subject 05 (91 of 100 sequences
+eligible) and VAL subject 06 (88 of 100 eligible).
+[Mass readout](../results/ext/physionpp_ocp_sam2-v1.json) ·
+[Tracking check](../results/ext/physionpp_tracks_validation_test_mass.json)

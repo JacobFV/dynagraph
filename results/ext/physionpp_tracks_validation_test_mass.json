@@ -1,0 +1,21 @@
+{
+ "split": "test",
+ "prop": "mass",
+ "n_trials": 192,
+ "agent": {
+  "frames_visible": 24419,
+  "recall": 0.9189975019452066,
+  "recall_observed_window": 0.8754012068301451,
+  "median_px": 0.7413659221188724,
+  "p90_px": 3.1777454877004216,
+  "frac_within_5px": 0.9459917115993048
+ },
+ "patient": {
+  "frames_visible": 24035,
+  "recall": 0.6996879550655294,
+  "recall_observed_window": 0.5371776410524938,
+  "median_px": 0.46085604158787563,
+  "p90_px": 5.8342845990426895,
+  "frac_within_5px": 0.8816078967711245
+ }
+}

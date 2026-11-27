@@ -1,0 +1,62 @@
+{
+ "pour/probe": {
+  "n": 10,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.013279235894328976,
+  "wall_s": 9.53537197113037
+ },
+ "granular_dose/probe": {
+  "n": 10,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.18806675034898293,
+  "wall_s": 38.61458215713501
+ },
+ "cloth_fold/probe": {
+  "n": 10,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.0,
+  "wall_s": 3.820093607902527
+ },
+ "cable_route/probe": {
+  "n": 10,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.0,
+  "wall_s": 9.82256097793579
+ },
+ "stack_overhang/probe": {
+  "n": 10,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 1.5283856425381823e-07,
+  "wall_s": 0.707233476638794
+ },
+ "handover/probe": {
+  "n": 10,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.42003681854502,
+  "wall_s": 0.48708491325378417
+ }
+}

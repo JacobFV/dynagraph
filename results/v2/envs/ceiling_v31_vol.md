@@ -10,7 +10,9 @@
 | cloth_fold | ur5e_2f85 | 20 | 0.50 | - | 0.50 | +0.00 [+0.00, +0.00] | - | slip 7, perception 2, grasp_miss 1 | slip 7, perception 2, grasp_miss 1 | competence / generalization |
 | g1_push_terrain | g1_dex3 | 20 | 0.20 | 0.10 | 0.15 | -0.05 [-0.15, +0.00] | +0.05 [-0.10, +0.20] | foot_slip 9, jam 4, perception 2, collision 2 | collision 7, foot_slip 6, perception 2, jam 1 | competence / generalization |
 | g1_push_terrain | g1_dex3_fixed | 20 | 1.00 | 1.00 | 1.00 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |  |  | competence / generalization |
-| handover | gen3_2f85 | 20 | 0.75 | 1.00 | 1.00 | +0.25 [+0.10, +0.45] | +0.00 [+0.00, +0.00] |  | tug_or_snatch 5 | decision-relevant |
+| granular_dose | probe | 20 | 0.45 | 0.45 | 0.45 | +0.00 [-0.20, +0.20] | +0.00 [-0.20, +0.20] | place_miss_or_predicate 11 | place_miss_or_predicate 11 | competence / generalization |
+| granular_dose | ur5e_2f85 | 20 | 0.40 | 0.40 | 0.35 | -0.05 [-0.15, +0.00] | -0.05 [-0.15, +0.00] | place_miss_or_predicate 12, perception 1 | place_miss_or_predicate 11, perception 1 | competence / generalization |
+| handover | gen3_2f85 | 20 | 0.75 | 1.00 | 1.00 | +0.25 [+0.05, +0.45] | +0.00 [+0.00, +0.00] |  | tug_or_snatch 5 | decision-relevant |
 | handover | panda | 20 | 0.65 | 0.85 | 0.80 | +0.15 [-0.05, +0.35] | -0.05 [-0.20, +0.10] | collision 2, slip 1, tug_or_snatch 1 | tug_or_snatch 6, slip 1 | decision-relevant |
 | handover | probe | 20 | 0.35 | 0.70 | 0.75 | +0.40 [+0.20, +0.60] | +0.05 [+0.00, +0.15] | grasp_miss 3, slip 2 | grasp_miss 6, tug_or_snatch 4, slip 2, place_miss_or_predicate 1 | decision-relevant |
 | handover | ur5e_2f85 | 20 | 0.55 | 1.00 | 1.00 | +0.45 [+0.25, +0.65] | +0.00 [+0.00, +0.00] |  | tug_or_snatch 9 | decision-relevant |

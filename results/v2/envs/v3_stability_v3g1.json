@@ -1,0 +1,12 @@
+{
+ "g1_push_terrain/g1_dex3": {
+  "n": 10,
+  "errors": 0,
+  "unstable": 0,
+  "badqacc": 0,
+  "redraws": 0,
+  "integrity": 0,
+  "vmax_end": 0.3287108428267648,
+  "wall_s": 4.053418207168579
+ }
+}

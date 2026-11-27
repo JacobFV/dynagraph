@@ -1,0 +1,85 @@
+{
+ "frontend": "sam2-v1",
+ "protocol_note": "official readout model/CV/seeds; readout fit on all local readout trials per property; test = 192/property reconstructed from official human data",
+ "properties": {
+  "mass": {
+   "n_readout": 200,
+   "n_test": 192,
+   "observed": {
+    "runs": [
+     {
+      "n": 192,
+      "accuracy": 0.515625,
+      "best_C": 10.0,
+      "seed": 0
+     },
+     {
+      "n": 192,
+      "accuracy": 0.5260416666666666,
+      "best_C": 0.01,
+      "seed": 1
+     },
+     {
+      "n": 192,
+      "accuracy": 0.5104166666666666,
+      "best_C": 100.0,
+      "seed": 2
+     }
+    ],
+    "mean": {
+     "accuracy": 0.517361111111111
+    }
+   },
+   "observed+simulated": {
+    "runs": [
+     {
+      "n": 192,
+      "accuracy": 0.5,
+      "best_C": 1.0,
+      "seed": 0
+     },
+     {
+      "n": 192,
+      "accuracy": 0.5208333333333334,
+      "best_C": 1000.0,
+      "seed": 1
+     },
+     {
+      "n": 192,
+      "accuracy": 0.5208333333333334,
+      "best_C": 1000.0,
+      "seed": 2
+     }
+    ],
+    "mean": {
+     "accuracy": 0.513888888888889
+    }
+   },
+   "full": {
+    "runs": [
+     {
+      "n": 192,
+      "accuracy": 0.7291666666666666,
+      "best_C": 100.0,
+      "seed": 0
+     },
+     {
+      "n": 192,
+      "accuracy": 0.7291666666666666,
+      "best_C": 100.0,
+      "seed": 1
+     },
+     {
+      "n": 192,
+      "accuracy": 0.7291666666666666,
+      "best_C": 100.0,
+      "seed": 2
+     }
+    ],
+    "mean": {
+     "accuracy": 0.7291666666666666
+    }
+   }
+  }
+ }
+}

@@ -428,6 +428,91 @@
    }
   },
   {
+   "family": "granular_dose",
+   "robot": "probe",
+   "nominal": {
+    "n": 20,
+    "success": 0.45,
+    "causes": {
+     "place_miss_or_predicate": 11
+    }
+   },
+   "probe_then_act": {
+    "n": 20,
+    "success": 0.45,
+    "causes": {
+     "place_miss_or_predicate": 11
+    }
+   },
+   "oracle": {
+    "n": 20,
+    "success": 0.45,
+    "causes": {
+     "place_miss_or_predicate": 11
+    }
+   },
+   "oracle_minus_nominal": {
+    "n": 20,
+    "mean_ci": [
+     0.0,
+     -0.2,
+     0.2
+    ]
+   },
+   "oracle_minus_probe_then_act": {
+    "n": 20,
+    "mean_ci": [
+     0.0,
+     -0.2,
+     0.2
+    ]
+   }
+  },
+  {
+   "family": "granular_dose",
+   "robot": "ur5e_2f85",
+   "nominal": {
+    "n": 20,
+    "success": 0.4,
+    "causes": {
+     "place_miss_or_predicate": 11,
+     "perception": 1
+    }
+   },
+   "probe_then_act": {
+    "n": 20,
+    "success": 0.4,
+    "causes": {
+     "place_miss_or_predicate": 11,
+     "perception": 1
+    }
+   },
+   "oracle": {
+    "n": 20,
+    "success": 0.35,
+    "causes": {
+     "place_miss_or_predicate": 12,
+     "perception": 1
+    }
+   },
+   "oracle_minus_nominal": {
+    "n": 20,
+    "mean_ci": [
+     -0.05,
+     -0.15,
+     0.0
+    ]
+   },
+   "oracle_minus_probe_then_act": {
+    "n": 20,
+    "mean_ci": [
+     -0.05,
+     -0.15,
+     0.0
+    ]
+   }
+  },
+  {
    "family": "handover",
    "robot": "gen3_2f85",
    "nominal": {
@@ -451,7 +536,7 @@
     "n": 20,
     "mean_ci": [
      0.25,
-     0.1,
+     0.05,
      0.45
     ]
    },
@@ -947,6 +1032,7 @@
   "cable_route": "competence / generalization",
   "cloth_fold": "competence / generalization",
   "g1_push_terrain": "competence / generalization",
+  "granular_dose": "competence / generalization",
   "handover": "decision-relevant",
   "pour": "decision-relevant",
   "stack_overhang": "decision-relevant"

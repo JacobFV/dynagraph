@@ -205,3 +205,22 @@ Sample no true parameters or true start state for the actor. Run unchanged
 A1–A4 on the first 100 cached VAL episodes. This is a hybrid engineering
 control using the known simulator family. Report it separately from learned
 rollouts and keep held-out seeds sealed unless the VAL criteria pass.
+
+### State refit and identifier controls
+
+Direct velocity supervision reduces starting-box velocity MAE from 568.9
+to 8.6 mm/s. Starting-box position MAE moves from 1.01 to 1.39 mm. With
+the learned rollout frozen, the refit gets A3 0.649 and factual error
+8.72 mm. With the analytic rollout it gets A3 0.755 and factual error
+10.49 mm. The three other primary checks still pass. The refit with either
+rollout misses the delayed-evidence criterion. Neither decision pathway
+clears the preregistered gate.
+
+Holding CPU execution fixed confirms that numeric identifier choice alone
+moves A3. The single CPU assignment gets 0.734 and the original CUDA
+assignment gets 0.670 in this controlled replay. Averaging across eight
+assignments gives 0.681, and zero vectors give 0.713. Those results do not
+support averaging identifiers as a route past the acceptance threshold.
+
+[State-refit metrics](../results/v3/initial_state_refit_val.json) ·
+[Identifier metrics](../results/v3/identity_sensitivity_val.json)
