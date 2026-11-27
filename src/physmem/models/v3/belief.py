@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import math
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 import torch
@@ -549,8 +549,8 @@ def build(kind, d=128):
     supervision, no laws, never clamped by name -- the matched generic-memory twin)."""
     if kind == "v1":
         return V1(d)
-    if kind == "arm_i":
-        return LBSI(d)
+    if kind in {"arm_i", "arm_i_paired"}:
+        return LBSI(d, paired=kind == "arm_i_paired")
     m = LBS(d, dense=(kind == "dense"))
     if kind == "proj":
         m.kind = "proj"
@@ -772,9 +772,10 @@ class LBSI(LBS):
     """Arm I: learned loop (evidence -> parameter slots and the tau0 state) + non-bypass learned Rollout (future
     beliefs computable ONLY from the slots + tau0 state). Trained with teacher forcing and real MuJoCo do()-pairs."""
 
-    def __init__(self, d=128):
+    def __init__(self, d=128, paired=False):
         super().__init__(d)
-        self.kind = "arm_i"
+        self.kind = "arm_i_paired" if paired else "arm_i"
+        self.paired = paired
         self.roll = Rollout()
 
     def write_future(self, store, b, ids, pm_in=None, block_edges=None, cl=()):
@@ -787,6 +788,9 @@ class LBSI(LBS):
     def loop(self, b, passes, ids, clamps=(), block_edges=None, late_ev=None, late_from=None):
         """the learned loop over evidence: writes parameter slots and the tau0 state only (future fields are reset
         to their uninformative init after every pass, so the loop carries no future-motion channel)."""
+        if self.paired:
+            # A hypothetical command is a rollout input, never evidence about the current world.
+            b = replace(b, action=torch.zeros_like(b.action))
         evtok = self.evidence(b, ids)
         cl = [anchor_mask(b)] + list(clamps)
         init = apply_clamps(init_store(b), cl)
@@ -859,10 +863,8 @@ def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen
         X = torch.where(rsel[:, None, None], Xr / X_SC, X)
         if cf is not None:
             cf = (cf[0] & ~rsel,) + tuple(cf[1:])
-    st0 = tmp[-1]
-    st = model.write_future(Store.from_parts(torch.cat([st0.pm().detach(), st0.xm().detach(), st0.vm().detach()], -1),
-                                             st0.lvs().detach(), st0.edge.detach()), b, ids, pm_in,
-                            block_edges=blk, cl=[anchor_mask(b)])
+    st0 = Store(tmp[-1].ent.detach(), tmp[-1].edge.detach())
+    st = model.write_future(st0, b, ids, pm_in, block_edges=blk, cl=[anchor_mask(b)])
     fm = xmask.clone(); fm[..., 0] = False
     l_x = gnll(st.xm(), st.xlv(), X, fm)
     l_v = gnll(st.vm(), st.vlv(), V, fm if rel is None else fm & ~rel[0][:, None, None])
@@ -872,6 +874,19 @@ def arm_i_loss(model: LBSI, b, lab, passes, tf_prob=0.5, cf=None, law_w=1.0, gen
     bce = F.binary_cross_entropy_with_logits(st.cl(), ct, reduction="none")
     l_c = (bce * cm).sum() / cm.sum().clamp(min=1)
     loss = loss + l_x + l_v + 0.5 * l_c
+    if model.paired and cf is not None and cf[0].any():
+        rows, _, _, _ = cf
+        pair_batch = Batch(**{name: value[rows] for name, value in vars(b).items()})
+        pair_state = Store(st0.ent[rows], st0.edge[rows])
+        factual = model.write_future(pair_state, pair_batch, ids[rows],
+                                     torch.where(pmask, pm_t, est)[rows])
+        model_delta = st.xm()[rows] - factual.xm()
+        observed_delta = (X - xt)[rows]
+        err = F.smooth_l1_loss(model_delta, observed_delta, reduction="none", beta=0.1)
+        mask = fm[rows]
+        delta_loss = (err * mask).sum() / mask.sum().clamp(min=1)
+        loss = loss + 4.0 * delta_loss
+        logs["paired_delta_loss"] = delta_loss.item()
     if law_w > 0:
         si = p_to_si(pm_in)
         mass = torch.where(b.ent_type == C.ENT_PUSHER, torch.full_like(si["mass"], C.PUSHER_M), si["mass"])

@@ -163,6 +163,8 @@ def train(args):
         torch.cuda.set_per_process_memory_fraction(min(1.0, args.gpu_cap_gb * 2 ** 30 / tot))
     tr = B.ChainStore(os.path.join(args.data, "train.npz"), dev, args.max_episodes)
     va = B.ChainStore(os.path.join(args.data, "val.npz"), dev)
+    if args.kind == "arm_i_paired" and (not tr.has_cf or args.cf_frac <= 0 or args.rel_frac != 0):
+        raise ValueError("arm_i_paired requires TRAIN counterfactuals and positive --cf-frac, with --rel-frac 0")
     model = B.build(args.kind, args.d).to(dev)
     nparam = sum(p.numel() for p in model.parameters())
     law_w = 0.0 if args.nolaw else args.law_w
@@ -190,7 +192,7 @@ def train(args):
         b, lab = tr.gather(rows[idx], drop)
         passes = int(torch.randint(args.pmin, args.pmax + 1, (), generator=gen, device=dev))
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda" and not args.no_amp)):
-          if args.kind == "arm_i":
+          if isinstance(model, B.LBSI):
             cf = tr.gather_cf(rows[idx], b, lab, args.cf_frac, gen) if tr.has_cf else None
             rel = tr.gather_rel(rows[idx], args.rel_frac, gen) if (tr.has_cf and getattr(tr, "has_rel", False)
                                                                   and args.rel_frac > 0) else None
@@ -247,7 +249,7 @@ def main(argv=None):
     t = sub.add_parser("train")
     t.add_argument("--data", default="data/v3_chain")
     t.add_argument("--run", required=True)
-    t.add_argument("--kind", default="lbs", choices=["lbs", "v1", "dense", "generic", "proj", "arm_i"])
+    t.add_argument("--kind", default="lbs", choices=["lbs", "v1", "dense", "generic", "proj", "arm_i", "arm_i_paired"])
     t.add_argument("--nolaw", action="store_true")
     t.add_argument("--law-w", type=float, default=1.0)
     t.add_argument("--cf-frac", type=float, default=0.25)
