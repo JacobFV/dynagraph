@@ -18,12 +18,12 @@ remain the source for replaying registered results.
   It accepts scheduled anchors resolved through calibrated spatial frame and
   interaction paths. Tests use a small architecture-matched model.
   [Engineering design](V3_GENERAL.md#system-i-engineering-path)
-- The paired rollout and hybrid diagnostic use VAL data and run in
-  `~/dynagraph_integration` on gb10-direct. Their logs are
-  `logs/paired_val.log` and `logs/analytic_val.log`. The pinned-checkpoint
-  Inkling smoke job queues on the heavy lane behind the existing language
-  evaluation and logs to `logs/inkling_smoke.log`.
-  [Protocol](V3_PAIRED.md)
+- The VAL paired-rollout, analytic swap and force-grid follow-up are complete.
+  The paired rollout improves closed-loop error and passes delayed evidence.
+  The force-grid follow-up reaches 0.670 action-sign agreement against the
+  0.80 threshold. The pinned-checkpoint Inkling smoke job is queued behind
+  the existing heavy-lane language run.
+  [Development results and protocol](V3_PAIRED.md)
 - Round 6 S-lot is complete on the gantry, Panda, UR5e and held-out Gen3. The
   cached estimator and typed model have paired intervals spanning zero in
   all four cells. Eight frozen envs-r7.1 replays completed for significant

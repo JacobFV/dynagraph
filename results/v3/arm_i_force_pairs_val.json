@@ -1,0 +1,75 @@
+{
+  "sign_own_final": 0.9130434782608695,
+  "n_own_final": 69,
+  "sign_other_final": 0.8918918918918919,
+  "n_other_final": 74,
+  "corr_own_final": 0.8112166605772744,
+  "ratio_own_final": 0.8522558830360053,
+  "sign_own_t06": 0.8970588235294118,
+  "n_own_t06": 68,
+  "sign_other_t06": 0.875,
+  "n_other_t06": 72,
+  "corr_own_t06": 0.8511661640645874,
+  "ratio_own_t06": 0.9386147613264437,
+  "sign_own_t03": 1.0,
+  "n_own_t03": 59,
+  "sign_other_t03": 0.9848484848484849,
+  "n_other_t03": 66,
+  "corr_own_t03": 0.8881355932203391,
+  "ratio_own_t03": 0.9371464955133875,
+  "sign_imp_in": 0.9069767441860465,
+  "n_imp_in": 86,
+  "sign_action": 0.6702127659574468,
+  "n_action": 94,
+  "real_cf_edit_minus_noedit_mm": -4.435079596853716,
+  "real_cf_ci_mm": [
+    -6.893866726195897,
+    -2.2032417230759402
+  ],
+  "closed_loop_err_mm": 9.985335322405547,
+  "closed_loop_succ15": 0.76,
+  "oracle_closed_loop_err_mm": 0.0,
+  "p_err_ontime": 0.4252805983275175,
+  "f_err_ontime_mm": 14.713532489258796,
+  "p_err_late": 0.4283627324551344,
+  "f_err_late_mm": 14.754730259301141,
+  "p_err_never": 0.44117424488067625,
+  "f_err_never_mm": 15.594425882445648,
+  "p_err_late_minus_never_ci": [
+    -0.02090614269301295,
+    -0.0058761295937001705
+  ],
+  "edge_block_frac_B2_suppressed": 0.0,
+  "n_edge_block": 55,
+  "edge_block_B1_sign": 0.5866666666666667,
+  "n_edge_block_B1": 75,
+  "prediction_final_error_mm": 19.286046981811523,
+  "force_pair_minus_parent": {
+    "own_sign": {
+      "mean": 0.0,
+      "ci95": [
+        -0.043478260869565216,
+        0.043478260869565216
+      ],
+      "n": 69
+    },
+    "action_sign": {
+      "mean": 0.07446808510638298,
+      "ci95": [
+        -0.010638297872340425,
+        0.1702127659574468
+      ],
+      "n": 94
+    },
+    "closed_loop_error_m": {
+      "mean": 0.0013953740056544934,
+      "ci95": [
+        -0.00045323723261562977,
+        0.0033440525364451324
+      ],
+      "n": 100
+    }
+  },
+  "checkpoint_sha256": "2a251bf75ab8221090e451054ff539d6458fcc1448fd01448558a3e1c57af2cb",
+  "force_cache_sha256": "26a947b20f403ac92d2fa9b6d8b22781557572d4bccbf2d4dc926647640aea84"
+}

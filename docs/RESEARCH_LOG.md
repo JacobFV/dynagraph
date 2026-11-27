@@ -870,3 +870,8 @@ has to be written); a final MODEL_V2 §13 update.
   0.28 good parts per lot, cached estimation 0.31, and always-probe 0.25.
   Typed minus cached is −0.03 [−0.14, +0.07]. The final table includes four
   robots and counts simulator wall-clock timeouts as failures.
+- The candidate-force run completed. Force-pair supervision raises A3 on VAL
+  from 0.596 to 0.670 (+0.074 [−0.011, +0.170]) while increasing factual
+  closed-loop error from 8.59 to 9.99 mm. The A3 criterion remains unmet.
+  Checkpoints, training cache and raw episode records are archived on
+  gb10-direct. The tracked JSON records digests and statistics.

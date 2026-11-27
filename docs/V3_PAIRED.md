@@ -103,3 +103,13 @@ A6 passes. Parameter error is 0.425 on time, 0.428 with late evidence and
 0.441 when the evidence is withheld. The paired late-minus-withheld interval
 is [−0.021, −0.006]. A7 still fails under the historical edge protocol.
 [Metrics and checkpoint digest](../results/v3/arm_i_paired_val.json)
+
+### Candidate-force outcome
+
+The matched force-pair fit completed all 1,000 updates. On VAL, action-sign
+agreement rises from 0.596 to 0.670. The paired difference is +0.074
+[−0.011, +0.170] across 94 eligible episodes. A1, A2 and A4 pass. A3
+still misses 0.80, and the factual closed-loop error rises from 8.59 to
+9.99 mm (paired +1.40 mm [−0.45, +3.34]). The candidate remains a
+development model, with no confirmatory test run.
+[Metrics and artifact digests](../results/v3/arm_i_force_pairs_val.json)
