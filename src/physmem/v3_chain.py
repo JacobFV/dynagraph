@@ -18,7 +18,8 @@ from physmem.models.v3 import chain as C
 
 SEED_BASE = {"train": 0, "val": 1_000_000, "test": 2_000_000, "test_L4": 3_000_000,
              # fresh TEST seed sets for the exploratory arms (V3 §0d): never used before their pre-registration
-             "test2": 4_000_000, "test2_L4": 5_000_000}
+             "test2": 4_000_000, "test2_L4": 5_000_000,
+             "test3": 6_000_000, "test3_L4": 7_000_000}
 
 
 def gen(out, split, n, start=0):
