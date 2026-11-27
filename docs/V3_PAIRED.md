@@ -301,3 +301,20 @@ improves factual error from 10.06 to 8.00 mm (paired difference −2.06 mm
 This VAL candidate misses the primary action criterion.
 
 [Paired metrics and checkpoint hashes](../results/v3/split_estimator_val.json)
+
+## Pinned Inkling engineering pilot
+
+Run only after the pinned snapshot completes the optimizer-step smoke and
+exact language-isolation check. Use the graph-only routing variant, in which
+entity identity affects addressing by graph equality and carries no numeric
+vector. Directly supervise initial velocity with weight 1, alongside the
+existing parameter, pose, trajectory, physical-law and paired-edit losses.
+The pilot uses seed 0, the first 128 TRAIN episodes and first 32 VAL
+episodes, 64 optimizer updates at batch size 1, two physical refinement
+passes, 32-dimensional belief adapters, learning rate 3e-4, paired edit
+fraction 0.5, delayed evidence 0.2 and a process allocator cap of 25 GiB.
+Record validation motion errors before and after training, held-out parameter
+correlations, elapsed time, peak allocated GPU memory, gradient finiteness
+and exact language-state preservation. This is an engineering pilot for the
+full backbone. It uses no contact-chain test episodes and cannot pass the
+learned-dynamics confirmation gate.
