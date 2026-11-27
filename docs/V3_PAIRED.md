@@ -73,3 +73,19 @@ Pilot data hashes verified on gb10-direct:
 | `train.npz` | `60017dd01bcf9201d433aaa0372874221f0da054ee265ef5e10cb0d5fa63bbb7` |
 | `val.npz` | `65f22ce3f38afc245a180f5c6a8c3b0fa38a98dd05a4424fef59fe93829da912` |
 | `train_cf.npz` | `a49c867997c7b4ee59113ba38afef988a30c7e92253b0fcf9e9b0ab0a7cbe04d` |
+
+## Candidate-force response development
+
+Run this follow-up if the paired rollout misses A3 on VAL. Keep its estimator
+frozen and fit the rollout to matched force pairs. Build a TRAIN-only cache
+from the first 1,024 TRAIN episodes at window 3. For each episode sample two
+distinct forces from the registered 29-point lattice and one property edit
+at the registered scale. Replay all four combinations from the same start
+state, with 0.2 s force duration. Use seed 0 throughout. Fit the rollout for
+1,000 AdamW steps at 1e-4 with batches of 64 scenes. Use true parameters only
+to construct training rollout inputs, and keep the actor's estimated initial
+conditions. Use normalized Smooth L1 position loss with equal weights on
+absolute motion, the effect of a force change and the effect of a property
+edit. Evaluate on the same 100 VAL episodes with the unchanged criteria.
+Retain every attempted checkpoint and corresponding report. Fresh test seeds
+remain unavailable for any development decision.
