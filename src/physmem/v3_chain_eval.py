@@ -486,7 +486,8 @@ def causal(args):
             rec["mod_dx_t06"] = (x1a[6, 1:] - x0a[6, 1:]).tolist()
             rec["mod_dx_t03"] = (x1a[3, 1:] - x0a[3, 1:]).tolist()
             def plan_F_an(th):
-                xs = np.stack([cl.predict(e, k, th, F=F, T=PLAN_T)[0][-1, L] for F in F_GRID])
+                candidates = np.repeat(th[None], len(F_GRID), axis=0)
+                xs = cl.predict(e, k, candidates, F=F_GRID, T=PLAN_T)[:, -1, L]
                 return float(F_GRID[int(np.argmin(np.abs(xs - goal_abs)))])
             F_plain = plan_F_an(mean); F_m0 = F_plain; F_m1 = plan_F_an(th1)
         # ---- oracle best actions in the factual and counterfactual worlds, realized outcomes
