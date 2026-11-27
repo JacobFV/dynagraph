@@ -21,7 +21,9 @@ remain the source for replaying registered results.
 - Velocity supervision improves the initial-state estimate from 568.9 to
   8.6 mm/s mean absolute error. The calibrated learned rollout reaches 0.670
   action-sign agreement on VAL. The known-mechanism simulator rollout with
-  learned estimates reaches 0.819 and clears all four primary VAL checks.
+  learned estimates reaches 0.819 on VAL and 0.829 on 200 fresh length-1–3
+  chains, clearing all four primary checks on both. The classical analytic
+  reference has lower factual error on the fresh episodes.
   The pinned-checkpoint Inkling smoke job is queued behind the existing
   heavy-lane language run.
   [Development results and protocol](V3_PAIRED.md)

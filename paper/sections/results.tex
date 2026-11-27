@@ -481,3 +481,13 @@ intermediate-state and realized-outcome checks. Action-sign agreement is 0.647, 
 the learned variant's seed-averaged final-position error is 21.3\,mm versus 11.2\,mm
 for classical over 600 episodes. On held-out length-4 chains no I2 seed achieves a
 significant realized-outcome gain from the edit.
+
+\paragraph{Known-mechanism comparison.}
+Supervising the initial velocity reduces its mean absolute error on validation from
+568.9 to 8.6\,mm/s. A fixed checkpoint using the resulting typed estimates and the
+known MuJoCo mechanism passes the four registered primary checks on 200 fresh
+length-1--3 chains. Action-sign agreement is 0.829 (155/187, \ci{0.775}{0.882}),
+and the edit reduces realized counterfactual error by 6.35\,mm \ci{4.10}{8.69}.
+The classical analytic reference has action-sign agreement of 0.813 and factual
+error of 8.61\,mm versus 10.97\,mm for the hybrid (paired increase 2.36\,mm
+\ci{0.54}{4.17}). The fully learned rollout refit scores 0.670 on validation.

@@ -46,6 +46,10 @@ domains are in progress ([`docs/V3_GENERAL.md`](docs/V3_GENERAL.md)).
 - Arm I2 uses a learned rollout that reads the typed beliefs and initial conditions directly. On fresh seeds,
   it passes the motion, intermediate-state and realized-outcome criteria, but misses the action-sign criterion
   in every seed (0.44–0.65 versus the 0.80 target). Classical reaches 0.82.
+- With supervised initial velocity and the known MuJoCo mechanism, a fixed compact estimator passes all
+  four primary checks on 200 fresh contact chains. Action-sign agreement is 0.829 (155/187 eligible cases),
+  and applying the property edit reduces realized error by 6.35 mm. The classical analytic estimator has
+  lower factual error on those same cases. [Confirmation protocol and results](docs/V3_PAIRED.md)
 - The experimental Inkling adapter reads the graph and writes named beliefs between native middle-layer
   passes. Its current verification is at the engineering level.
 - Generalization across physical domains, learned 3-D rigid-body dynamics, models of other agents,
