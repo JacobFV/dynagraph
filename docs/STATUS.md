@@ -41,7 +41,7 @@ modalities: vision, third-person tracks, proprioception, force/touch and digital
 decisions in **one general model** across domains and embodiments, and the bar is general real-world performance. See
 README "Abstract" and "Distance to the thesis", and [`V3_GENERAL.md`](V3_GENERAL.md) §0.
 
-**Everything so far is in MuJoCo simulation.** Nothing has run on hardware.
+**All closed-loop robot results use MuJoCo simulation.** The external track includes real human-hand observations.
 
 ## 2. Reading order
 

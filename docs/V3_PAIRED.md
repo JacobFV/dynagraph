@@ -37,3 +37,21 @@ the learned-dynamics acceptance threshold unchanged.
 The pilot launcher uses the existing training counter with optimization at
 step 0 and at each step through 4000, for 4001 optimizer updates. The paired
 causal report uses the same 100 archived VAL simulator cases.
+
+### Analytic-rollout outcome
+
+On the 100 VAL causal episodes, replacing I2's learned rollout with the
+analytic rollout leaves action agreement within the paired uncertainty.
+A3 drops from 0.638 to 0.628 (paired difference −0.011 [−0.128, +0.107]).
+Hybrid factual closed-loop error is 2.67 mm higher [−0.31, +5.90] and
+the hybrid intervention's realized-outcome interval spans zero. Median
+edit magnitude improves from 0.71 to 0.91 of the simulator effect. The
+action diagnostic does not identify the learned rollout as the sole
+source of the decision error.
+[Metrics](../results/v3/arm_i2_hybrid_val.json)
+
+The evaluator now supports an exact downstream-removal counterfactual with
+`--exact-edge-removal`. The historical A7 fixture shifted the downstream
+bodies 2 m and could leave a stretched spring attached. The exact mode
+removes those boxes and their spring from the simulator and writes a separate
+cache and result file. Existing A7 fixtures and results retain their protocol.

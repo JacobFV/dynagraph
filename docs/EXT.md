@@ -526,3 +526,11 @@ ssh gb10-direct 'cd ~/dynagraph_ext && grep -v /mass_ pp_readout_jobs.txt > pp_r
 
 # 5. Physion v1 tier B for Drape/Contain/Drop/Dominoes: the colour tracker fails on the patient there.
 ```
+
+### Integration update
+
+Actor-legal feature extraction for DexYCB subjects 03 and 04 finished. Each
+has 100 sequences. Of those, 88 and 89 respectively meet the hand-detection
+and lift criteria. The feature queue stages subjects 05 and 06 after their
+archives verify. The H6 evaluator now fits the generic arm's PCA inside each
+grouped TRAIN fold, then applies that fitted transform to the held-out objects.

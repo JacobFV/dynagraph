@@ -48,8 +48,9 @@ domains are in progress ([`docs/V3_GENERAL.md`](docs/V3_GENERAL.md)).
   in every seed (0.44–0.65 versus the 0.80 target). Classical reaches 0.82.
 - The experimental Inkling adapter reads the graph and writes named beliefs between native middle-layer
   passes. Its current verification is at the engineering level.
-- Generalization across physical domains and modalities, SE(3) interaction-graph traversal, models of other
-  agents, multi-rate control and real-robot performance remain open.
+- Generalization across physical domains, learned 3-D rigid-body dynamics, models of other agents,
+  multi-rate control and real-robot performance remain open. Actor anchors can now resolve through
+  typed interaction relations and calibrated SE(3) frame chains.
 
 See the [V3 causal evaluation](docs/V3_GENERAL.md#0f-selected-arm-on-fresh-test2-seeds) and the
 [paired-rollout experiment](docs/V3_PAIRED.md).
