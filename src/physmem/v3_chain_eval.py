@@ -562,6 +562,18 @@ def boot_ci(d, n=4000, seed=0):
     return float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
 
 
+def primary_criteria(scores):
+    """Registered V3 A1–A4 thresholds shared by selection and confirmation."""
+    return {
+        "A1": (scores["sign_own_final"] >= .85 and scores.get("corr_own_final", 0) >= .60
+               and scores["sign_other_final"] >= .75),
+        "A2": (scores["sign_own_t03"] >= .80 and scores["sign_own_t06"] >= .80
+               and scores.get("sign_imp_in", 0) >= .75),
+        "A3": scores["sign_action"] >= .80,
+        "A4": scores["real_cf_ci_mm"][1] < 0,
+    }
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)

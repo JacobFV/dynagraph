@@ -4,16 +4,13 @@ score = number of A1..A4 passed on VAL (A1: own sign >= .85 & Spearman >= .6 & o
 import json
 import sys
 
-from physmem.v3_chain_eval import summarize_causal
+from physmem.v3_chain_eval import primary_criteria, summarize_causal
 
 
 def score(path):
     s = summarize_causal(json.load(open(path)))
-    a1 = s["sign_own_final"] >= .85 and s.get("corr_own_final", 0) >= .6 and s["sign_other_final"] >= .75
-    a2 = s["sign_own_t03"] >= .80 and s["sign_own_t06"] >= .80 and s.get("sign_imp_in", 0) >= .75
-    a3 = s["sign_action"] >= .80
-    a4 = s["real_cf_ci_mm"][1] < 0
-    return int(a1) + int(a2) + int(a3) + int(a4), dict(A1=a1, A2=a2, A3=a3, A4=a4)
+    criteria = primary_criteria(s)
+    return sum(criteria.values()), criteria
 
 
 cands = {"arm_i": "results/v3/eval/arm_i_s0_val_causal.json", "arm_i2": "results/v3/eval/arm_i2_s0_val_causal.json"}
