@@ -318,3 +318,18 @@ correlations, elapsed time, peak allocated GPU memory, gradient finiteness
 and exact language-state preservation. This is an engineering pilot for the
 full backbone. It uses no contact-chain test episodes and cannot pass the
 learned-dynamics confirmation gate.
+
+The pinned smoke and pilot use `~/dynagraph_integration` on gb10-direct.
+The smoke holds the heavy-lane queue position and writes
+`logs/inkling_smoke.log`. The pilot requires its successful exit, uses
+the same shared `gpu_heavy.sh` lane, and writes `logs/inkling_pilot.log`
+and `results/v3/checkpoints/arm_i_inkling_pilot_s0.pt`. From that worktree,
+the reproducible pilot command inside the heavy lane is:
+
+```bash
+PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+    PYTORCH_ALLOC_CONF=expandable_segments:True nice -n 19 \
+    ~/dynagraph/.venv/bin/python scripts/v3/inkling_pilot.py \
+    --inkling-path ~/dynagraph/ckpt/Inkling-2-Mini \
+    --out results/v3/checkpoints/arm_i_inkling_pilot_s0.pt
+```

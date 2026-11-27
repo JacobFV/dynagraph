@@ -25,7 +25,8 @@ remain the source for replaying registered results.
   chains, clearing all four primary checks on both. The classical analytic
   reference has lower factual error on the fresh episodes.
   The pinned-checkpoint Inkling smoke job is queued behind the existing
-  heavy-lane language run.
+  heavy-lane language run. A bounded training pilot checks starting-velocity
+  supervision and graph-only entity routing after the smoke succeeds.
   [Development results and protocol](V3_PAIRED.md)
 - Round 6 S-lot is complete on the gantry, Panda, UR5e and held-out Gen3. The
   cached estimator and typed model have paired intervals spanning zero in
