@@ -372,3 +372,18 @@ estimator and MuJoCo, 283 for CEM and analytic dynamics, and approximately
 include estimation and the full causal evaluation and reflect shared-box load.
 
 [Complete scores, paired intervals and dataset hashes](../results/v3/simulator_confirmation.json)
+
+### Pinned Inkling pilot outcome
+
+All 64 updates complete with finite gradients. The three-token language
+probe is bit-identical before and after training. Peak CUDA allocation
+is 20.66 GiB and the run takes 267 seconds. Validation final-position
+MAE moves from 160.42 to 146.36 mm, and trajectory MAE moves from 74.04
+to 101.03 mm. At window 3 the trained mass, friction and spring
+correlations are 0.021, −0.012 and 0.385. This establishes a working
+training path with mixed validation accuracy. [Pilot metrics and adapter digest](../results/v3/inkling_pilot_fixed_routing.json)
+
+A fresh load through the standard checkpoint loader exercises the saved
+adapter on one fixed validation row. The learned rollout changes its
+prediction when the force changes and when the mass slot is edited.
+This is a checkpoint verification on one example.

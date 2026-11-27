@@ -941,3 +941,10 @@ has to be written); a final MODEL_V2 §13 update.
   The exploratory same-rule diagnostic finds a native System I bin-lot
   deficit against both MODEL-V2 references and an inconclusive pouch
   gain. Recorded timeout handling and the original row-alignment results.
+- The real-backbone pilot completes 64 optimizer updates and saves a
+  reloadable adapter. It preserves the three-token language probe
+  exactly. Validation final-position MAE improves by 14.06 mm while
+  trajectory MAE rises by 26.99 mm. The restored checkpoint changes
+  its prediction under force and mass edits on one fixed example.
+  Peak CUDA allocation is 20.66 GiB. The full CPU suite passes
+  253 tests with 10 skips after the fixed-routing change.

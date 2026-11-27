@@ -26,9 +26,11 @@ remain the source for replaying registered results.
   reference has lower factual error on the fresh episodes. On 200 held-out
   four-box chains, action direction scores 0.786 and the realized-outcome
   interval includes zero.
-  The pinned Inkling snapshot completes the optimizer-step check with
-  exact language isolation and 20.66 GiB peak allocated. The 64-update
-  training pilot is running on the shared GPU.
+  The pinned Inkling snapshot completes all 64 pilot updates with finite
+  gradients, exact language-state preservation on the probe, and
+  20.66 GiB peak allocated. Validation final-position error improves
+  from 160.42 to 146.36 mm while trajectory error rises from 74.04 to
+  101.03 mm.
   [Development results and protocol](V3_PAIRED.md)
 - Round 6 S-lot is complete on the gantry, Panda, UR5e and held-out Gen3. The
   cached estimator and typed model have paired intervals spanning zero in
