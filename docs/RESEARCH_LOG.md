@@ -893,3 +893,25 @@ has to be written); a final MODEL_V2 §13 update.
   and archived the 192-video Physion++ mass report. The observed and
   extrapolated mass scores were 0.517 and 0.514. The full-trajectory readout
   reached 0.729.
+
+### 2026-11-27 — Fixed-checkpoint fresh contact-chain result
+
+- The simulator-backed actor clears A1–A4 on 200 unseen length-1–3 chains.
+  A3 is 0.829 (155/187, 95% bootstrap CI [0.775, 0.882]). The edit
+  reduces realized counterfactual error by 6.35 mm [4.10, 8.69]. A6
+  passes. A7 removes downstream motion in every eligible case but misses
+  the upstream sign criterion (0.654).
+- On the same cases, the original CEM-plus-analytic actor gets A3 0.813
+  and 8.61 mm factual error. CEM parameters and projected tracker poses
+  with the same MuJoCo rollout get A3 0.770 and 8.92 mm factual error.
+  The learned-estimate actor's factual error is 10.97 mm. Its paired A3
+  advantage over CEM with MuJoCo is +0.059 [0.000, +0.123].
+- The separately registered VAL diagnostic combining the older
+  parameter estimator with calibrated state recovers A6 and trims
+  factual error by 2.06 mm [0.66, 3.51]. It gets A3 0.766 and
+  misses the primary gate.
+- The Inkling adapter now routes entity identity solely through graph
+  addressing. The tiny-backbone check is bit-identical under numeric
+  identifier reassignment. Added explicit starting-velocity supervision.
+  The bounded pinned-backbone pilot is queued on the shared heavy lane,
+  conditional on the full-backbone smoke succeeding.
