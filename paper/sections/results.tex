@@ -433,10 +433,10 @@ imitation baseline that fails millimetre-level placement, not as evidence agains
 compute, typed versus generic memory gives one significant win (budget-matched \fm{fixture_place} UR5e, $+0.20$)
 and one significant loss (full-data \fm{bin_clearing} UR5e, $-0.13$). In the lot secondary on the gantry, the
 learned lot memory (0.67 good parts per lot) is matched by a classical estimator that probes once and caches the
-lot estimate (0.69), and both fall below always-probe \pta{} (0.82). The Panda and UR5e comparisons also
-show no significant difference between learned lot memory and the cached estimator. The paired differences
-are $-0.02$\,\ci{-0.07}{+0.03} for Panda and $-0.03$\,\ci{-0.11}{+0.06} for UR5e. Each comparison uses 30 lots.
-\pending{Gen3 lot secondary.}
+lot estimate (0.69), and both fall below always-probe \pta{} (0.82). The paired differences between typed
+memory and the cached estimator are $-0.02$\,\ci{-0.07}{+0.03} for Panda,
+$-0.03$\,\ci{-0.12}{+0.05} for UR5e, and $-0.03$\,\ci{-0.14}{+0.07} for held-out Gen3. Each comparison
+uses 30 lots. Gen3 has one to five simulation wall-clock timeouts per policy, counted as failures.
 
 \paragraph{\sysI/\sysII{} closed loop.}
 The pre-registered comparison uses 30 paired tasks per cell on envs-r6. The primary score is the

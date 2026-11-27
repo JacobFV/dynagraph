@@ -866,3 +866,7 @@ has to be written); a final MODEL_V2 §13 update.
   the threshold. Its one-step cache and optimization smoke test passed.
 - Final CPU test run on the integration sources: 250 passed, 10 skipped.
   All eight Round 6 replay files decode. The paper builds.
+- The fourth Round 6 lot cell finished on held-out Gen3. Typed memory yields
+  0.28 good parts per lot, cached estimation 0.31, and always-probe 0.25.
+  Typed minus cached is −0.03 [−0.14, +0.07]. The final table includes four
+  robots and counts simulator wall-clock timeouts as failures.

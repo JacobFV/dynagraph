@@ -24,9 +24,9 @@ remain the source for replaying registered results.
   Inkling smoke job queues on the heavy lane behind the existing language
   evaluation and logs to `logs/inkling_smoke.log`.
   [Protocol](V3_PAIRED.md)
-- Round 6 S-lot results from the gantry, Panda, and UR5e are in the lot table.
-  The cached estimator and typed model have paired intervals spanning zero in
-  all three cells. Eight frozen envs-r7.1 replays completed for significant
+- Round 6 S-lot is complete on the gantry, Panda, UR5e and held-out Gen3. The
+  cached estimator and typed model have paired intervals spanning zero in
+  all four cells. Eight frozen envs-r7.1 replays completed for significant
   typed-versus-ACT comparisons.
   [Lot results](../results/v2/closed_loop/robot_table_r9lot.md)
 - The original jobs below use their existing experiment trees. Their status is

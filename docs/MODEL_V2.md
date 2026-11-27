@@ -1330,18 +1330,20 @@ scp 'gb10-direct:dynagraph/results/v2/closed_loop/{robot_table_r9*,v2_r9lot_*}' 
 
 ### Round 6 S-lot results collected during integration
 
-Thirty paired lots per completed robot. Values are good-part fractions per lot.
+Thirty paired lots per robot. Values are good-part fractions per lot.
 Intervals are paired 95% bootstrap confidence intervals.
 
 | Robot | Typed lot memory | Classical cached estimate | Always probe | Typed − cached [95% CI] |
 |---|---:|---:|---:|---:|
 | Gantry | 0.67 | 0.69 | 0.82 | −0.01 [−0.04, +0.01] |
 | Panda | 0.19 | 0.21 | 0.19 | −0.02 [−0.07, +0.03] |
-| UR5e | 0.33 | 0.37 | 0.24 | −0.03 [−0.11, +0.06] |
+| UR5e | 0.33 | 0.37 | 0.24 | −0.03 [−0.12, +0.05] |
+| Gen3 (held out) | 0.28 | 0.31 | 0.25 | −0.03 [−0.14, +0.07] |
 
 The learned lot memory shows no measured advantage over the cached estimator
-in any completed cell. It trails always-probe on the gantry by 0.15
-[−0.23, −0.06]. See the [full comparison](../results/v2/closed_loop/robot_table_r9lot.md).
+on any robot. It trails always-probe on the gantry by 0.15
+[−0.23, −0.06]. On Gen3, every policy had one to five simulation
+wall-clock timeouts. Those episodes count as failures. See the [full comparison](../results/v2/closed_loop/robot_table_r9lot.md).
 
 ### Round 6 paired diagnostic replays
 
