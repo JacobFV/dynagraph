@@ -47,6 +47,7 @@ def attach_recorder(env, task, path, policy):
     info = dict(robot=task.robot, family=task.family, split=task.split, seed=task.seed)
     recorder = StripRecorder(env, str(path), info, EV.SPEED.get(task.family, 2))
     recorder.policy_label = policy
+    recorder.show_effort = False
     original = env.post_physics
 
     def post(stop=None):
@@ -73,7 +74,6 @@ def render(task, index, planner, act, meta, output):
     t = run_episode(ad, task, "planner", planner, rng_seed=index)
     typed_ok = t["success"] and t["sim_t"] <= ad.env.time_budget()
     ad.rec.status = "SUCCESS" if typed_ok else "FAIL"
-    ad.rec.effort = t["effort"]
     ad.rec.close()
 
     recorder = None

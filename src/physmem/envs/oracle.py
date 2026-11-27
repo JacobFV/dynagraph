@@ -182,5 +182,3 @@ def rule(env, call, src):
         p["speed"] = min(float(p.get("speed", 0.4)), 0.2)      # r7: gentle transport of a marginally-held part
         env._oracle_slow_carry = False
     return replace(call, params=p) if call.skill != "handover" else call
-
-

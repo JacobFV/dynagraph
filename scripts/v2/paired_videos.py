@@ -21,6 +21,7 @@ class StripRecorder(EV.Recorder):
     Three short lines instead: (1) robot / task / seed / split, (2) policy, (3) time / effort / skill; outcome on the
     right of line 3; fonts sized for a 1280-px half panel."""
     policy_label = ""
+    show_effort = True
 
     def frame(self, final=False):
         env = self.env
@@ -44,8 +45,12 @@ class StripRecorder(EV.Recorder):
         d.text((12, y0), f"{i['robot']}  ·  {i['family']}  ·  seed {i['seed']} ({i['split']})  ·  site-dressed", font=f1,
                fill=(235, 235, 235))
         d.text((12, y0 + 27), f"policy: {self.policy_label}", font=f1, fill=(120, 190, 255))
-        d.text((12, y0 + 55), f"sim t {env.t:5.1f} s · {self.speed}x · effort {self.effort:,.0f} · {self.skill}"[:78],
-               font=f2, fill=(200, 200, 200))
+        detail = f"sim t {env.t:5.1f} s · {self.speed}x"
+        if self.show_effort:
+            detail += f" · effort {self.effort:,.0f}"
+        if self.skill:
+            detail += f" · {self.skill}"
+        d.text((12, y0 + 55), detail[:78], font=f2, fill=(200, 200, 200))
         st = self.status
         col = (90, 220, 110) if st.startswith("SUCCESS") else ((240, 90, 80) if st.startswith("FAIL") else (230, 200, 90))
         d.text((EV.W - 330, y0 + 50), st, font=EV._font(24, True), fill=col)
