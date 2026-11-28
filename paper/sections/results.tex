@@ -496,3 +496,13 @@ and an edit-minus-control error change of $-1.18$\,mm \ci{-2.77}{+0.38}. Both
 miss their registered criteria. Final-position prediction with history is
 10.06\,mm versus 10.85\,mm on the shorter chains, satisfying the separate
 predictive generalization criterion.
+
+\paragraph{Pinned Inkling engineering pilot.}
+The quantized backbone completed 64 adapter updates and preserved exact hidden
+states on a fixed three-token language probe. Peak CUDA allocation was
+20.66\,GiB. On 32 validation episodes, final-position mean absolute error fell
+from 160.42 to 146.36\,mm and trajectory mean absolute error increased from
+74.04 to 101.03\,mm. The saved adapter reloaded and responded to force and mass
+edits on one validation example. This pilot establishes trainability and
+checkpoint compatibility. The learned Inkling actor still needs causal
+validation.

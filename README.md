@@ -51,7 +51,9 @@ domains are in progress ([`docs/V3_GENERAL.md`](docs/V3_GENERAL.md)).
   and applying the property edit reduces realized error by 6.35 mm. The classical analytic estimator has
   lower factual error on those same cases. [Confirmation protocol and results](docs/V3_PAIRED.md)
 - The experimental Inkling adapter reads the graph and writes named beliefs between native middle-layer
-  passes. Its current verification is at the engineering level.
+  passes. The pinned-backbone pilot completes 64 updates, preserves the language probe exactly and
+  reloads its checkpoint. Pilot validation accuracy is mixed.
+  [Inkling pilot and reproduction](docs/V3_PAIRED.md#pinned-inkling-pilot-outcome)
 - Generalization across physical domains, learned 3-D rigid-body dynamics, models of other agents,
   multi-rate control and real-robot performance remain open. Actor anchors can now resolve through
   typed interaction relations and calibrated SE(3) frame chains.

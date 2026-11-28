@@ -473,10 +473,10 @@ and exposes the prior learned estimate. Privileged labels stay in the training
 and evaluator API. Checkpoints contain trainable adapters and physical heads.
 System II uses the frozen language path with adapters disabled.
 
-The engineering checks use a tiny Inkling instance and the local pinned quantized
-snapshot via `scripts/v3/inkling_smoke.py`. The pretrained comparison and any
-promotion to the general-model path still require a causal result. The paired
-development protocol is in [V3_PAIRED.md](V3_PAIRED.md).
+Engineering verification includes the tiny Inkling instance, a full pinned
+quantized smoke test, 64 pilot updates and a fresh checkpoint reload. The next
+research gate is causal evaluation of the fully learned Inkling actor.
+[Pilot protocol and results](V3_PAIRED.md#pinned-inkling-engineering-pilot)
 
 ### Completed frozen comparator matrix
 

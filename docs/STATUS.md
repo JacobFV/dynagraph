@@ -1,4 +1,4 @@
-# Project status and orientation (as of 2026-11-27)
+# Project status and orientation (as of 2026-11-28)
 
 Start here if you are new to the project. This page tells you where everything is. The *why* and the full history
 are in [`RESEARCH_LOG.md`](RESEARCH_LOG.md), an append-only dated log of every effort, decision and incident. Per-track
@@ -44,8 +44,9 @@ remain the source for replaying registered results.
   0.514 with extrapolated tracks and 0.729 with full trajectories.
   DexYCB actor features are processed through VAL subject 06.
   [External benchmark results](EXT.md)
-- The original jobs below use their existing experiment trees. Their status is
-  the 27 November handoff snapshot.
+- The 256-token System II check, aligned MODEL-V2 reference evaluation, and
+  exploratory rule diagnostic are complete.
+  [System I/II follow-ups](INKLING_SYS12.md#integration-readout-from-the-256-token-run)
 
 ## 1. What the project is
 
@@ -68,20 +69,20 @@ README "Abstract" and "Distance to the thesis", and [`V3_GENERAL.md`](V3_GENERAL
 
 ## 3. Branch and track map
 
-The table records the original track worktrees and their state at handoff.
+The table maps the original track worktrees to their current results on the integration branch.
 
 | track | branch (local worktree) | doc | state |
 |---|---|---|---|
 | v1 sprint (compact models, G1) | `main` | `findings.md`, `G1.md`, `DATA.md` | done |
 | v2 environments (industrial stations) | `main`; frozen trees `envs-r7` (`../dynagraph-envs-r7`) | `ENVS.md` | done (r7.1 frozen) |
 | v2 robots | `main` | `ROBOTS.md` | done |
-| MODEL-V2 (v2 world model + planner, rounds 1–6) | `main` | `MODEL_V2.md` (§13b results, §14 status) | round 6 main test done; lot secondary running |
-| INKLING System I/II (mode token) | `main` | `INKLING_SYS12.md` | closed loop done; follow-ups running |
-| V3-MODEL (per-pass typed belief store, causal test) | `v3-model` (`../dynagraph-v3`) | `V3_GENERAL.md` §0a–§0f (on that branch) | test2 pipeline queued |
-| ENVS-V3 (cloth, cable, pour, granular, stack, handover, G1 terrain) | `envs-v3` (`../dynagraph-envs-v3`) | `docs/ENVS.md` envs-v3 section (on that branch) | v31 ceilings done; granular_dose + stability scan running; not yet frozen |
-| EXT (Physion/Physion++, CLEVRER, SAM2 tracks, human hands) | `ext` (`../dynagraph-ext`) | `docs/EXT.md` (§8 status, on that branch) | SAM2 test-set tracking running |
+| MODEL-V2 (v2 world model + planner, rounds 1–6) | `main` | `MODEL_V2.md` (§13b results, §14 status) | Round 6 main and lot secondary complete |
+| INKLING System I/II (mode token) | `main` | `INKLING_SYS12.md` | Closed loop and three follow-ups complete |
+| V3-MODEL (per-pass typed belief store, causal test) | `v3-model` (`../dynagraph-v3`) | `V3_GENERAL.md` and `V3_PAIRED.md` | Frozen matrix, hybrid confirmation and Inkling pilot complete |
+| ENVS-V3 (cloth, cable, pour, granular, stack, handover, G1 terrain) | `envs-v3` (`../dynagraph-envs-v3`) | `docs/ENVS.md` | Frozen source tag, ceilings and stability report complete |
+| EXT (Physion/Physion++, CLEVRER, SAM2 tracks, human hands) | `ext` (`../dynagraph-ext`) | `docs/EXT.md` | Physion++ mass readout and DexYCB VAL features complete |
 
-Every track doc has a **"Status at 2026-11-27 (in flight)"** section. It lists exact PIDs, logs and collection commands.
+The 27 November handoff snapshots preserve the original PIDs and log locations in the track docs and Git history.
 
 ## 4. Results so far (one line each; numbers and CIs are in the track docs)
 
@@ -97,9 +98,8 @@ Every track doc has a **"Status at 2026-11-27 (in flight)"** section. It lists e
   - Typed beats our ACT in 8 of 8 cells (7 of 8 budget-matched), but only because our ACT scores about 0. It is a weak
     baseline, not evidence against imitation.
   - Typed vs generic at matched data and compute: one significant win, one significant loss, the rest not significant.
-  - Lot secondary (bin_clearing lots), probe gantry done: typed lot memory 0.67 good parts per lot vs the classical
-    cached estimator 0.69, so no difference. Both are below always-probe PTA at 0.82. UR5e and Panda are running;
-    Gen3 is queued.
+  - The four-robot lot secondary is complete. The paired typed-minus-cached
+    intervals include zero in every cell.
 - **INKLING:**
   - The pretrained core is about the same as a random-init core offline.
   - System II logits are bit-identical to the base model. Ungated training would destroy language (perplexity 52.8).
@@ -107,38 +107,43 @@ Every track doc has a **"Status at 2026-11-27 (in flight)"** section. It lists e
     probe rule.
   - System II prefix states inside a System I call are bit-identical to the base model (gate check (d), 4/4 cases).
   - Gen3 offline damage AUC: MODEL-V2 0.778 vs System I 0.68–0.71.
-  - A diagnostic that separates "model" from "rule" is running.
+  - With the same rule, native System I trails the single-seed MODEL-V2 reference
+    on UR5e bin clearing by 0.111 good parts per lot. The UR5e pouch interval
+    touches zero.
 - **V3-MODEL** (the centerpiece):
   - The pre-registered looped belief store (LBS-law) **fails** the causal test on TEST: edit-direction agreement is
     0.52, i.e. chance.
   - The exploratory arm I (counterfactual do()-pairs, non-bypass rollout) passes A1, A2 and A4 on VAL and fails A3:
     action sign 0.63, against a 0.80 bar. Classical scores 0.73–0.79 and the oracle 0.82.
-  - Delayed evidence (A6) and edge blocking (A7) still fail. Arm P is a null.
-  - Evaluation on the fresh `test2` seeds is pre-registered (39d4306) and has not run.
+  - All three learned I2 seeds miss A3 on `test2`. The compact simulator-backed
+    actor passes A1–A4 on `test3`. On held-out length 4, it misses A3 and A4.
 - **ENVS-V3** (v31, n = 20, oracle minus nominal):
   - Decision-relevant: stack_overhang +0.15 to +0.40, handover +0.15 to +0.45, pour +0.60 on the probe robot only (the
     arms fail pour under every policy).
   - Competence/generalization only (no latent gap): cable_route ±0.05, cloth_fold −0.05 to +0.10 (Panda cannot pinch
     the tab), g1_push_terrain (the floating G1 reaches 0.10–0.20 under every policy, so it is controller-limited).
-  - granular_dose is still calibrating.
+  - The granular_dose calibration and stability scan are archived with the source freeze.
 - **EXT:**
   - Physion loader built and the official OCP protocol reproduced.
   - SAM2 object tracks are sub-pixel.
   - MediaPipe hands: recall 0.88, 7.1 px, 27 mm.
   - The H6 (humans) pre-registration draft has controls C1–C3.
 
-## 5. In flight on gb10-direct (as of about 08:00Z on 2026-11-27)
+## 5. Completed runs and artifact locations
 
-Each track has its own directory on gb10, and none of them uses another's. **Only `scripts/sync.sh`/`remote.sh`
-target `~/dynagraph`.** Worktree branches rsync to their own directory.
+Each track has its own directory on gb10-direct. The integration runs,
+legacy System I/II follow-ups, and frozen comparisons listed here are complete.
+Only `scripts/sync.sh` and `scripts/remote.sh` target `~/dynagraph` by default.
 
-| track | gb10 dir | what is running | how to collect |
-|---|---|---|---|
-| MODEL-V2 round 6 | `~/dynagraph` | chain pid 1705445: `r9_lot_test.sh` (lot secondary; the main test is done) | see `MODEL_V2.md` status section (`scripts/v2/r9_table.py`) |
-| INKLING | `~/dynagraph_sys12` (frozen tree) | pipeline4 pid 2339725 (256-token language eval), pipeline5 pid 2451747 (aligned MODEL-V2 re-eval), pipeline6 pid 2867454 (EXPLORATORY rule-vs-model diagnostic), gpu_share.sh pid 158722 (turn-taking) | `INKLING_SYS12.md` §s (collect/finish commands) |
-| V3-MODEL | `~/dynagraph_v3` | `scripts/v3/arm_test2.sh` (pid 3468490): arm_i2 VAL, selection, seeds 1–2, test2; `train_all.sh` (3108447) and `eval_gpu.sh` (1970118) for the frozen matrix | `PYTHONPATH=src python -m physmem.v3_chain_report --split test --groups "LBS=lbs_law_s0+lbs_law_s1+lbs_law_s2;V1=v1_s0+v1_s1+v1_s2;nolaw=lbs_nolaw_s0+lbs_nolaw_s1+lbs_nolaw_s2;classical=classical;oracle=oracle"`, then the same with `--split test2` plus the selected arm. Results go to `V3_GENERAL.md` §0f |
-| ENVS-V3 | `~/dynagraph_envs_v3` | queue pid 2078781 (`logs/v3_queue3.log`): granular_dose calibration, then the n=20 ceiling on probe and UR5e, the stability scan, stills | `docs/ENVS.md` status subsection on `envs-v3`; then rebuild the table, tag `envs-v3`, make src read-only, record the sha256 |
-| EXT | `~/dynagraph_ext` | SAM2 driver pid 3346796 (192 Physion++ mass test videos, 20-video chunks, small lane), log `logs/sam2_pp_te_mass.log`. **Laptop:** DexYCB download chain pid 2877296 (s03–s08, 83 of 300 GB cap) | `docs/EXT.md` §8 on `ext` (next: the Physion++ mass OCP readout) |
+| Run | gb10-direct directory | Collected results |
+|---|---|---|
+| Round 6 S-lot | `~/dynagraph` | [Four-robot lot table](../results/v2/closed_loop/robot_table_r9lot.md) |
+| Legacy System I/II follow-ups | `~/dynagraph_sys12` | [Language, aligned references and rule diagnostic](INKLING_SYS12.md#integration-readout-from-the-256-token-run) |
+| Frozen V3 comparisons | `~/dynagraph_v3` | [Test2 comparison](V3_GENERAL.md#0f-selected-arm-on-fresh-test2-seeds) |
+| V3 simulator confirmation | `~/dynagraph_integration` | [Protocol, outcomes and raw-data locations](V3_PAIRED.md#fresh-confirmation-outcomes) |
+| Full Inkling smoke, pilot and reload | `~/dynagraph_integration` | [Runbook and archived metrics](V3_PAIRED.md#pinned-inkling-engineering-pilot) |
+| New-domain freeze | `~/dynagraph_envs_v3` | [Calibration and source freeze](ENVS.md) |
+| Physion++ mass and DexYCB | `~/dynagraph_ext` and laptop | [External benchmark results](EXT.md) |
 
 The `~/dynagraph_r*`, `_dev*`, `_m6run*` and `_ab` directories on gb10 are frozen per-round trees kept for
 reproducibility. Don't edit them.
@@ -174,17 +179,15 @@ reproducibility. Don't edit them.
 1. Dataset registrations for H6 (humans): MANO, ARCTIC, GRAB, SMPL-X, HOT3D, ContactPose, H2O, OakInk.
 2. Kubric MOVi and ComPhy: their data licenses are unstated.
 3. Any physical robot or force/touch hardware for a real-world track.
-4. Whether to merge `v3-model`, `envs-v3` and `ext` into `main` now, or after their pending results.
-5. The Inkling port of the V3 belief store, which waits for an arm that passes A1–A4 on VAL.
+4. When to merge `research/dynagraph-integration` into `main`.
 
-## 9. Next steps by track
+## 9. Open research work
 
-- **MODEL-V2:** finish and tabulate the lot secondary (`MODEL_V2.md` §14). Then the paired videos (the only
-  significant wins are typed vs ACT, and that renderer isn't written yet), the final §13, and the paper results.
-- **INKLING:** finish the follow-ups and the diagnostic, then final `INKLING_SYS12.md` numbers and the paper section.
-- **V3-MODEL:** test2 result → §0f. If an arm passes, the Inkling port (with approval), then H1–H3 unification
-  across domains (passive third-person spring and rigid-body scenes are drafted), then H6.
-- **ENVS-V3:** finish granular_dose and the stability scan, then stills, then freeze and tag `envs-v3`. Cloth and
-  cable need a redesign if they are to carry a latent gap.
-- **EXT:** Physion++ mass OCP on SAM2 tracks, Physion v1 for the remaining scenarios, then the H6 freeze once the V3
-  human model exists.
+- Bring the fully learned Inkling actor through A1–A4 on fresh chains and compare it with the classical
+  estimator under matched dynamics. Use the pilot's poor mass/friction recovery and increased trajectory error
+  to guide VAL work.
+- Check generalization of the decision benefit on longer chains and across passive observation, manipulation
+  domains and robot embodiments. The original scope also includes models of other agents and multi-rate control.
+- Resolve H6 dataset registrations and freeze the human-hand benchmark. Physion v1 readouts for the remaining
+  scenarios are open.
+- Arrange physical-robot and force/touch hardware for a real-world evaluation.

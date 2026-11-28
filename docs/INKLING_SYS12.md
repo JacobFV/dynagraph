@@ -248,13 +248,16 @@ rule-vs-model diagnostic (section s) isolates this. System II (Inkling base LM) 
 shared-GPU contention was 8.5 s (bin_ur5e) and 33 s (bin_gen3). Delegated-policy mean effort is dominated by one
 simulator blow-up episode (5e12); medians are in tables.md.
 
-## s. Status at 2026-11-27 (in flight)
+## s. Original handoff on 2026-11-27
 
 Done and committed: everything in sections a-c above (code, tables, small result files; checkpoints stay on
 gb10-direct in `~/dynagraph/results/sys12/checkpoints/`, 415 MB, sha256 of the closed-loop System I checkpoint in
 `results/sys12/closed_loop/s1_ckpt_sha256.txt`).
 
-Still running on gb10-direct (frozen tree `~/dynagraph_sys12`, one niced job at a time under `.gpu_heavy.lock`):
+The original handoff listed the jobs below on gb10-direct in the frozen
+tree `~/dynagraph_sys12`. Pipelines 4–6 have completed. Their results
+appear in the [integration readout](#integration-readout-from-the-256-token-run).
+
 | step | process | log | output |
 |---|---|---|---|
 | free-form language eval, 256-token budget (base, ungated, 12-item gated identity check) | `scripts/sys12/pipeline4.sh` (pid 2339725; python pid 2923100) | `~/dynagraph/logs/sys12/lang_eval256.log` | `results/sys12/lang_eval_gen256.json` |

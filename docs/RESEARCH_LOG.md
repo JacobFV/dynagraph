@@ -948,3 +948,13 @@ has to be written); a final MODEL_V2 §13 update.
   its prediction under force and mass edits on one fixed example.
   Peak CUDA allocation is 20.66 GiB. The full CPU suite passes
   253 tests with 10 skips after the fixed-routing change.
+
+### 2026-11-28 — Documentation audit
+
+- Replaced the stale handoff queue with current results and artifact
+  locations. Added the pinned smoke, pilot and reload commands and the
+  compact confirmation reconstruction paths.
+- Saved the adapter verification script in the repo and reran it through
+  the shared heavy lane. The adapter digest and both sets of predicted
+  positions match the archived results exactly. Verified all three
+  training and validation input digests. The updated paper builds.

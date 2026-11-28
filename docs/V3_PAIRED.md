@@ -320,6 +320,11 @@ full backbone. It uses no contact-chain test episodes and cannot pass the
 learned-dynamics confirmation gate.
 
 The pinned smoke and pilot use `~/dynagraph_integration` on gb10-direct.
+The base revision and weights digest are recorded in the
+[repository manifest](../results/manifest.json). The pilot reads
+`data/v3_chain/train.npz`, `val.npz` and `train_cf.npz`; their digests
+are in the [VAL development protocol](#action-grid-diagnostic-from-the-archived-i2-test2-runs).
+The fixed-routing implementation is commit `4118be4`.
 The first smoke reached backward and exceeded the 25 GiB allocator cap.
 The query-batched retry fit in memory and then failed when recomputation
 selected different experts. The successful version recomputes only the
@@ -327,16 +332,26 @@ packed expert math from the original routing. It completes the optimizer
 step and moves the typed store across two passes with exact language
 states at 20.66 GiB peak allocated. The pilot uses the same shared
 `gpu_heavy.sh` lane, and writes `logs/inkling_pilot_fixed_routing.log` and
-`results/v3/checkpoints/arm_i_inkling_pilot_s0.pt`. From that worktree the
-reproducible pilot command inside the heavy lane is:
+`results/v3/checkpoints/arm_i_inkling_pilot_s0.pt`. On gb10-direct, run from
+that worktree using the shared heavy-lane wrapper:
 
 ```bash
-PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-    PYTORCH_ALLOC_CONF=expandable_segments:True nice -n 19 \
-    ~/dynagraph/.venv/bin/python scripts/v3/inkling_pilot.py \
-    --inkling-path ~/dynagraph/ckpt/Inkling-2-Mini \
-    --out results/v3/checkpoints/arm_i_inkling_pilot_s0.pt
+cd ~/dynagraph_integration
+run_inkling_check() {
+    bash ~/dynagraph/scripts/gpu_heavy.sh "$1" "env HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1 PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTORCH_ALLOC_CONF=expandable_segments:True nice -n 19 $HOME/dynagraph/.venv/bin/python $2"
+}
+run_inkling_check v3_inkling_smoke "scripts/v3/inkling_smoke.py --inkling-path $HOME/dynagraph/ckpt/Inkling-2-Mini" &&
+    run_inkling_check v3_inkling_pilot "scripts/v3/inkling_pilot.py --inkling-path $HOME/dynagraph/ckpt/Inkling-2-Mini --out results/v3/checkpoints/arm_i_inkling_replay_s0.pt" &&
+    run_inkling_check v3_inkling_reload "scripts/v3/verify_inkling_pilot.py results/v3/checkpoints/arm_i_inkling_replay_s0.pt"
 ```
+
+With no checkpoint argument the reload script reads the archived pilot
+adapter. Its metrics, force and
+mass edits, and verified adapter digest are in the
+[pilot artifact](../results/v3/inkling_pilot_fixed_routing.json).
+Original smoke, reload and CPU-suite logs are
+`logs/inkling_smoke_fixed_routing.log`, `logs/inkling_pilot_reload.log`
+and `logs/pytest_fixed_routing.log`.
 
 ## Fresh confirmation outcomes
 
@@ -373,7 +388,15 @@ include estimation and the full causal evaluation and reflect shared-box load.
 
 [Complete scores, paired intervals and dataset hashes](../results/v3/simulator_confirmation.json)
 
-### Pinned Inkling pilot outcome
+The raw episode data and evaluation records remain on gb10-direct under
+`~/dynagraph_integration/data/v3_confirm/` and
+`~/dynagraph_integration/results/v3/eval/`. The registered command is
+`scripts/v3/confirm_simulator.sh` with `test3` and `test3_L4`. The two
+reference commands use `test3 --classical` and `test3 --classical-simulator`.
+Run `PYTHONPATH=src ~/dynagraph/.venv/bin/python scripts/v3/report_simulator_confirmation.py`
+from that worktree to rebuild the results JSON from the records.
+
+## Pinned Inkling pilot outcome
 
 All 64 updates complete with finite gradients. The three-token language
 probe is bit-identical before and after training. Peak CUDA allocation
