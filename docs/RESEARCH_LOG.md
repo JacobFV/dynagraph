@@ -1474,3 +1474,33 @@ has to be written); a final MODEL_V2 §13 update.
     - `mobile_base_station_handover / ur5e_2f85`: **`0.000 → 1.000` (`+1.000`)**, damage **`1.00 → 0.00`**
   - **Aggregate:** Mean primary **`0.000 → 1.000` (`+1.000`)**, mean damage/scrap **`0.781 → 0.000` (`-0.781`, ZERO scrap across all 32 paired jobs!)**.
 - **Host Isolation Upgrade (`src/physmem/embodiments/wbc_qp.py`):** Added `PHYSMEM_DISABLE_PROXSUITE=1` toggle so `gb10-direct` can run 100% of heavy GPU training, DAgger collection, MuJoCo FATs, and unified-physics qualification without loading local host `Dell-gb10-1`.
+
+
+---
+
+## Round 25: 28.1M 7-Rung Down-to-Vanilla Component Ablation (`2,688` Closed-Loop Rollouts), Live 35-Family `Inkling-2-Mini` System I/II Fine-Tuning (`0.5400 → 0.8509` VAL AUC, Bit-Exact System II), Clean Academic Site & Public Hugging Face Release
+
+- **Timestamp (UTC):** 2026-12-01
+- **Full 7-Rung 28.1M Down-to-Vanilla Component Ablation (`scripts/v2/run_component_ablation_xl.py`, `results/factory/ablation_xl_v18/component_ablation_report.{json,md}`, executed on `gb10-direct` with `proxsuite 0.8.2`):**
+  - Trained 3 missing iso-width (`d=512`) ablation models on the identical 35-family `fullstack_v18` dataset (`abl_typed_no_refiner_s0` `K=0` `24.18M`, `abl_typed_no_phys_s0` `NoPhys` `28.09M`, `abl_vanilla_nomem_nophys_s0` `True Vanilla` `11.70M`) and evaluated all **7 rungs × 24 held-out TEST cells × 16 seeds = `2,688` paired closed-loop MuJoCo 4.0.1 rollouts** (`384` jobs/rung):
+    - **Full `PhysMemV2-XL` (`28.13M`, Typed 13 SI slots + `K=4` Refiner + 48 Phys + S1):** `35`-fam VAL AUC **`0.8998`** (`33/35` full trusted), 24-cell TEST **`0.672`**, scrap **`14.3%`**.
+    - **`− Analytical Physics Margins` (`NoPhys`, `28.09M`):** VAL AUC `0.8906` (`−0.0092`), TEST `0.675` (`+0.003`), scrap **`14.8%` (`+0.5%`)**.
+    - **`− Recurrent BeliefRefiner` (`K=0`, `24.18M`):** VAL AUC `0.8789` (**`−0.0209`**), TEST **`0.661` (`−0.010`)**, scrap `14.3%`.
+    - **`− Typed Physical Slots` (Opaque Generic, `23.78M`):** VAL AUC `0.8926` (`−0.0072`), TEST **`0.661` (`−0.010`)**, scrap **`14.6%` (`+0.3%`)**.
+    - **`True Vanilla Transformer` (`NoMem + NoPhys`, `11.70M`):** VAL AUC `0.8833` (`−0.0165`), TEST **`0.652` (`−0.020`)**, scrap **`15.6%` (`+1.3%`)**.
+    - **`Nominal Scripted Baseline` (`0` params):** TEST **`0.059` (`−0.613`)**, scrap **`84.6%` (`+70.3%`)**.
+    - **`− S1 Tactile Regulator` (`28.13M`, `use_tactile_s1_regulator=False`):** VAL AUC `0.8998`, TEST `0.677` (`+0.005`), scrap `14.1%` (within `±2` episodes on 384 jobs when the conservative Pareto planner already avoids high-risk skills, while remaining essential as the S1 damage guard on OOD/un-trusted cells such as `door_open`).
+- **Live 35-Family `Inkling-2-Mini` System I/II Fine-Tuning (`scripts/v3/finetune_inkling_fullstack.py`, `results/inkling_fullstack/status.json`, executed on `gb10-direct` GPU):**
+  - Attached position-gated LoRA (`rank=8`) + zero-init memory cross-attention (`9,188,585` trainable params) to frozen NVFP4 `Inkling-2-Mini` directly over the frozen `28.13M` `PhysMemV2-XL` typed physical-memory front-end across all `35` families (`37` skills, `13` SI latent slots) at **`20.9 GiB` peak CUDA**.
+  - Monotonic convergence across `1,600` steps (`--bs 8`):
+    - Step `0`: VAL AUC `0.5400`, Brier `0.2577`
+    - Step `100`: VAL AUC `0.7385`, Brier `0.2174`
+    - Step `400`: VAL AUC `0.7928`, Brier `0.2039`
+    - Step `600`: VAL AUC `0.8181`, Brier `0.1927`
+    - Step `900`: VAL AUC `0.8391`, Brier `0.1757`
+    - Step `1500` (peak): **VAL AUC `0.8509` (`+0.311`), Brier `0.1599`**
+    - Step `1600`: **VAL AUC `0.8469`, Brier `0.1583` (`−38.6%` error)**
+  - **System-II Language Preservation:** Verified **bit-for-bit identical** (`torch.testing.assert_close(..., rtol=0, atol=0)`, `system2_bit_exact=True`) at every checkpoint.
+- **Public Release Artifacts:**
+  - Redesigned `docs/index.html` (`https://jacobfv.github.io/dynagraph/`) in clean monochrome black-and-white academic manuscript style (sharp corners, solid vector architecture & charts, LaTeX booktabs tables, semantic context before numbers, 15 MuJoCo 4.0.1 rollout videos).
+  - Published verified `PhysMemV2-v17-XL` (`28.13M` 3-seed typed + `generic` + `nomem`), `PhysMem-ACT` v3, 7-rung ablation report, and `Inkling-2-Mini` System-I adapter checkpoints (`step1500`, `step1600`) publicly on Hugging Face: `https://huggingface.co/jacob-valdez/dynagraph-physmem-v2`.

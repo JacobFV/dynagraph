@@ -71,6 +71,7 @@ def main() -> None:
     ap.add_argument("--passes", type=int, default=1)
     ap.add_argument("--lora-rank", type=int, default=8)
     ap.add_argument("--save-every", type=int, default=100)
+    ap.add_argument("--resume", default="", help="Optional step checkpoint to resume adapter/head weights from")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -83,12 +84,13 @@ def main() -> None:
     base_m.eval()
 
     print(f"[inkling-ft] Loading quantized Inkling-2-Mini from: {args.inkling_path}", flush=True)
-    tm, tok, _full, _rep = load_inkling_quant(args.inkling_path, device=str(dev), keep_lm_head=False, log=print)
+    _full, tm, tok, _rep = load_inkling_quant(args.inkling_path, device=str(dev), keep_lm_head=False, log=print)
 
+    d_model = int(base_cfg.get("d", 512))
     core = Sys1Core(
         tm,
         tok,
-        d_mem=int(base_m.d),
+        d_mem=d_model,
         act_dim=len(S.SKILLS),
         n_readout=16,
         passes=int(args.passes),
@@ -98,7 +100,16 @@ def main() -> None:
         seed=0,
         fast_experts=True,
     )
-    model = InklingSys1V2(base_m, core, d=int(base_m.d)).to(dev)
+    model = InklingSys1V2(base_m, core, d=d_model).to(dev)
+    start_step = 0
+    if args.resume and Path(args.resume).is_file():
+        ck = torch.load(args.resume, map_location=dev, weights_only=False)
+        core.load_adapter_state(ck["core_adapter"])
+        model.head.load_state_dict(ck["head_state"])
+        model.type_emb.data.copy_(ck["type_emb"].to(dev))
+        model.typed_tok.load_state_dict(ck["typed_tok"])
+        start_step = int(ck.get("step", 0))
+        print(f"[inkling-ft] Resumed adapter+head from {args.resume} (start_step={start_step})", flush=True)
 
     # Bit-exact System-II preservation check BEFORE fine-tuning
     probe_ids = torch.tensor(tok("Explain Hooke's law in one sentence.", add_special_tokens=False)["input_ids"][:16], device=dev)[None]
@@ -148,7 +159,7 @@ def main() -> None:
 
     _save_status(0, val_before, True)
 
-    for st in range(1, args.steps + 1):
+    for st in range(start_step + 1, args.steps + 1):
         model.train()
         fam = fams[int(rng.integers(0, len(fams)))]
         store = tr[fam]
@@ -182,7 +193,7 @@ def main() -> None:
                 dict(
                     step=st,
                     schema=S.V2_MODEL_SCHEMA,
-                    d=int(base_m.d),
+                    d=d_model,
                     n_refine=int(getattr(base_m, "n_refine", 0)),
                     base_physmem=args.base_physmem,
                     core_adapter=core.adapter_state(),

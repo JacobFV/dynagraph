@@ -58,12 +58,14 @@ def _eval_one_cell(args: tuple) -> dict:
         cell_id=f"abl-{rung_name}-{fam}-{robot}",
         robot=robot,
         family=fam,
+        split="test",
         lot_mode=lot_mode,
         async_latency_s=async_s,
         task_params=dict(tp),
         policy=PolicyConfig(
             mode=mode,
-            competence_min_auc=0.0,
+            use_lot_memory=mode != "scripted",
+            competence_min_auc=0.5,
             max_inference_ms=10000.0,
             use_tactile_s1_regulator=not disable_s1,
         ),
@@ -72,20 +74,22 @@ def _eval_one_cell(args: tuple) -> dict:
     )
     cell = FactoryCell(cfg)
     try:
-        recs = cell.run_shift(seeds=seeds, lot_id=f"abl-{rung_name}-{fam}" if lot_mode else None)
+        out = cell.run_shift(seeds, auto_recover_faults=True)
+        reg = cell.registry.status() if ckpts else {"inference_calls": 0, "fallback_count": 0}
     finally:
         cell.close()
     pm = "good_parts_frac" if fam == "bin_clearing" else "success"
-    scores = [r.good_parts_frac if pm == "good_parts_frac" else float(r.success) for r in recs]
-    dmgs = [float(r.damaged) for r in recs]
+    by_sd = {int(j["seed"]): j for j in out["jobs"]}
+    scores = [float(by_sd[s][pm]) if s in by_sd else 0.0 for s in seeds]
+    dmgs = [float(by_sd[s]["damaged"]) if s in by_sd else 0.0 for s in seeds]
     return dict(
         rung=rung_name,
         cell=f"{fam}/{robot}" + (" (lot)" if lot_mode else "") + (f" [async {int(async_s*1000)}ms]" if async_s > 0 else ""),
-        n=len(recs),
+        n=len(seeds),
         score=float(np.mean(scores)),
         damage=float(np.mean(dmgs)),
-        calls=int(getattr(cell.policy, "learned_calls", 0)),
-        fallbacks=int(getattr(cell.policy, "learned_fallbacks", 0)),
+        calls=int(reg.get("inference_calls", 0)),
+        fallbacks=int(reg.get("fallback_count", 0)),
     )
 
 
@@ -280,7 +284,7 @@ def main() -> None:
         "# 28.1M Down-to-Vanilla Component Ablation Report (`PhysMemV2-XL`)",
         "",
         f"- **Dataset:** `{args.data}` (`35` families, `37` skills, `13` typed physical slots)",
-        f"- **Protocol:** Identical `{len(ABLATION_CELLS)}` held-out TEST cells × `{args.qual_seeds}` seeds = **`{len(ABLATION_CELLS)*args.qual_seeds}` paired closed-loop MuJoCo 4.0.1 jobs per rung** (`PHYSMEM_DISABLE_PROXSUITE=1`).",
+        f"- **Protocol:** Identical `{len(ABLATION_CELLS)}` held-out TEST cells × `{args.qual_seeds}` seeds = **`{len(ABLATION_CELLS)*args.qual_seeds}` paired closed-loop MuJoCo 4.0.1 jobs per rung** (`proxsuite 0.8.2`).",
         "",
         "| Ablation Rung | Params | 35-Fam VAL AUC | 35-Fam VAL Brier | 24-Cell TEST Score | Δ vs Full XL | 24-Cell Scrap | Δ Scrap vs Full |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",

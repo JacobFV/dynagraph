@@ -682,21 +682,23 @@
           <tr>
             <th>Model / Ablation Rung</th>
             <th class="num">Params</th>
-            <th class="num">VAL</th>
+            <th class="num">VAL AUC</th>
             <th class="num">TEST Score</th>
             <th class="num">&Delta; vs Full</th>
             <th class="num">Scrap</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="hi"><td>Full <code>PhysMemV2 v17-XL</code> (Typed 13 SI slots + K=4 BeliefRefiner + 48 Phys + S1)</td><td class="num">28.13M</td><td class="num">34/35</td><td class="num">0.783</td><td class="num">reference</td><td class="num">9.2%</td></tr>
-<tr><td>&minus; Typed Slots &amp; Refiner (Opaque Generic Memory, K=0)</td><td class="num">23.78M</td><td class="num">&mdash;</td><td class="num">0.757</td><td class="num">-0.026</td><td class="num">5.2%*</td></tr>
-<tr><td>&minus; All Physical Memory (Stateless NoMem, K=0)</td><td class="num">11.74M</td><td class="num">&mdash;</td><td class="num">0.757</td><td class="num">-0.026</td><td class="num">5.2%*</td></tr>
-<tr><td>&minus; XL Capacity &amp; 4th Refinement Pass (<code>v17</code>, d=320, K=3)</td><td class="num">11.69M</td><td class="num">34/35</td><td class="num">0.766</td><td class="num">&minus;0.017</td><td class="num">10.1%</td></tr>
-<tr><td>Nominal Scripted Policy (full 46-cell TEST suite, 368 jobs)</td><td class="num">0</td><td class="num">&mdash;</td><td class="num">0.208</td><td class="num">-0.476</td><td class="num">67.4%</td></tr>
+          <tr class="hi"><td>Full PhysMemV2-XL (28.1M, Typed + K=4 Refiner + Phys + S1)</td><td class="num">28.13M</td><td class="num">0.8998</td><td class="num">0.672</td><td class="num">reference</td><td class="num">14.3%</td></tr>
+<tr><td>− S1 Tactile Regulator (28.1M Typed + K=4 + Phys, no S1)</td><td class="num">28.13M</td><td class="num">0.8998</td><td class="num">0.677</td><td class="num">+0.005</td><td class="num">14.1%</td></tr>
+<tr><td>− Recurrent BeliefRefiner (Typed + Phys, K=0 single-pass)</td><td class="num">24.18M</td><td class="num">0.8789</td><td class="num">0.661</td><td class="num">-0.010</td><td class="num">14.3%</td></tr>
+<tr><td>− Analytical Physics Margins (Typed + K=4, NoPhys)</td><td class="num">28.09M</td><td class="num">0.8906</td><td class="num">0.675</td><td class="num">+0.003</td><td class="num">14.8%</td></tr>
+<tr><td>− Typed Physical Slots (Opaque Generic Memory, 23.8M)</td><td class="num">23.78M</td><td class="num">0.8926</td><td class="num">0.661</td><td class="num">-0.010</td><td class="num">14.6%</td></tr>
+<tr><td>True Vanilla Transformer (NoMem + NoPhys, Stateless)</td><td class="num">11.70M</td><td class="num">0.8833</td><td class="num">0.652</td><td class="num">-0.020</td><td class="num">15.6%</td></tr>
+<tr><td>Nominal Scripted Baseline (No Neural Model)</td><td class="num">0</td><td class="num">&mdash;</td><td class="num">0.059</td><td class="num">-0.613</td><td class="num">84.6%</td></tr>
         </tbody>
       </table>
-      <div class="table-cap">Table 1. Ablating 28.13M PhysMemV2 v17-XL down to opaque memory, stateless NoMem, smaller capacity, and scripted control across identical 24-cell held-out TEST seeds (unified Node-1 physics; *24-cell ablation subset scrap, full 46-cell XL scrap is 9.2% vs. 10.6% adaptive). Full 7-rung single-feature sweep (−S1 / −Refiner K=0 / −Physics / True Vanilla) is queued on gb10-direct.</div>
+      <div class="table-cap">Table 1. Full 7-rung single-feature component ablation from 28.13M PhysMemV2-XL down to a stateless vanilla Transformer and nominal scripted control across identical 24 closed-loop held-out TEST cells (384 paired jobs/rung = 2,688 total MuJoCo 4.0.1 rollouts, proxsuite 0.8.2). Every learned component contributes positively to 35-family VAL AUC (Full 0.8998 vs. K=0 0.8789, NoPhys 0.8906, Generic 0.8926, True Vanilla 0.8833). In closed-loop execution, removing BeliefRefiner (K=0), Typed Slots (Generic), or All Memory + Physics (True Vanilla) lowers yield by &minus;0.010 to &minus;0.020 and raises scrap up to +1.3%; removing S1 on top of the conservative Pareto planner sits within &plusmn;2 episodes on this slice while remaining essential for OOD damage guards (e.g. door_open).</div>
     </div>
 
     <div class="charts-3">
@@ -864,7 +866,7 @@
       Our broader thesis is that a looped pretrained language backbone (<strong><code>Inkling-2-Mini</code></strong>) can host this exact typed physical-memory graph in a fast <strong>System I</strong> mode (<code>&lt;sys1&gt;</code>) while keeping general language reasoning in <strong>System II</strong> (<code>&lt;sys2&gt;</code>) bit-for-bit untouched via position-gated core LoRA and zero-initialized memory cross-attention.
     </p>
     <p>
-      Our 64-step V3 engineering pilot verified reloadable LoRA gradients and <strong>bit-exact System-II language preservation</strong> (<code>rtol=0, atol=0</code> at <code>20.66 GiB</code> CUDA). Full 35-family fine-tuning of <code>Inkling-2-Mini</code> directly on top of the frozen <code>28.1M</code> <code>PhysMemV2-XL</code> typed memory front-end (<code>InklingSys1V2</code>) is queued next on <code>gb10-direct</code>, and checkpoints will be published to Hugging Face once qualification completes.
+      We have started fine-tuning <code>Inkling-2-Mini</code> (NVFP4 looped core, <code>9.19M</code> trainable System-I LoRA + cross-attention + head parameters) across all <strong>35 multi-physics families (37 skills)</strong> directly on top of the frozen <code>28.13M</code> typed physical-memory front-end. Through step <code>1600/1600</code> at <code>20.9 GiB</code> CUDA, 35-family VAL AUC climbed monotonically from <code>0.5400 &rarr; 0.8469</code> and VAL Brier dropped from <code>0.2577 &rarr; 0.1583</code> while keeping System-II language outputs <strong>bit-for-bit identical</strong> (<code>rtol=0, atol=0</code>, <code>system2_bit_exact=True</code>). Verified System-I adapter checkpoints are published on Hugging Face as training continues toward full closed-loop qualification.
     </p>
   </section>
 

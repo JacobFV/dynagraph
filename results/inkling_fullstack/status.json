@@ -1,0 +1,145 @@
+{
+  "backbone": "Inkling-2-Mini (NVFP4 quantized looped core)",
+  "base_physmem": "results/factory/models_v18_xl/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+  "schema": "physmem-v2-model-15",
+  "n_families": 35,
+  "n_skills": 37,
+  "n_latents": 13,
+  "n_trainable_params": 9188585,
+  "step": 1600,
+  "total_steps": 1600,
+  "elapsed_s": 1189.7,
+  "peak_gib": 20.87,
+  "system2_bit_exact": true,
+  "val_before": {
+    "mean_val_auc": 0.7928,
+    "mean_val_brier": 0.2039
+  },
+  "val_latest": {
+    "mean_val_auc": 0.8469,
+    "mean_val_brier": 0.1583
+  },
+  "recent_losses": [
+    {
+      "step": 1581,
+      "fam": "sub250nm_atomic_afm",
+      "loss": -1.6909,
+      "l_ev": 0.1358
+    },
+    {
+      "step": 1582,
+      "fam": "twist_lock",
+      "loss": -1.7247,
+      "l_ev": 0.1307
+    },
+    {
+      "step": 1583,
+      "fam": "sub5um_wafer_probe_card",
+      "loss": -1.6175,
+      "l_ev": 0.1623
+    },
+    {
+      "step": 1584,
+      "fam": "micro_optical_align",
+      "loss": -1.5296,
+      "l_ev": 0.1786
+    },
+    {
+      "step": 1585,
+      "fam": "pouch_transfer",
+      "loss": -0.4553,
+      "l_ev": 0.1918
+    },
+    {
+      "step": 1586,
+      "fam": "tight_insert",
+      "loss": -1.0602,
+      "l_ev": 0.1309
+    },
+    {
+      "step": 1587,
+      "fam": "connector_insert",
+      "loss": -0.4162,
+      "l_ev": 0.2126
+    },
+    {
+      "step": 1588,
+      "fam": "micro_optical_align",
+      "loss": -1.7717,
+      "l_ev": 0.1747
+    },
+    {
+      "step": 1589,
+      "fam": "fixture_place",
+      "loss": 0.1598,
+      "l_ev": 0.143
+    },
+    {
+      "step": 1590,
+      "fam": "sub1um_optical_litho",
+      "loss": -1.7487,
+      "l_ev": 0.1132
+    },
+    {
+      "step": 1591,
+      "fam": "wafer_die_bond",
+      "loss": -1.1954,
+      "l_ev": 0.171
+    },
+    {
+      "step": 1592,
+      "fam": "micro_optical_align",
+      "loss": -1.5822,
+      "l_ev": 0.1642
+    },
+    {
+      "step": 1593,
+      "fam": "kitting_pocket",
+      "loss": -0.1656,
+      "l_ev": 0.2348
+    },
+    {
+      "step": 1594,
+      "fam": "sub100nm_quantum_interfero",
+      "loss": -1.6886,
+      "l_ev": 0.1291
+    },
+    {
+      "step": 1595,
+      "fam": "dual_arm_handoff_fault",
+      "loss": -1.6089,
+      "l_ev": 0.1419
+    },
+    {
+      "step": 1596,
+      "fam": "g1_floating_loco_manip",
+      "loss": 0.79,
+      "l_ev": 0.4476
+    },
+    {
+      "step": 1597,
+      "fam": "deformable_suture_tension",
+      "loss": -1.6434,
+      "l_ev": 0.2555
+    },
+    {
+      "step": 1598,
+      "fam": "tight_insert",
+      "loss": -0.8652,
+      "l_ev": 0.1475
+    },
+    {
+      "step": 1599,
+      "fam": "micro_wire_harness",
+      "loss": -1.6127,
+      "l_ev": 0.2166
+    },
+    {
+      "step": 1600,
+      "fam": "dual_arm_handover_assembly",
+      "loss": -1.3668,
+      "l_ev": 0.2305
+    }
+  ],
+  "checkpoint": "results/inkling_fullstack/inkling_sys1_fullstack_step1600.pt"
+}

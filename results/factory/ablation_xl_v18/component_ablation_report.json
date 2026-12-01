@@ -1,0 +1,1651 @@
+{
+  "schema": "physmem-v2-model-15",
+  "data": "results/factory/data/fullstack_v18",
+  "base_model_dir": "results/factory/models_v18_xl",
+  "n_cells": 24,
+  "seeds_per_cell": 16,
+  "jobs_per_rung": 384,
+  "elapsed_s": 603.6,
+  "rungs": [
+    {
+      "key": "full_28m_xl",
+      "label": "Full PhysMemV2-XL (28.1M, Typed + K=4 Refiner + Phys + S1)",
+      "params": 28128051,
+      "val": {
+        "mean_val_auc": 0.8998,
+        "mean_val_brier": 0.1044,
+        "trusted_full": 33,
+        "n_families": 35
+      },
+      "closed_loop_score": 0.6719,
+      "delta_vs_full": 0.0,
+      "closed_loop_damage": 0.1432,
+      "delta_dmg_vs_full": 0.0,
+      "calls": 1031,
+      "fallbacks": 0,
+      "cells": [
+        {
+          "rung": "full_28m_xl",
+          "cell": "bimanual_cable_cinch/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.4375,
+          "damage": 0.4375,
+          "calls": 41,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "bimanual_membrane_drape/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.375,
+          "damage": 0.375,
+          "calls": 42,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "bimanual_pcb_rework/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.5,
+          "damage": 0.3125,
+          "calls": 40,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "bin_clearing/probe (lot)",
+          "n": 16,
+          "score": 0.8125,
+          "damage": 0.3125,
+          "calls": 168,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "deformable_suture_tension/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.5,
+          "calls": 42,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "dual_arm_handoff_fault/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.3125,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "dual_arm_handover_assembly/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.375,
+          "calls": 43,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "fixture_place/probe",
+          "n": 16,
+          "score": 0.8125,
+          "damage": 0.0625,
+          "calls": 57,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "g1_floating_loco_manip/g1_dex3",
+          "n": 16,
+          "score": 0.5,
+          "damage": 0.0,
+          "calls": 38,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "handheld_driver_screw/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 18,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "handheld_tweezer_smd/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.0625,
+          "calls": 43,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "micro_optical_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "nano_piezo_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.25,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.4375,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "smt_micro_solder/probe",
+          "n": 16,
+          "score": 0.875,
+          "damage": 0.0,
+          "calls": 34,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "sub100nm_quantum_interfero/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "sub10um_thermal_shock/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "sub1um_optical_litho/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "sub250nm_atomic_afm/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "sub2um_piezo_flexure/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "sub5um_wafer_probe_card/probe",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 33,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "viscous_micro_dispense/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "full_28m_xl",
+          "cell": "wafer_die_bond/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "key": "no_s1_regulator",
+      "label": "\u2212 S1 Tactile Regulator (28.1M Typed + K=4 + Phys, no S1)",
+      "params": 28128051,
+      "val": {
+        "mean_val_auc": 0.8998,
+        "mean_val_brier": 0.1044,
+        "trusted_full": 33,
+        "n_families": 35
+      },
+      "closed_loop_score": 0.6771,
+      "delta_vs_full": 0.0052,
+      "closed_loop_damage": 0.1406,
+      "delta_dmg_vs_full": -0.0026,
+      "calls": 1026,
+      "fallbacks": 0,
+      "cells": [
+        {
+          "rung": "no_s1_regulator",
+          "cell": "bimanual_cable_cinch/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.4375,
+          "damage": 0.4375,
+          "calls": 41,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "bimanual_membrane_drape/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.375,
+          "damage": 0.375,
+          "calls": 42,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "bimanual_pcb_rework/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.5,
+          "damage": 0.3125,
+          "calls": 40,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "bin_clearing/probe (lot)",
+          "n": 16,
+          "score": 0.8125,
+          "damage": 0.3125,
+          "calls": 168,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "deformable_suture_tension/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.5,
+          "calls": 42,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "dual_arm_handoff_fault/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.3125,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "dual_arm_handover_assembly/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.375,
+          "calls": 43,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "fixture_place/probe",
+          "n": 16,
+          "score": 0.875,
+          "damage": 0.0,
+          "calls": 53,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "g1_floating_loco_manip/g1_dex3",
+          "n": 16,
+          "score": 0.5,
+          "damage": 0.0,
+          "calls": 38,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "handheld_driver_screw/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 18,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "handheld_tweezer_smd/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.375,
+          "damage": 0.0625,
+          "calls": 42,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "micro_optical_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "nano_piezo_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.25,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.4375,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "smt_micro_solder/probe",
+          "n": 16,
+          "score": 0.875,
+          "damage": 0.0,
+          "calls": 34,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "sub100nm_quantum_interfero/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "sub10um_thermal_shock/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "sub1um_optical_litho/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "sub250nm_atomic_afm/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "sub2um_piezo_flexure/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "sub5um_wafer_probe_card/probe",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 33,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "viscous_micro_dispense/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_s1_regulator",
+          "cell": "wafer_die_bond/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "key": "no_refiner_k0",
+      "label": "\u2212 Recurrent BeliefRefiner (Typed + Phys, K=0 single-pass)",
+      "params": 24176433,
+      "val": {
+        "mean_val_auc": 0.8789,
+        "mean_val_brier": 0.116,
+        "trusted_full": 31,
+        "n_families": 35
+      },
+      "closed_loop_score": 0.6615,
+      "delta_vs_full": -0.0104,
+      "closed_loop_damage": 0.1432,
+      "delta_dmg_vs_full": 0.0,
+      "calls": 1033,
+      "fallbacks": 0,
+      "cells": [
+        {
+          "rung": "no_refiner_k0",
+          "cell": "bimanual_cable_cinch/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.4375,
+          "damage": 0.4375,
+          "calls": 41,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "bimanual_membrane_drape/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.1875,
+          "damage": 0.5,
+          "calls": 45,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "bimanual_pcb_rework/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.4375,
+          "damage": 0.3125,
+          "calls": 41,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "bin_clearing/probe (lot)",
+          "n": 16,
+          "score": 0.8125,
+          "damage": 0.3125,
+          "calls": 168,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "deformable_suture_tension/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.5,
+          "calls": 42,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "dual_arm_handoff_fault/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.3125,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "dual_arm_handover_assembly/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.25,
+          "damage": 0.375,
+          "calls": 44,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "fixture_place/probe",
+          "n": 16,
+          "score": 0.875,
+          "damage": 0.0,
+          "calls": 54,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "g1_floating_loco_manip/g1_dex3",
+          "n": 16,
+          "score": 0.4375,
+          "damage": 0.0,
+          "calls": 39,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "handheld_driver_screw/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 18,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "handheld_tweezer_smd/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.25,
+          "damage": 0.125,
+          "calls": 44,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "micro_optical_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "nano_piezo_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.25,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.3125,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "smt_micro_solder/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "sub100nm_quantum_interfero/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "sub10um_thermal_shock/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "sub1um_optical_litho/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "sub250nm_atomic_afm/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "sub2um_piezo_flexure/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "sub5um_wafer_probe_card/probe",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 33,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "viscous_micro_dispense/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_refiner_k0",
+          "cell": "wafer_die_bond/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "key": "no_phys_margins",
+      "label": "\u2212 Analytical Physics Margins (Typed + K=4, NoPhys)",
+      "params": 28093289,
+      "val": {
+        "mean_val_auc": 0.8906,
+        "mean_val_brier": 0.0919,
+        "trusted_full": 33,
+        "n_families": 35
+      },
+      "closed_loop_score": 0.6751,
+      "delta_vs_full": 0.0033,
+      "closed_loop_damage": 0.1484,
+      "delta_dmg_vs_full": 0.0052,
+      "calls": 1032,
+      "fallbacks": 0,
+      "cells": [
+        {
+          "rung": "no_phys_margins",
+          "cell": "bimanual_cable_cinch/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.4375,
+          "damage": 0.4375,
+          "calls": 41,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "bimanual_membrane_drape/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.375,
+          "damage": 0.375,
+          "calls": 42,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "bimanual_pcb_rework/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.5,
+          "damage": 0.3125,
+          "calls": 40,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "bin_clearing/probe (lot)",
+          "n": 16,
+          "score": 0.828125,
+          "damage": 0.3125,
+          "calls": 169,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "deformable_suture_tension/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.5,
+          "calls": 42,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "dual_arm_handoff_fault/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.3125,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "dual_arm_handover_assembly/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.375,
+          "calls": 43,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "fixture_place/probe",
+          "n": 16,
+          "score": 0.8125,
+          "damage": 0.0625,
+          "calls": 58,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "g1_floating_loco_manip/g1_dex3",
+          "n": 16,
+          "score": 0.5,
+          "damage": 0.0,
+          "calls": 38,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "handheld_driver_screw/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 18,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "handheld_tweezer_smd/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.25,
+          "damage": 0.125,
+          "calls": 44,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "micro_optical_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "nano_piezo_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.4375,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.3125,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "smt_micro_solder/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "sub100nm_quantum_interfero/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "sub10um_thermal_shock/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "sub1um_optical_litho/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "sub250nm_atomic_afm/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "sub2um_piezo_flexure/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "sub5um_wafer_probe_card/probe",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 33,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "viscous_micro_dispense/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "no_phys_margins",
+          "cell": "wafer_die_bond/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "key": "generic_memory",
+      "label": "\u2212 Typed Physical Slots (Opaque Generic Memory, 23.8M)",
+      "params": 23780605,
+      "val": {
+        "mean_val_auc": 0.8926,
+        "mean_val_brier": 0.1077,
+        "trusted_full": 32,
+        "n_families": 35
+      },
+      "closed_loop_score": 0.6615,
+      "delta_vs_full": -0.0104,
+      "closed_loop_damage": 0.1458,
+      "delta_dmg_vs_full": 0.0026,
+      "calls": 1031,
+      "fallbacks": 0,
+      "cells": [
+        {
+          "rung": "generic_memory",
+          "cell": "bimanual_cable_cinch/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.4375,
+          "damage": 0.5,
+          "calls": 41,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "bimanual_membrane_drape/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.1875,
+          "damage": 0.5625,
+          "calls": 45,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "bimanual_pcb_rework/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.5,
+          "damage": 0.3125,
+          "calls": 40,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "bin_clearing/probe (lot)",
+          "n": 16,
+          "score": 0.8125,
+          "damage": 0.3125,
+          "calls": 169,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "deformable_suture_tension/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.375,
+          "damage": 0.5625,
+          "calls": 41,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "dual_arm_handoff_fault/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.1875,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "dual_arm_handover_assembly/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.1875,
+          "damage": 0.375,
+          "calls": 45,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "fixture_place/probe",
+          "n": 16,
+          "score": 0.875,
+          "damage": 0.0,
+          "calls": 51,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "g1_floating_loco_manip/g1_dex3",
+          "n": 16,
+          "score": 0.375,
+          "damage": 0.0,
+          "calls": 40,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "handheld_driver_screw/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 18,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "handheld_tweezer_smd/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.125,
+          "calls": 43,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "micro_optical_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "nano_piezo_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed",
+          "n": 16,
+          "score": 0.0625,
+          "damage": 0.1875,
+          "calls": 47,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.375,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "smt_micro_solder/probe",
+          "n": 16,
+          "score": 0.875,
+          "damage": 0.0,
+          "calls": 34,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "sub100nm_quantum_interfero/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "sub10um_thermal_shock/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "sub1um_optical_litho/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "sub250nm_atomic_afm/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "sub2um_piezo_flexure/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "sub5um_wafer_probe_card/probe",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 33,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "viscous_micro_dispense/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "generic_memory",
+          "cell": "wafer_die_bond/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "key": "true_vanilla",
+      "label": "True Vanilla Transformer (NoMem + NoPhys, Stateless)",
+      "params": 11700505,
+      "val": {
+        "mean_val_auc": 0.8833,
+        "mean_val_brier": 0.0956,
+        "trusted_full": 30,
+        "n_families": 35
+      },
+      "closed_loop_score": 0.6517,
+      "delta_vs_full": -0.0202,
+      "closed_loop_damage": 0.1562,
+      "delta_dmg_vs_full": 0.013,
+      "calls": 1032,
+      "fallbacks": 0,
+      "cells": [
+        {
+          "rung": "true_vanilla",
+          "cell": "bimanual_cable_cinch/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.5,
+          "calls": 43,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "bimanual_membrane_drape/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.1875,
+          "damage": 0.5625,
+          "calls": 45,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "bimanual_pcb_rework/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.5,
+          "damage": 0.3125,
+          "calls": 40,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "bin_clearing/probe (lot)",
+          "n": 16,
+          "score": 0.890625,
+          "damage": 0.25,
+          "calls": 168,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "deformable_suture_tension/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.25,
+          "damage": 0.5,
+          "calls": 43,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "dual_arm_handoff_fault/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.3125,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "dual_arm_handover_assembly/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.1875,
+          "damage": 0.375,
+          "calls": 45,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "fixture_place/probe",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 47,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "g1_floating_loco_manip/g1_dex3",
+          "n": 16,
+          "score": 0.3125,
+          "damage": 0.0,
+          "calls": 41,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "handheld_driver_screw/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 18,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "handheld_tweezer_smd/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.25,
+          "damage": 0.125,
+          "calls": 44,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "micro_optical_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "nano_piezo_align/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed",
+          "n": 16,
+          "score": 0.0625,
+          "damage": 0.625,
+          "calls": 47,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.1875,
+          "calls": 48,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "smt_micro_solder/probe",
+          "n": 16,
+          "score": 0.875,
+          "damage": 0.0,
+          "calls": 34,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "sub100nm_quantum_interfero/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "sub10um_thermal_shock/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "sub1um_optical_litho/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "sub250nm_atomic_afm/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "sub2um_piezo_flexure/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "sub5um_wafer_probe_card/probe",
+          "n": 16,
+          "score": 0.9375,
+          "damage": 0.0,
+          "calls": 33,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "viscous_micro_dispense/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        },
+        {
+          "rung": "true_vanilla",
+          "cell": "wafer_die_bond/probe",
+          "n": 16,
+          "score": 1.0,
+          "damage": 0.0,
+          "calls": 32,
+          "fallbacks": 0
+        }
+      ]
+    },
+    {
+      "key": "scripted",
+      "label": "Nominal Scripted Baseline (No Neural Model)",
+      "params": 0,
+      "val": {},
+      "closed_loop_score": 0.0592,
+      "delta_vs_full": -0.6126,
+      "closed_loop_damage": 0.8464,
+      "delta_dmg_vs_full": 0.7031,
+      "calls": 0,
+      "fallbacks": 0,
+      "cells": [
+        {
+          "rung": "scripted",
+          "cell": "bimanual_cable_cinch/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.9375,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "bimanual_membrane_drape/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "bimanual_pcb_rework/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "bin_clearing/probe (lot)",
+          "n": 16,
+          "score": 0.546875,
+          "damage": 0.375,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "deformable_suture_tension/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.9375,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "dual_arm_handoff_fault/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "dual_arm_handover_assembly/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.9375,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "fixture_place/probe",
+          "n": 16,
+          "score": 0.875,
+          "damage": 0.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "g1_floating_loco_manip/g1_dex3",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "handheld_driver_screw/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "handheld_tweezer_smd/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.3125,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "micro_optical_align/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "nano_piezo_align/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.3125,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "pcb_ffc_zif/g1_dex3_fixed [async 150ms]",
+          "n": 16,
+          "score": 0.0,
+          "damage": 0.5,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "smt_micro_solder/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "sub100nm_quantum_interfero/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "sub10um_thermal_shock/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "sub1um_optical_litho/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "sub250nm_atomic_afm/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "sub2um_piezo_flexure/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "sub5um_wafer_probe_card/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "viscous_micro_dispense/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        },
+        {
+          "rung": "scripted",
+          "cell": "wafer_die_bond/probe",
+          "n": 16,
+          "score": 0.0,
+          "damage": 1.0,
+          "calls": 0,
+          "fallbacks": 0
+        }
+      ]
+    }
+  ]
+}
