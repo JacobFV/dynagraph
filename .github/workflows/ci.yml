@@ -1,0 +1,43 @@
+name: Factory CI & Acceptance Gate
+
+on:
+  push:
+    branches: [main, "research/**"]
+  pull_request:
+
+jobs:
+  factory-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -e ".[dev]"
+
+      - name: Run unit, memory, causality, and factory tests
+        env:
+          MUJOCO_GL: osmesa
+        run: |
+          pytest -q tests/test_memory.py tests/test_representation.py tests/test_causality.py tests/test_factory.py tests/test_v2_model.py
+
+      - name: Run Factory Acceptance Test (probe + safety + security + determinism)
+        env:
+          MUJOCO_GL: osmesa
+        run: |
+          physmem factory preflight --config configs/factory_cell.yaml --robot probe --family fixture_place
+          physmem factory fat --probe-only --seeds 4 --out results/factory_ci
+
+      - name: Upload FAT qualification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: factory-acceptance-report
+          path: results/factory_ci/

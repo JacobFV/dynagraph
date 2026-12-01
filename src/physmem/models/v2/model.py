@@ -48,7 +48,7 @@ class SegmentEncoder(nn.Module):
             nn.Conv1d(d, d, 5, stride=2, padding=2), nn.GELU())
         self.pos = nn.Parameter(torch.randn(1, S.SEG_T // 4, d) * 0.02)
         el = nn.TransformerEncoderLayer(d, 4, 2 * d, dropout=0.0, batch_first=True, norm_first=True)
-        self.tf = nn.TransformerEncoder(el, layers)
+        self.tf = nn.TransformerEncoder(el, layers, enable_nested_tensor=False)
         self.pool_q = nn.Parameter(torch.randn(1, 1, d) * 0.02)
         self.pool = nn.MultiheadAttention(d, 4, batch_first=True)
         self.call = mlp(calln or S.CALLN_DIM, d, d)
@@ -106,7 +106,7 @@ class SceneEncoder(nn.Module):
         self.pool = SlotPool(d, n_slots)
         self.emb = mlp(S.EMB_DIM, d, d)
         el = nn.TransformerEncoderLayer(d, 4, 2 * d, dropout=0.0, batch_first=True, norm_first=True)
-        self.tf = nn.TransformerEncoder(el, 2)
+        self.tf = nn.TransformerEncoder(el, 2, enable_nested_tensor=False)
         self.out = mlp(3 * d, 2 * d, d)
 
     def forward(self, ent, ent_mask, target, emb):
@@ -176,10 +176,67 @@ class FiLMHead(nn.Module):
         return out
 
 
+class BeliefRefiner(nn.Module):
+    """Weight-tied K-pass recurrent belief refiner over the L typed physical latent slots.
+
+    Propagates cross-latent physical couplings (e.g. stiffness <-> crush, thread_friction <-> torque_limit,
+    mass + grip_friction <-> breakaway) via slot self-attention and re-attends to encoded 32-ch interaction
+    segments `h` before applying a gated GRU residual update to `(z_mu, z_lv)`.
+    """
+
+    def __init__(self, d: int = 128, n_refine: int = 2):
+        super().__init__()
+        self.d = d
+        self.n_refine = int(n_refine)
+        self.slot_emb = nn.Parameter(torch.randn(1, L, d) * 0.02)
+        self.in_proj = nn.Linear(2 + d, d)
+        self.ln_slot = nn.LayerNorm(d)
+        self.slot_attn = nn.MultiheadAttention(d, 4, batch_first=True)
+        self.ln_cross = nn.LayerNorm(d)
+        self.obs_attn = nn.MultiheadAttention(d, 4, batch_first=True)
+        self.gru = nn.GRUCell(d, d)
+        self.ln_out = nn.LayerNorm(d)
+        self.delta = nn.Linear(d, 2)
+        # Zero-init delta so step 0 starts at exact precision-weighted Gaussian fusion
+        nn.init.zeros_(self.delta.weight)
+        nn.init.zeros_(self.delta.bias)
+
+    def forward(self, z_mu: torch.Tensor, z_lv: torch.Tensor, h: torch.Tensor, m: torch.Tensor, ctx_tgt: torch.Tensor):
+        B = z_mu.shape[0]
+        K = h.shape[1]
+        s = self.slot_emb.expand(B, -1, -1) + ctx_tgt[:, None, :] * 0.1
+        passes = [(z_mu, z_lv)]
+        has_obs = m.sum(1) > 0.5  # (B,)
+        key_pad = ~(m > 0.5)  # (B, K) True = ignore
+        for _ in range(self.n_refine):
+            inp = torch.cat([z_mu.unsqueeze(-1), z_lv.unsqueeze(-1), s], dim=-1)
+            x = self.in_proj(inp)
+            # 1. Cross-slot physical message passing across all L=13 typed slots
+            q1 = self.ln_slot(x)
+            sa, _ = self.slot_attn(q1, q1, q1, need_weights=False)
+            x = x + sa
+            # 2. Re-attend to encoded 32-ch interaction segments conditioned on current belief
+            if K > 0 and has_obs.any():
+                # Avoid all-masked rows inside MHA by unmasking col 0 for empty rows and zeroing their output
+                safe_pad = key_pad.clone()
+                safe_pad[~has_obs, 0] = False
+                q2 = self.ln_cross(x)
+                ca, _ = self.obs_attn(q2, h, h, key_padding_mask=safe_pad, need_weights=False)
+                x = x + ca * has_obs[:, None, None].to(ca.dtype)
+            # 3. Gated recurrent slot update + bounded residual refinement
+            s = self.gru(x.reshape(B * L, self.d), s.reshape(B * L, self.d)).reshape(B, L, self.d)
+            d_out = self.delta(self.ln_out(s))
+            z_mu = (z_mu + 0.5 * torch.tanh(d_out[..., 0])).clamp(-4.5, 4.5)
+            z_lv = (z_lv + 0.5 * torch.tanh(d_out[..., 1])).clamp(-6.0, 4.0)
+            passes.append((z_mu, z_lv))
+        return z_mu, z_lv, passes
+
+
 class PhysMemV2(nn.Module):
-    def __init__(self, variant="typed", d=128, n_slots=8, seg_layers=2, phys=True, n_skills=None):
+    def __init__(self, variant="typed", d=128, n_slots=8, seg_layers=2, phys=True, n_skills=None, n_refine=0):
         super().__init__()
         self.n_skills = n_skills or len(S.SKILLS)
+        self.n_refine = int(n_refine) if variant == "typed" else 0
         calln = self.n_skills + 2 * S.N_PARAM
         assert variant in ("typed", "generic", "nomem")
         self.variant = variant
@@ -191,9 +248,13 @@ class PhysMemV2(nn.Module):
             self.est = mlp(d, d, 2 * L)
             self.prior = mlp(d + S.EMB_DIM, d, 2 * L)            # prior from target token + embodiment
             self.rho = nn.Parameter(torch.full((L,), -2.0))      # equicorrelation of per-interaction errors
+            self.refiner = BeliefRefiner(d, self.n_refine) if self.n_refine > 0 else None
         elif variant == "generic":
             self.mem = mlp(d + 1, d, d)
             self.to_z = nn.Linear(d, 2 * L)
+            self.refiner = None
+        else:
+            self.refiner = None
         # info head: predicted per-latent log-variance a candidate call would yield (planner VOI)
         self.info = mlp(d + calln, d, L) if variant == "typed" else None
         # outcome scalers (raw = norm*std + mean), fit on train
@@ -272,8 +333,14 @@ class PhysMemV2(nn.Module):
         musum = (pk * mu_k).sum(1) / infl
         prec = p0 + psum
         z_mu = (p0 * mu0 + musum) / prec
-        z_lv = -torch.log(prec) + torch.log(self.z_var_scale)[None]
+        z_lv = -torch.log(prec)
+        refine_passes = None
+        if self.refiner is not None:
+            z_mu, z_lv, refine_passes = self.refiner(z_mu, z_lv, h, m, ctx_tgt)
+        z_lv = z_lv + torch.log(self.z_var_scale)[None]
         out.update(z_mu=z_mu, z_logvar=z_lv, seg_mu=mu_k, seg_logvar=lv_k, prior_mu=mu0, prior_logvar=lv0, h=h)
+        if refine_passes is not None:
+            out["refine_passes"] = refine_passes
         out["zin"] = self.slot_input(z_mu)          # plug-in posterior mean (planner uses posterior samples)
         return out
 
@@ -312,7 +379,7 @@ class PhysMemV2(nn.Module):
         ri = [S.OUT_EVENTS.index(e) for e in S.RISK_EVENTS if bool(self.ev_supervised[S.OUT_EVENTS.index(e)])]
         risk = 1 - torch.prod(1 - p[:, ri], -1) if ri else torch.zeros_like(p[:, 0])
         logc = (o["eff_mu"] * self.eff_std + self.eff_mean).clamp(-10, 15)
-        eff = torch.exp(logc + 0.5 * torch.exp(o["eff_logvar"]) * self.eff_std ** 2) - 1e-3
+        eff = torch.exp((logc + 0.5 * torch.exp(o["eff_logvar"]) * self.eff_std ** 2).clamp(-12, 20)) - 1e-3
         return dict(cont=cm, cont_var=cv, p=p, risk=risk, effort=eff.clamp(min=0), log_effort=logc,
                     success=p[:, S.OUT_EVENTS.index("success")])
 
@@ -341,13 +408,23 @@ def v2_loss(model: PhysMemV2, b: V2Batch, lab: V2Labels, tf_prob=0.5, w_sysid=1.
         zm = lab.z_mask
         seg_m = (b.seg_mask & b.seg_on_target)[..., None] & zm[:, None]
         l_seg = gauss_nll(mem["seg_mu"], mem["seg_logvar"], lab.z[:, None].expand_as(mem["seg_mu"]), seg_m)
-        l_post = gauss_nll(mem["z_mu"], mem["z_logvar"], lab.z, zm)
+        if "refine_passes" in mem:
+            passes = mem["refine_passes"]
+            # Per-pass belief supervision: initial fusion + every recurrent refinement pass
+            l_post = sum(gauss_nll(pmu, plv, lab.z, zm) for pmu, plv in passes) / len(passes)
+        else:
+            l_post = gauss_nll(mem["z_mu"], mem["z_logvar"], lab.z, zm)
         l_prior = gauss_nll(mem["prior_mu"], mem["prior_logvar"], lab.z, zm)
         loss = loss + w_sysid * (l_seg + l_post + 0.5 * l_prior)
         logs.update(l_seg=l_seg.item(), l_post=l_post.item(), l_prior=l_prior.item())
         z_mu, z_lv = mem["z_mu"], mem["z_logvar"]
         if detach_est:
-            z_mu, z_lv = z_mu.detach(), z_lv.detach()
+            if getattr(model, "n_refine", 0) > 0:
+                # Soft straight-through outcome coupling (15% grad) sharpens refined slots while keeping pure slot bottleneck
+                z_mu = 0.15 * z_mu + 0.85 * z_mu.detach()
+                z_lv = 0.15 * z_lv + 0.85 * z_lv.detach()
+            else:
+                z_mu, z_lv = z_mu.detach(), z_lv.detach()
         B = z_mu.shape[0]
         # sample-form slot input (exactly what the planner feeds): each latent is either its TRUE value (teacher
         # forcing, labelled latents, prob tf_prob per sample) or a SAMPLE from the fused posterior, always presented

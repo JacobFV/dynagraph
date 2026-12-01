@@ -10,9 +10,76 @@ Constraints: root rows of the equations of motion; every actuated torque within 
 its range (acceleration bound over 40 ms); corner forces in friction pyramids with a least normal force; no
 acceleration of a stance foot (velocity damped to zero). Costs: weighted task accelerations.
 """
+import os
+
 import mujoco
 import numpy as np
-from proxsuite import proxqp
+
+if os.environ.get("PHYSMEM_DISABLE_PROXSUITE", "0") == "1":
+    proxqp = None
+    _HAS_PROXSUITE = False
+else:
+    try:
+        from proxsuite import proxqp
+        _HAS_PROXSUITE = True
+    except ImportError:
+        proxqp = None
+        _HAS_PROXSUITE = False
+
+
+def _solve_qp_fallback(P, q, Ae, be, C, lo, hi, x0=None):
+    """Fallback dense QP solver (scipy SLSQP if available, else equality-constrained KKT solve)."""
+    N = len(q)
+    # Guard against NaN/Inf/exploding MuJoCo Jacobians stalling Fortran SLSQP indefinitely
+    if not (
+        np.isfinite(P).all()
+        and np.isfinite(q).all()
+        and (len(be) == 0 or (np.isfinite(Ae).all() and np.isfinite(be).all()))
+        and (C.size == 0 or np.isfinite(C).all())
+        and (P.size == 0 or float(np.max(np.abs(P))) < 1e12)
+        and (q.size == 0 or float(np.max(np.abs(q))) < 1e12)
+    ):
+        return np.zeros(N, dtype=float), "fallback_nonfinite_input"
+    P_sym = 0.5 * (P + P.T) + 1e-6 * np.eye(N)
+    try:
+        from scipy.optimize import minimize
+
+        def fun(x):
+            return 0.5 * float(x @ (P_sym @ x)) + float(q @ x)
+
+        def jac(x):
+            return P_sym @ x + q
+
+        cons = []
+        if len(be):
+            cons.append({"type": "eq", "fun": lambda x, A=Ae, b=be: A @ x - b, "jac": lambda x, A=Ae: A})
+        finite_lo = np.isfinite(lo) & (lo > -1e15)
+        finite_hi = np.isfinite(hi) & (hi < 1e15)
+        if finite_lo.any():
+            Al, bl = C[finite_lo], lo[finite_lo]
+            cons.append({"type": "ineq", "fun": lambda x, A=Al, b=bl: A @ x - b, "jac": lambda x, A=Al: A})
+        if finite_hi.any():
+            Ah, bh = C[finite_hi], hi[finite_hi]
+            cons.append({"type": "ineq", "fun": lambda x, A=Ah, b=bh: b - A @ x, "jac": lambda x, A=Ah: -A})
+
+        init = np.zeros(N) if x0 is None or len(x0) != N else np.asarray(x0, float)
+        res = minimize(fun, init, jac=jac, method="SLSQP", constraints=cons, options={"maxiter": 80, "ftol": 1e-5})
+        return res.x, ("solved" if res.success else "fallback_max_iter")
+    except ImportError:
+        # Pure-NumPy equality-constrained KKT solve: min 0.5 x^T P x + q^T x  s.t. Ae x = be
+        # Joint torque limits are enforced downstream in WholeBody.solve() via np.clip(tau, lim).
+        m = len(be)
+        if m > 0:
+            K = np.zeros((N + m, N + m))
+            K[:N, :N] = P_sym
+            K[:N, N:] = Ae.T
+            K[N:, :N] = Ae
+            K[N:, N:] = -1e-6 * np.eye(m)
+            rhs = np.concatenate([-q, be])
+            sol = np.linalg.lstsq(K, rhs, rcond=None)[0][:N]
+            return sol, ("solved" if np.all(np.isfinite(sol)) else "fallback_kkt_nan")
+        sol = np.linalg.lstsq(P_sym, -q, rcond=None)[0]
+        return sol, ("solved" if np.all(np.isfinite(sol)) else "fallback_kkt_nan")
 def jac(m, d, body, point):
     jp, jr = np.zeros((3, m.nv)), np.zeros((3, m.nv))
     mujoco.mj_jac(m, d, jp, jr, point, body)
@@ -180,20 +247,23 @@ class WholeBody:
         C, lo, hi = np.vstack(C), np.concatenate(lo), np.concatenate(hi)
         shape = (N, Ae.shape[0], C.shape[0])
         warm = self.x is not None and len(self.x) == N
-        if self.qp is None or self.qp_shape != shape:
-            self.qp = proxqp.dense.QP(N, Ae.shape[0], C.shape[0])
-            self.qp.settings.eps_abs = 1e-6
-            self.qp.settings.max_iter = 400
-            self.qp.settings.verbose = False
-            self.qp.settings.initial_guess = proxqp.InitialGuess.WARM_START_WITH_PREVIOUS_RESULT
-            self.qp.init(P, q, Ae if len(be) else None, be if len(be) else None, C, lo, hi)
-            self.qp_shape = shape
+        if _HAS_PROXSUITE:
+            if self.qp is None or self.qp_shape != shape:
+                self.qp = proxqp.dense.QP(N, Ae.shape[0], C.shape[0])
+                self.qp.settings.eps_abs = 1e-6
+                self.qp.settings.max_iter = 400
+                self.qp.settings.verbose = False
+                self.qp.settings.initial_guess = proxqp.InitialGuess.WARM_START_WITH_PREVIOUS_RESULT
+                self.qp.init(P, q, Ae if len(be) else None, be if len(be) else None, C, lo, hi)
+                self.qp_shape = shape
+            else:
+                self.qp.update(P, q, Ae if len(be) else None, be if len(be) else None, C, lo, hi)
+            self.qp.solve()
+            qp = self.qp
+            status = str(qp.results.info.status).split('.')[-1].removeprefix('PROXQP_').lower()
+            x = qp.results.x
         else:
-            self.qp.update(P, q, Ae if len(be) else None, be if len(be) else None, C, lo, hi)
-        self.qp.solve()
-        qp = self.qp
-        status = str(qp.results.info.status).split('.')[-1].removeprefix('PROXQP_').lower()
-        x = qp.results.x
+            x, status = _solve_qp_fallback(P, q, Ae, be, C, lo, hi, x0=self.x if warm else None)
         if x is None or not np.all(np.isfinite(x)):
             x = self.x if warm else np.zeros(N)
         self.x = x

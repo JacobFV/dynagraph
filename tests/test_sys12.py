@@ -60,7 +60,7 @@ def test_system1_prefix_states_are_base_and_readout_uses_memory():
     B = 2
     mem = torch.randn(B, 5, 32, device="cuda")
     mm = torch.ones(B, 5, dtype=torch.bool, device="cuda")
-    act = torch.zeros(B, 11, device="cuda"); act[:, 3] = 1
+    act = torch.zeros(B, core.act_proj.in_features, device="cuda"); act[:, 3] = 1
     with torch.no_grad():
         x, s0 = core.build_inputs(B, "bin_clearing", act)
         ref, _ = instrumented_forward(tm, x[:, :s0], stop_after_core=True, num_passes=2)   # base on the prefix only

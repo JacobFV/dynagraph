@@ -1,0 +1,247 @@
+{
+  "bimanual_cable_cinch": {
+    "auc": 0.8651,
+    "success_auc": 0.8651,
+    "damage_auc": 0.9152,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "bimanual_membrane_drape": {
+    "auc": 0.8835,
+    "success_auc": 0.8835,
+    "damage_auc": 0.9239,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "bimanual_pcb_rework": {
+    "auc": 0.8707,
+    "success_auc": 0.8707,
+    "damage_auc": 0.8378,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "bin_clearing": {
+    "auc": 0.9239,
+    "success_auc": 0.9239,
+    "damage_auc": 0.5464,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "connector_insert": {
+    "auc": 0.9407,
+    "success_auc": 0.9407,
+    "damage_auc": null,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "deformable_suture_tension": {
+    "auc": 0.8825,
+    "success_auc": 0.8825,
+    "damage_auc": 0.9148,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "door_open": {
+    "auc": 0.6041,
+    "success_auc": 0.6041,
+    "damage_auc": 0.9255,
+    "trusted": false,
+    "damage_trusted": true
+  },
+  "drawer_open": {
+    "auc": 0.761,
+    "success_auc": 0.761,
+    "damage_auc": 0.6733,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "dual_arm_handoff_fault": {
+    "auc": 0.9107,
+    "success_auc": 0.9107,
+    "damage_auc": 0.9053,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "dual_arm_handover_assembly": {
+    "auc": 0.9412,
+    "success_auc": 0.9412,
+    "damage_auc": 1.0,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "fixture_place": {
+    "auc": 0.9515,
+    "success_auc": 0.9515,
+    "damage_auc": 0.3717,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "g1_floating_loco_manip": {
+    "auc": 0.7284,
+    "success_auc": 0.7284,
+    "damage_auc": 1.0,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "handheld_driver_screw": {
+    "auc": 0.8279,
+    "success_auc": 0.8279,
+    "damage_auc": 0.8839,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "handheld_tweezer_smd": {
+    "auc": 0.7731,
+    "success_auc": 0.7731,
+    "damage_auc": 0.7042,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "hrc_shared_assembly": {
+    "auc": 0.8171,
+    "success_auc": 0.8171,
+    "damage_auc": 0.9744,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "kitting_pocket": {
+    "auc": 0.8364,
+    "success_auc": 0.8364,
+    "damage_auc": 0.7595,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "micro_optical_align": {
+    "auc": 0.9936,
+    "success_auc": 0.9936,
+    "damage_auc": 0.9978,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "micro_wire_harness": {
+    "auc": 0.9953,
+    "success_auc": 0.9953,
+    "damage_auc": 0.9894,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "nano_piezo_align": {
+    "auc": 0.9861,
+    "success_auc": 0.9861,
+    "damage_auc": 0.9985,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "pcb_ffc_zif": {
+    "auc": 0.9297,
+    "success_auc": 0.9297,
+    "damage_auc": null,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "peg_insert": {
+    "auc": 0.8468,
+    "success_auc": 0.8468,
+    "damage_auc": 0.7,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "pouch_transfer": {
+    "auc": 0.9444,
+    "success_auc": 0.9444,
+    "damage_auc": 0.6635,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "small_peg_insert": {
+    "auc": 0.9225,
+    "success_auc": 0.9225,
+    "damage_auc": 0.9062,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "smt_micro_solder": {
+    "auc": 0.8844,
+    "success_auc": 0.8844,
+    "damage_auc": 0.977,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "sub100nm_quantum_interfero": {
+    "auc": 1.0,
+    "success_auc": 1.0,
+    "damage_auc": 1.0,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "sub10um_thermal_shock": {
+    "auc": 0.9976,
+    "success_auc": 0.9976,
+    "damage_auc": 1.0,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "sub1um_optical_litho": {
+    "auc": 0.9855,
+    "success_auc": 0.9855,
+    "damage_auc": 1.0,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "sub250nm_atomic_afm": {
+    "auc": 0.9872,
+    "success_auc": 0.9872,
+    "damage_auc": 1.0,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "sub2um_piezo_flexure": {
+    "auc": 1.0,
+    "success_auc": 1.0,
+    "damage_auc": 0.9934,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "sub5um_wafer_probe_card": {
+    "auc": 0.9946,
+    "success_auc": 0.9946,
+    "damage_auc": 0.9935,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "surgical_tissue_suture": {
+    "auc": 0.8077,
+    "success_auc": 0.8077,
+    "damage_auc": 0.5733,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "tight_insert": {
+    "auc": 0.9331,
+    "success_auc": 0.9331,
+    "damage_auc": 0.8696,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "twist_lock": {
+    "auc": 0.8103,
+    "success_auc": 0.8103,
+    "damage_auc": 0.4966,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "viscous_micro_dispense": {
+    "auc": 0.9483,
+    "success_auc": 0.9483,
+    "damage_auc": 1.0,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "wafer_die_bond": {
+    "auc": 0.9856,
+    "success_auc": 0.9856,
+    "damage_auc": 0.9982,
+    "trusted": true,
+    "damage_trusted": true
+  }
+}

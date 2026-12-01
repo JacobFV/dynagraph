@@ -202,6 +202,22 @@ class SensorSuite:
         self.ev("robot/hand", XProp.TACTILE, (lf, rf, pf, fn + abs(rng.normal(0, 0.5))), (0, 0, 0, 0.25), t, 0.004,
                 "tactile")
         self.ev("robot/hand", Prop.CONTACT, (float(max(lf, rf, pf)),), (0.0,), t, 0.004, "tactile")
+        emb = getattr(r, "emb", None)
+        if emb is not None and hasattr(emb, "finger_tactile"):
+            tl = emb.finger_tactile(env.m, env.d, "left")
+            tr = emb.finger_tactile(env.m, env.d, "right")
+            fk = ("thumb", "index", "middle", "palm")
+            vl = tuple(max(0.0, tl[k]["normal_n"] + float(rng.normal(0, 0.15))) for k in fk)
+            vr = tuple(max(0.0, tr[k]["normal_n"] + float(rng.normal(0, 0.15))) for k in fk)
+            vss = (
+                max(0.0, sum(tl[k]["shear_n"] for k in fk)),
+                max(0.0, sum(tr[k]["shear_n"] for k in fk)),
+                float(max(tl[k]["slip_ratio"] for k in fk)),
+                float(max(tr[k]["slip_ratio"] for k in fk)),
+            )
+            self.ev("robot/dex_tactile_l", XProp.TACTILE, vl, (0.0225,) * 4, t, 0.004, "dex_tactile")
+            self.ev("robot/dex_tactile_r", XProp.TACTILE, vr, (0.0225,) * 4, t, 0.004, "dex_tactile")
+            self.ev("robot/dex_tactile_ss", XProp.TACTILE, vss, (0.0225,) * 4, t, 0.004, "dex_tactile")
 
 
 def quat_from_yaw(y):

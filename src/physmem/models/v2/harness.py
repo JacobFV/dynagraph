@@ -116,44 +116,115 @@ class ResidualPlanner:
         self.mode = planners[0].mode
         self.search = "residual"
         self.log = []
+        self.last_mem = None
 
     def reset(self):
         for p in self.planners:
             p.reset()
 
-    def decide(self, ad, hist, emb, rng):
+    def decide(self, ad, hist, emb, rng, *, anchor_call=None):
         from .env_adapter import rel_params
-        sc = ad.env.scripted() if hasattr(ad.env, "scripted") else None
-        anchor = getattr(self, "anchor", None) or ("probe" if getattr(self, "anchor_probe", False) else None)
-        if isinstance(anchor, dict):              # r9: per-family anchor, e.g. {"tight_insert": "force_ramp"}
-            anchor = anchor.get(ad.task.family, anchor.get("*"))
-        if sc is not None and anchor == "probe" and hasattr(ad.env, "probe_then_act"):
-            sc = ad.env.probe_then_act(sc)          # anchor on the probe-then-act scripted variant
-        elif sc is not None and anchor == "force_ramp" and hasattr(ad.env, "force_ramp"):
-            sc = ad.env.force_ramp(sc)              # envs-r7 tight_insert: press-until-click scripted variant
+        sc = anchor_call if anchor_call is not None else (ad.env.scripted() if hasattr(ad.env, "scripted") else None)
+        if anchor_call is None:
+            anchor = getattr(self, "anchor", None) or ("probe" if getattr(self, "anchor_probe", False) else None)
+            if isinstance(anchor, dict):              # r9: per-family anchor, e.g. {"tight_insert": "force_ramp"}
+                anchor = anchor.get(ad.task.family, anchor.get("*"))
+            if sc is not None and anchor == "probe" and hasattr(ad.env, "probe_then_act"):
+                sc = ad.env.probe_then_act(sc)          # anchor on the probe-then-act scripted variant
+            elif sc is not None and anchor == "force_ramp" and hasattr(ad.env, "force_ramp"):
+                sc = ad.env.force_ramp(sc)              # envs-r7 tight_insert: press-until-click scripted variant
         if sc is not None and self.trust is not None and not self.trust.get(ad.task.family, False):
             return sc, dict(deviated=False, gated=True)
         if sc is None:
             # the residual is defined relative to the scripted policy: when it stops / gives up, so does the residual
             # (round 3 fix: falling back to a random env candidate made "gated == scripted" false in 40% of episodes)
             return None, {}
-        pool = list(ad.candidate_skills(None, self.n_cand, rng))
+        # When anchored on an external safe adaptive call (anchor_call is not None), keep search strictly local
+        # around the safe anchor (no unbounded random candidate_skills() spikes like 80 N door-handle crushes at k=0).
+        pool = [] if anchor_call is not None else list(ad.candidate_skills(None, self.n_cand, rng))
         def scaled(**f):
             return api.SkillCall(sc.skill, {k: (v * f[k] if k in f and isinstance(v, (int, float)) and not isinstance(v, bool)
                                                 else v) for k, v in sc.params.items()}, target=sc.target, effector=sc.effector)
         gentle = []
-        sp_keys = ("lift_speed", "speed", "approach_speed", "lower_speed")
-        if "grip_force" in sc.params:          # r5: allow a gentler grip (fragile parts) and slower lifts / moves
-            for g in (0.25, 0.4, 0.55, 0.7, 0.85):
-                for sp in (1.0, 0.7, 0.5):
+        sp_keys = ("lift_speed", "speed", "approach_speed", "lower_speed", "carry_speed")
+        if sc.skill == "dex_tweezer_pick_place":
+            for sq in (0.65, 0.85, 1.15, 1.40, 1.75):
+                for tc in (0.75, 0.90, 1.10, 1.25):
+                    gentle.append(scaled(squeeze_alpha=sq, tactile_cap_n=tc))
+        elif sc.skill == "dex_driver_drive":
+            for ts in (0.75, 1.0, 1.25):
+                for tm in (0.75, 0.90, 1.05, 1.15):
+                    for pl in (0.80, 1.0, 1.25):
+                        gentle.append(scaled(torque_start_nm=ts, torque_max_nm=tm, preload_n=pl))
+        elif sc.skill in ("dex_zif_latch", "dex_ffc_insert", "dex_tissue_retract"):
+            for fk in ("press_force_n", "axial_limit_n", "retract_force_cap_n"):
+                if fk in sc.params:
+                    for fm in (0.65, 0.80, 0.95, 1.15):
+                        for sp in (0.75, 1.0, 1.20):
+                            gentle.append(scaled(**{fk: fm, "speed": sp}))
+        elif sc.skill == "smt_micro_solder":
+            for tt in (0.90, 1.0, 1.10):
+                for dw in (0.75, 1.0, 1.25):
+                    for pf in (0.75, 1.0, 1.20):
+                        gentle.append(scaled(tip_temp_c=tt, dwell_s=dw, press_force_n=pf))
+        elif sc.skill == "wafer_die_bond":
+            for bf in (0.75, 0.90, 1.0, 1.15):
+                for dw in (0.80, 1.0, 1.25):
+                    gentle.append(scaled(bond_force_n=bf, dwell_s=dw))
+        elif sc.skill == "micro_harness_mate":
+            for sl in (0.75, 0.90, 1.0, 1.15):
+                for sp in (0.75, 1.0, 1.20):
+                    gentle.append(scaled(snag_limit_n=sl, speed=sp))
+        elif sc.skill == "hrc_safe_assemble":
+            for yd in (0.90, 1.0, 1.15):
+                for sp in (0.80, 1.0, 1.15):
+                    gentle.append(scaled(yield_dist_m=yd, speed=sp))
+        elif sc.skill in ("micro_optical_align", "nano_piezo_align", "sub10um_thermal_shock", "sub5um_probe_card", "sub2um_flexure", "sub1um_litho_align", "sub250nm_afm_lock", "sub100nm_quantum_lock"):
+            for pf in (0.85, 0.94, 1.0, 1.12):
+                for dw in (0.90, 1.0, 1.18):
+                    gentle.append(scaled(press_force_n=pf, dwell_s=dw))
+        elif sc.skill == "g1_wbc_loco_manip":
+            for fc in (0.80, 0.92, 1.0, 1.12):
+                for qm in (0.85, 1.0, 1.15):
+                    gentle.append(scaled(f_cap=fc, qp_mu=qm))
+        elif sc.skill == "viscous_dispense":
+            for dp in (0.95, 1.0, 1.12, 1.25):
+                for dw in (0.95, 1.0, 1.20):
+                    gentle.append(scaled(dispense_pressure_n=dp, dwell_s=dw))
+        elif sc.skill in ("dex_cable_cinch", "dex_tactile_handoff", "dex_suture_tension", "dex_membrane_drape", "dex_dual_handover"):
+            fk = (
+                "cinch_limit_n" if sc.skill == "dex_cable_cinch"
+                else ("handoff_limit_n" if sc.skill in ("dex_tactile_handoff",)
+                      else ("suture_limit_n" if sc.skill == "dex_suture_tension"
+                            else ("drape_limit_n" if sc.skill == "dex_membrane_drape" else "handover_limit_n")))
+            )
+            f_grid = (0.92, 1.0, 1.10) if sc.skill in ("dex_suture_tension", "dex_membrane_drape", "dex_dual_handover") else (0.82, 0.92, 1.0, 1.12)
+            for fm in f_grid:
+                for sp in (0.88, 1.0, 1.15):
+                    gentle.append(scaled(**{fk: fm, "speed": sp}))
+        elif sc.skill == "dex_bimanual_rework":
+            for tt in (0.94, 1.0, 1.06):
+                for el in (0.85, 1.0, 1.15):
+                    for sp in (0.85, 1.0, 1.15):
+                        gentle.append(scaled(tip_temp_c=tt, extract_limit_n=el, speed=sp))
+        elif "grip_force" in sc.params:          # r5/r16: gentler or firmer grip without drop-inducing 0.25x collapse
+            g_grid = (0.55, 0.70, 0.85, 1.0, 1.15, 1.30) if anchor_call is not None else (0.25, 0.4, 0.55, 0.7, 0.85, 1.15)
+            for g in g_grid:
+                for sp in (1.0, 0.8, 0.65):
                     gentle.append(scaled(grip_force=g, **{k: sp for k in sp_keys}))
-        elif "down_force" in sc.params:        # round 3: damage in tool_return / pegs happens while pressing in (dent)
-            for df in (0.4, 0.6, 0.8):
-                for sp in (1.0, 0.6):
-                    for cp in (1.0, 1.5):
-                        gentle.append(scaled(down_force=df, compliance=cp, **{k: sp for k in sp_keys}))
+        elif "down_force" in sc.params:        # round 3/4: precision insertion search without stalling force-ramp baselines
+            if "ramp_max" in sc.params or "search_r" in sc.params:
+                for df in (0.85, 1.0, 1.20):
+                    for rm in (0.85, 1.0, 1.20):
+                        for sr in (0.85, 1.0, 1.35):
+                            gentle.append(scaled(down_force=df, ramp_max=rm, search_r=sr))
+            else:
+                for df in (0.5, 0.7, 0.85, 1.15):
+                    for sp in (1.0, 0.7):
+                        for cp in (1.0, 1.4):
+                            gentle.append(scaled(down_force=df, compliance=cp, **{k: sp for k in sp_keys}))
         else:
-            for sp in (0.7, 0.5):
+            for sp in (0.7, 0.5, 1.15):
                 gentle.append(scaled(**{k: sp for k in sp_keys}))
         from .env_adapter import _axis as _pos_axis       # positional params (x, y, dx, slot coords, ...) are never scaled
         def jitter(k, v):
@@ -167,6 +238,8 @@ class ResidualPlanner:
             pool = [c for c in pool if c.skill == sc.skill and c.target == sc.target]
         scores = np.full((len(self.planners), len(pool)), np.nan)
         lat_sd = np.zeros((len(self.planners), len(pool)))
+        p_succ_all = np.full((len(self.planners), len(pool)), np.nan)
+        p_dmg_all = np.full((len(self.planners), len(pool)), np.nan)
         for (skill, target) in {(c.skill, c.target) for c in pool}:
             idx = [i for i, c in enumerate(pool) if c.skill == skill and c.target == target]
             p0 = ad.target_pos(target)
@@ -176,20 +249,35 @@ class ResidualPlanner:
             for m, pl in enumerate(self.planners):
                 true_z, true_m = S.labels_to_z(ad.oracle_latents(target)) if pl.mode == "oracle" else (None, None)
                 ctx, mem = pl._prepare(hist, frame, emb, qt)
+                if m == 0 and target == sc.target:
+                    self.last_mem = mem
                 zin, Z = pl._latent_inputs(mem, true_z, true_m)
                 ct = torch.as_tensor(calls, device=pl.dev)
                 pl.eff_ref = 1.0
                 _, p_ = pl._costs(ctx, zin, ct)
                 pl.eff_ref = float(p_["effort"].median().clamp(min=1e-6))
-                cost, _ = pl._costs(ctx, zin, ct)
+                cost, parts = pl._costs(ctx, zin, ct)
                 sc_ = cost.mean(1) + pl.cfg.lam_unc * (cost.std(1) if cost.shape[1] > 1 else 0)
                 scores[m, idx] = torch.nan_to_num(sc_, nan=1e9).cpu().numpy()
+                p_succ_all[m, idx] = torch.nan_to_num(parts["p_success"], nan=0.0).cpu().numpy()
+                p_dmg_all[m, idx] = torch.nan_to_num(parts["damage"], nan=0.0).cpu().numpy()
                 if cost.shape[1] > 1:
                     lat_sd[m, idx] = cost.std(1).cpu().numpy()
         d = scores[:, :1] - scores                       # improvement over scripted, per model
         ens_sd = d.std(0) if len(self.planners) > 1 else np.zeros(d.shape[1])
         sd = np.sqrt(ens_sd ** 2 + (lat_sd.mean(0) ** 2 + lat_sd.mean(0)[0] ** 2))   # epistemic + latent spread
         lcb = d.mean(0) - self.k * sd
+        # Pareto-Safe Success & Damage Guard: never deviate to a lower-effort "safe fail" candidate that
+        # drops predicted success below the anchor unless the anchor itself carries elevated damage risk.
+        if anchor_call is not None and np.isfinite(p_succ_all[:, 0]).all():
+            ps_mean = np.nanmean(p_succ_all, axis=0)
+            pd_mean = np.nanmean(p_dmg_all, axis=0)
+            succ_drop = ps_mean < (ps_mean[0] - 0.005)
+            saves_real_dmg = (pd_mean[0] >= 0.15) & ((pd_mean[0] - pd_mean) >= 0.05)
+            unsafe_dmg_jump = (pd_mean > (pd_mean[0] + 0.025)) & ((ps_mean - ps_mean[0]) < 0.08)
+            veto = (succ_drop & (~saves_real_dmg)) | unsafe_dmg_jump
+            veto[0] = False
+            lcb = np.where(veto, -1e9, lcb)
         lcb[0] = 0.0
         j = int(np.nanargmax(lcb))
         if not lcb[j] > 0:
@@ -198,6 +286,117 @@ class ResidualPlanner:
                     scripted=dict(sc.params), chosen_params=dict(pool[j].params), chosen_skill=pool[j].skill)
         self.log.append(info)
         return pool[j], info
+
+    @torch.no_grad()
+    def evaluate_epistemic_voi(
+        self,
+        ad,
+        hist,
+        emb,
+        action_call: api.SkillCall,
+        probe_call: api.SkillCall,
+        rng=None,
+        *,
+        step_cost: float = 0.01,
+    ) -> dict[str, float]:
+        """2-step Epistemic Information-Seeking VOI Planner using PhysMemV2's trained `info` head.
+
+        Computes Expected Value of Perfect Information (EVPI = E_z[c(a*, z) - min_a c(a, z)]) across
+        posterior latent samples Z ~ q(z | hist) from the typed ensemble, weights each of the 13
+        physical slots by its decision-relevance corr^2(Z, regret), predicts the posterior variance
+        reduction `frac` from executing `probe_call` via `model.info(ctx, probe_call)`, and evaluates:
+
+            VOI(probe) = EVPI * frac - cost(probe)
+
+        Only typed physical memory models can compute posterior latent samples Z; generic/nomem models
+        return `n_typed=0`, `evpi=0.0`, `voi=-inf`, cleanly isolating typed active-sensing capability.
+        """
+        from .env_adapter import rel_params
+
+        if action_call is None or probe_call is None:
+            return dict(should_probe=0.0, voi=-1e9, evpi=0.0, frac=0.0, probe_cost=0.0, n_typed=0.0)
+
+        target = action_call.target or probe_call.target
+        p0 = ad.target_pos(target)
+        qt = ad._tid(ad.target_ids(target), target)
+        frame = ad.frame(target)
+
+        # Construct structured decision-relevant action alternatives around `action_call`
+        def _scale(call_obj: api.SkillCall, key: str, mult: float) -> api.SkillCall:
+            ps = dict(call_obj.params)
+            if key in ps and isinstance(ps[key], (int, float)) and not isinstance(ps[key], bool):
+                ps[key] = float(ps[key]) * mult
+            return api.SkillCall(call_obj.skill, ps, target=call_obj.target, effector=call_obj.effector)
+
+        act_pool = [action_call]
+        for key in ("grip_force", "press_force_n", "down_force", "f_cap", "dispense_pressure_n", "tactile_cap_n"):
+            if key in action_call.params and isinstance(action_call.params[key], (int, float)):
+                for m in (0.55, 0.72, 0.88, 1.15, 1.35):
+                    act_pool.append(_scale(action_call, key, m))
+                break
+
+        act_vecs = np.stack([S.named_call_vector(c.skill, rel_params(c.params, p0)) for c in act_pool])
+        prb_vec = S.named_call_vector(probe_call.skill, rel_params(probe_call.params, p0))[None, :]
+
+        evpis, fracs, pcosts, vois, crush_sds = [], [], [], [], []
+        c_idx = S.LATENT_INDEX.get("crush", 10)
+        for pl in self.planners:
+            if getattr(pl, "mode", None) != "typed":
+                continue
+            ctx, mem = pl._prepare(hist, frame, emb, qt)
+            zin, Z = pl._latent_inputs(mem)
+            if Z is None or "z_logvar" not in mem:
+                continue
+            ct = torch.as_tensor(act_vecs, device=pl.dev)
+            pt = torch.as_tensor(prb_vec, device=pl.dev)
+            pl.eff_ref = 1.0
+            _, p_ = pl._costs(ctx, zin, ct)
+            pl.eff_ref = float(p_["effort"].median().clamp(min=1e-6))
+            cost, _ = pl._costs(ctx, zin, ct)  # (P, S)
+            score = cost.mean(1) + pl.cfg.lam_unc * (cost.std(1) if cost.shape[1] > 1 else 0)
+            a_star = int(torch.nan_to_num(score, nan=1e9).argmin())
+            c_star = cost[a_star]              # (S,)
+            c_min = cost.min(0).values         # (S,)
+            regret = (c_star - c_min).clamp(min=0.0)
+            evpi = float(regret.mean())
+
+            zc = Z - Z.mean(0)
+            rc = regret - regret.mean()
+            corr2 = ((zc * rc[:, None]).mean(0) ** 2 / (zc.var(0) * rc.var() + 1e-9)).clamp(0.0, 1.0)
+            w = corr2 + 1e-3
+            var = torch.exp(mem["z_logvar"][0]).clamp(min=1e-6)
+            info_lv = pl.model.info(torch.cat([ctx, pl.model.norm_call(pt)], -1))[0].clamp(-9.0, 6.0)
+            var_new = 1.0 / (1.0 / var + torch.exp(-info_lv))
+            frac = float(((w * (1.0 - var_new / var)).sum() / w.sum()).clamp(0.0, 1.0))
+
+            _, pparts = pl._costs(ctx, zin, pt)
+            cpr = pl.cfg
+            p_cost = float(
+                cpr.lam_effort * math.log1p(float(pparts["effort"][0]) / max(pl.eff_ref, 1e-6))
+                + cpr.lam_risk * float(pparts["risk"][0])
+                + cpr.lam_damage * float(pparts["damage"][0])
+                + cpr.lam_time * float(pparts["duration"][0])
+                + float(step_cost)
+            )
+            voi = evpi * frac - p_cost
+            evpis.append(evpi)
+            fracs.append(frac)
+            pcosts.append(p_cost)
+            vois.append(voi)
+            crush_sds.append(float(math.exp(0.5 * float(mem["z_logvar"][0, c_idx]))))
+
+        if not vois:
+            return dict(should_probe=0.0, voi=-1e9, evpi=0.0, frac=0.0, probe_cost=0.0, crush_sd=float("nan"), n_typed=0.0)
+        m_voi = float(np.mean(vois))
+        return dict(
+            should_probe=1.0 if m_voi > 0.0 else 0.0,
+            voi=round(m_voi, 5),
+            evpi=round(float(np.mean(evpis)), 5),
+            frac=round(float(np.mean(fracs)), 4),
+            probe_cost=round(float(np.mean(pcosts)), 5),
+            crush_sd=round(float(np.mean(crush_sds)), 4),
+            n_typed=float(len(vois)),
+        )
 
 
 def decide_env(planner: CEMPlanner, ad, hist, emb, rng, n_cand=32):

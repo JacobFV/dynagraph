@@ -110,6 +110,7 @@ class StationEnv:
         self.t = 0.0
         self.n_calls = 0
         self.fail_count = {}
+        self._rb_pick_fail = {}
         self.metrics_acc = dict(collisions=0, integrity_violations=0, drops=0, max_robot_contact_n=0.0,
                                 sim_instabilities=0, damaged=0, ejections=0, ft_saturated=0)
         self.unstable_reasons = []

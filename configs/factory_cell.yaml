@@ -1,0 +1,65 @@
+# Declarative production workcell configuration for dynagraph / physmem.
+# Validate before shift start with: physmem factory preflight --config configs/factory_cell.yaml
+
+cell_id: cell-ur5e-bin-01
+robot: ur5e_2f85
+family: bin_clearing
+split: test
+lot_mode: true
+dressing: null
+max_steps_per_job: 16
+task_params:
+  n_parts: 4
+  budget: 12
+
+safety:
+  workspace_min: [-0.85, -0.85, 0.0]
+  workspace_max: [0.85, 0.85, 1.85]
+  max_speed_mps: 1.0
+  max_approach_speed_mps: 0.4
+  max_lift_speed_mps: 0.4
+  max_grip_force_n: 100.0
+  max_down_force_n: 30.0
+  max_contact_force_n: 200.0
+  max_wrench_n: 1500.0
+  max_collisions_per_episode: 4
+  max_consecutive_faults: 4
+  max_step_wall_s: 60.0
+  max_sensor_age_s: 2.5
+  allowed_skills:
+    - reach
+    - push
+    - sweep
+    - pick
+    - place
+    - insert
+    - open
+    - close
+    - handover
+    - regrasp
+    - move_base
+  enforce_actor_boundary: true
+  clamp_instead_of_reject: true
+
+policy:
+  mode: adaptive              # adaptive | learned_gated | scripted | probe_then_act | force_ramp
+  use_lot_memory: true
+  crush_safety_factor: 0.70   # cap grip <= 0.70 * 10th-percentile crush LCB
+  crush_z_quantile: 1.2816
+  probe_grip_n: 4.0           # light-squeeze tactile probe below minimum crush limit (6 N)
+  probe_sigma_threshold: 0.55
+  fallback_on_model_error: true
+  max_inference_ms: 500.0
+  competence_min_auc: 0.80
+
+model:
+  checkpoint_paths: []        # add verified PhysMemV2 checkpoint paths + SHA-256 hashes below
+  sha256_manifest: {}
+  trust_path: null
+  device: cpu
+  require_verified_hash: true
+
+telemetry:
+  log_dir: results/factory/logs
+  write_jsonl: true
+  snapshot_belief_every: 10

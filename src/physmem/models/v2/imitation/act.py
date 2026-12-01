@@ -49,7 +49,7 @@ class ACTPolicy(nn.Module):
         self.zin = nn.Linear(z_dim, d)
         self.typ = nn.Parameter(torch.randn(5, d) * 0.02)       # ctx, prop, z, obj, reg
         L = lambda: nn.TransformerEncoderLayer(d, heads, 4 * d, drop, batch_first=True, norm_first=True)
-        self.enc = nn.TransformerEncoder(L(), enc_layers)
+        self.enc = nn.TransformerEncoder(L(), enc_layers, enable_nested_tensor=False)
         self.q = nn.Parameter(torch.randn(H, d) * 0.02)
         self.dec = nn.TransformerDecoder(nn.TransformerDecoderLayer(d, heads, 4 * d, drop, batch_first=True,
                                                                     norm_first=True), dec_layers)
@@ -58,7 +58,7 @@ class ACTPolicy(nn.Module):
         self.cls = nn.Parameter(torch.randn(1, d) * 0.02)
         self.ain = nn.Linear(a_dim, d)
         self.apos = nn.Parameter(torch.randn(H, d) * 0.02)
-        self.venc = nn.TransformerEncoder(L(), 2)
+        self.venc = nn.TransformerEncoder(L(), 2, enable_nested_tensor=False)
         self.zhead = nn.Linear(d, 2 * z_dim)
 
     def norm_act(self, a):
@@ -109,7 +109,7 @@ class ACTPolicy(nn.Module):
         ce = (F.cross_entropy(out[..., MODE_SL].reshape(-1, 4), mode_t.reshape(-1), reduction="none")
               * m.reshape(-1)).sum() / m.sum().clamp(min=1)
         kl = (-0.5 * (1 + lv - mu ** 2 - lv.exp()).sum(-1)).mean() if beta > 0 else torch.zeros((), device=out.device)
-        return l1 + ce + beta * kl, dict(l1=float(l1), ce=float(ce), kl=float(kl))
+        return l1 + ce + beta * kl, dict(l1=float(l1.detach().item()), ce=float(ce.detach().item()), kl=float(kl.detach().item()))
 
     @torch.no_grad()
     def act_chunk(self, ctx, p2, obj, reg, img=None):

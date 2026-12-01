@@ -23,9 +23,16 @@ POSKEY = re.compile(r"^([xyz])\d*$|^.*_([xyz])$")
 AX = {"x": 0, "y": 1, "z": 2}
 # ENVS hidden-label names -> spec.LATENTS
 NOT_FRAGILE_N = 500.0    # crush/dent label used for parts ENVS marks unbreakable (crush_n = inf)
-HIDDEN_MAP = {"mass": "mass", "mu": "friction", "mu_grip": "grip_friction", "clearance": "clearance",
-              "damping": "damping", "frictionloss": "breakaway", "crush_n": "crush", "dent_n": "crush",
-              "stiffness": "stiffness"}
+HIDDEN_MAP = {
+    "mass": "mass", "mu": "friction", "mu_grip": "grip_friction", "clearance": "clearance",
+    "damping": "damping", "frictionloss": "breakaway", "crush_n": "crush", "dent_n": "crush",
+    "stiffness": "stiffness",
+    # SOTA 2026 dexterous humanoid & Tier-2 2027 frontier physical latents
+    "buckle_n": "crush", "crack_n": "crush", "ic_crush_n": "crush", "tear_n": "crush", "pad_delam_n": "crush",
+    "tweezer_k": "stiffness", "tissue_k": "stiffness", "snap_k": "stiffness",
+    "thread_friction": "thread_friction", "strip_torque_nm": "torque_limit", "camout_preload_n": "breakaway",
+    "offset_x": "offset_x", "offset_y": "offset_y", "thermal_mass_jk": "damping",
+}
 
 try:  # ENVS extended props (absent -> adapter unusable but importable)
     from physmem.envs.props import XProp
@@ -116,8 +123,29 @@ def build_segment(idx: EventIndex, t0, t1, target_ids, p0, hand="robot/hand", ma
     g = interp(hand, XProp.GRIPPER, (0, 1, 2))
     x[:, S.CH["grip_pos"]] = g[:, 0]
     x[:, S.CH["grip_cmd"]] = np.clip(np.maximum(g[:, 1] / 50.0, g[:, 2]), 0, 1)
-    tac = interp(hand, XProp.TACTILE, (0, 1, 2))
-    x[:, S.CH["contact"]] = (tac.max(1) > 0.5).astype(np.float32)
+    tac = interp(hand, XProp.TACTILE, (0, 1, 2, 3))
+    x[:, S.CH["contact"]] = (tac[:, :3].max(1) > 0.5).astype(np.float32)
+    # Continuous per-finger / pad tactile normal, shear & slip channels (Unitree G1 Dex3-1 + parallel-jaw arms)
+    tdex_t, _ = idx.series("robot/dex_tactile_l", XProp.TACTILE, t0 - 0.2, t1 + 0.05)
+    if len(tdex_t) > 0:
+        dl = interp("robot/dex_tactile_l", XProp.TACTILE, (0, 1, 2, 3))
+        dr = interp("robot/dex_tactile_r", XProp.TACTILE, (0, 1, 2, 3))
+        dss = interp("robot/dex_tactile_ss", XProp.TACTILE, (0, 1, 2, 3))
+        x[:, S.CH["tac_thumb"]] = dl[:, 0] + dr[:, 0]
+        x[:, S.CH["tac_index"]] = dl[:, 1] + dr[:, 1]
+        x[:, S.CH["tac_middle"]] = dl[:, 2] + dr[:, 2]
+        x[:, S.CH["tac_palm"]] = dl[:, 3] + dr[:, 3]
+        x[:, S.CH["tac_shear"]] = dss[:, 0] + dss[:, 1]
+        x[:, S.CH["tac_slip"]] = np.maximum(dss[:, 2], dss[:, 3])
+        x[:, S.CH["contact"]] = np.maximum(
+            x[:, S.CH["contact"]],
+            ((x[:, S.CH["tac_thumb"]] + x[:, S.CH["tac_index"]] + x[:, S.CH["tac_middle"]] + x[:, S.CH["tac_palm"]]) > 0.5).astype(np.float32),
+        )
+    else:
+        fn = np.maximum(tac[:, 3], 0.0)
+        x[:, S.CH["tac_thumb"]] = (tac[:, 0] > 0.5) * fn
+        x[:, S.CH["tac_index"]] = (tac[:, 1] > 0.5) * fn
+        x[:, S.CH["tac_palm"]] = (tac[:, 2] > 0.5) * fn
     # target observation: mean POSE3 position of target ids, fresh flag when a new sample was measured in the bin
     obs_t, obs_v = [], []
     for eid in target_ids:
@@ -356,9 +384,13 @@ def map_labels(labels: dict, target_ids) -> dict:
         if len(vals) == 1:
             out[HIDDEN_MAP[key]] = float(vals[0])
     th = labels.get("task_hidden", {}) or {}
-    for key in ("clearance", "damping", "frictionloss"):      # task-level fit/articulation latents (ENVS task_hidden)
-        if np.isscalar(th.get(key, None)) and HIDDEN_MAP[key] not in out:
-            out[HIDDEN_MAP[key]] = float(th[key])
+    for key, v in th.items():      # task-level fit/articulation/dexterous physical latents (ENVS task_hidden)
+        if key in HIDDEN_MAP and np.isscalar(v) and v is not None and not isinstance(v, str) and HIDDEN_MAP[key] not in out:
+            fv = float(v)
+            if key in ("crush_n", "dent_n", "buckle_n", "crack_n", "ic_crush_n", "tear_n") and not np.isfinite(fv):
+                fv = NOT_FRAGILE_N
+            if np.isfinite(fv):
+                out[HIDDEN_MAP[key]] = fv
     if not rows:
         return out
     if len(rows) == 1:

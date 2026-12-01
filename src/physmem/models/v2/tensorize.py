@@ -148,6 +148,13 @@ def build_family_arrays(episodes, emb_of_robot, rng=None):
     return out
 
 
+def upgrade_seg_width(seg: np.ndarray) -> np.ndarray:
+    """legacy 26-ch segments (before r11 continuous multi-finger tactile channels) -> current width."""
+    if seg.shape[-1] < S.N_CH:
+        seg = np.concatenate([seg, np.zeros(seg.shape[:-1] + (S.N_CH - seg.shape[-1],), seg.dtype)], -1)
+    return seg
+
+
 def upgrade_an_width(an: np.ndarray) -> np.ndarray:
     """legacy analytic-feature arrays (14, before the r7 tactile features) -> current width (zeros = no reading)."""
     if an.shape[-1] < S.N_AN:
@@ -156,11 +163,23 @@ def upgrade_an_width(an: np.ndarray) -> np.ndarray:
 
 
 def upgrade_call_width(call: np.ndarray) -> np.ndarray:
-    """legacy named-call arrays (10-skill one-hot, before move_base) -> current width (zero move_base column)."""
+    """Upgrade legacy named-call arrays (older skill/param schemas) to current S.CALLN_DIM bit-exactly."""
+    if call.shape[-1] == S.CALLN_DIM:
+        return call
     legacy = S.N_SKILLS_LEGACY + 2 * S.N_PARAM
     if call.shape[-1] == legacy and legacy != S.CALLN_DIM:
         pad = np.zeros(call.shape[:-1] + (S.CALLN_DIM - legacy,), call.dtype)
-        call = np.concatenate([call[..., :S.N_SKILLS_LEGACY], pad, call[..., S.N_SKILLS_LEGACY:]], -1)
+        return np.concatenate([call[..., :S.N_SKILLS_LEGACY], pad, call[..., S.N_SKILLS_LEGACY:]], -1)
+    # model-14 (35 skills, 84 params without 'handover_limit_n') -> model-15 (37 skills, 85 params)
+    if call.shape[-1] == 35 + 2 * 84 and len(S.SKILLS) == 37 and S.N_PARAM == 85:
+        old_vocab = [p for p in S.PARAM_VOCAB if p != "handover_limit_n"]
+        assert len(old_vocab) == 84
+        out = np.zeros(call.shape[:-1] + (S.CALLN_DIM,), call.dtype)
+        out[..., :35] = call[..., :35]
+        new_idx = np.array([S.P_INDEX[p] for p in old_vocab], dtype=np.int64)
+        out[..., 37 + new_idx] = call[..., 35 : 35 + 84]
+        out[..., 37 + 85 + new_idx] = call[..., 35 + 84 : 35 + 2 * 84]
+        return out
     return call
 
 
@@ -172,7 +191,7 @@ class FamilyStore:
         self.fid = family_id(name)
         self.n = len(arrays["k"])
         dv = device
-        self.seg = torch.as_tensor(arrays["seg"], device=dv)                       # fp16 (n,T,C)
+        self.seg = torch.as_tensor(upgrade_seg_width(arrays["seg"]), device=dv)    # fp16 (n,T,C)
         self.call = torch.as_tensor(upgrade_call_width(arrays["call"]), device=dv)
         self.an = torch.as_tensor(upgrade_an_width(arrays["an"]), device=dv)
         self.tend = torch.as_tensor(arrays["tend"], device=dv, dtype=torch.float32)

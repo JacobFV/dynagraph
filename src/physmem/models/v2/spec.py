@@ -15,7 +15,7 @@ from typing import Optional
 
 import numpy as np
 
-V2_MODEL_SCHEMA = "physmem-v2-model-4"   # r7: + tactile stiffness reading as a per-interaction analytic feature
+V2_MODEL_SCHEMA = "physmem-v2-model-15"  # r20: + Tier-10 100nm quantum optical cavity & coordinated dual-arm handover (37 skills, 48 margins)
 _SCHEMA3 = "physmem-v2-model-3"   # r5: + crush latent, damage event, 3 margins; r6: + stiffness evidence tokens
 G = 9.81
 
@@ -33,7 +33,9 @@ LATENTS = [
     ("damping", "log", np.log(15.0), 1.0, "N*s/m"),       # articulation (drawer/door) viscous damping
     ("breakaway", "log", np.log(8.0), 0.7, "N"),          # articulation static breakaway force
     ("bulk_friction", "lin", 0.5, 0.2, "1"),              # granular / bulk-pile effective friction
-    ("crush", "log", np.log(40.0), 0.8, "N"),             # part force limit: crush (per pad squeeze) / dent limit (r5)
+    ("crush", "log", np.log(40.0), 0.8, "N"),             # part force limit: crush / dent / buckle / crack / tear limit
+    ("torque_limit", "log", np.log(0.30), 0.8, "N*m"),    # fastener / standoff strip torque limit (dexterous driver)
+    ("thread_friction", "log", np.log(0.12), 0.7, "N*m"), # helical thread frictionloss (dexterous driver)
 ]
 LATENT_NAMES = [l[0] for l in LATENTS]
 N_LATENT = len(LATENTS)
@@ -79,17 +81,43 @@ CHANNELS = [
     "obj_valid",                          # 23 1 if a fresh target observation arrived at this sample
     "contact",                            # 24 actor-legal contact/tactile flag (finger contact sensor / F/T threshold)
     "t",                                  # 25 time since segment start (s)
+    "tac_thumb", "tac_index", "tac_middle", "tac_palm",  # 26-29 continuous per-finger / pad normal force (N)
+    "tac_shear", "tac_slip",                             # 30-31 tangential shear force (N) & incipient slip ratio
 ]
 N_CH = len(CHANNELS)
+N_CH_LEGACY = 26
 CH = {n: i for i, n in enumerate(CHANNELS)}
 # fixed per-channel normalisation scales (divide); documented constants, not fit -> identical across envs
 CH_SCALE = np.array([0.1] * 3 + [0.5] * 3 + [0.1] * 3 + [0.5] * 3 + [20.0] * 3 + [2.0] * 3 + [1.0, 0.05]
-                    + [0.1] * 3 + [1.0, 1.0, 2.0], np.float32)
+                    + [0.1] * 3 + [1.0, 1.0, 2.0] + [10.0, 10.0, 10.0, 10.0, 5.0, 1.0], np.float32)
 SEG_T = 64          # resampled samples per segment
 SEG_RATE_HINT = 50  # Hz suggested raw logging rate (>= 50 Hz, any rate accepted; we resample)
 
 # ----------------------------------------------------------------- skills
-SKILLS = ["reach", "push", "sweep", "pick", "place", "insert", "open", "close", "handover", "regrasp", "move_base"]
+SKILLS = [
+    "reach", "push", "sweep", "pick", "place", "insert", "open", "close", "handover", "regrasp", "move_base",
+    # SOTA 2026 multi-fingered humanoid dexterous skills (Unitree G1 + dual 7-DoF Dex3-1)
+    "dex_ffc_insert", "dex_zif_latch", "dex_tweezer_pick_place",
+    "dex_driver_drive", "dex_tissue_retract", "dex_needle_pass",
+    # Tier-2 2027 ultra-precision (100 um SMT solder, wafer die bond), micro-harness & ISO/TS 15066 HRC safety
+    "smt_micro_solder", "wafer_die_bond", "micro_harness_mate", "hrc_safe_assemble",
+    # Tier-3 2027 50 um photonic active alignment & bimanual Unitree G1 cable-tie cinching
+    "micro_optical_align", "dex_cable_cinch",
+    # Tier-4 2027 25 um thermal-drift MEMS interferometry & bimanual G1 tactile handoff under blackout
+    "nano_piezo_align", "dex_tactile_handoff",
+    # Tier-5 2027 10 um closed-loop thermal-shock nanomanipulation & atraumatic surgical suture tensioning
+    "sub10um_thermal_shock", "dex_suture_tension",
+    # Tier-6 2027 5 um wafer probe-card contact & bimanual G1 thermal+tweezer PCB rework
+    "sub5um_probe_card", "dex_bimanual_rework",
+    # Tier-7 2027 non-Newtonian viscous micro-dispensing & 2 um piezo-flexure nanopositioning
+    "viscous_dispense", "sub2um_flexure",
+    # Tier-8 2027 800 nm optical lithography alignment & floating-base Unitree G1 WBC loco-manipulation
+    "sub1um_litho_align", "g1_wbc_loco_manip",
+    # Tier-9 2027 250 nm atomic-force cantilever positioning & bimanual compliant membrane alignment
+    "sub250nm_afm_lock", "dex_membrane_drape",
+    # Tier-10 2027 100 nm quantum optical-cavity lock & coordinated dual-arm physical-memory handover
+    "sub100nm_quantum_lock", "dex_dual_handover",
+]
 N_SKILLS_LEGACY = 10   # r4 checkpoints before move_base (api SKILLS_V2) was added
 CALL_DIM = 24       # api.SkillCall.vector()
 
@@ -184,15 +212,17 @@ class SegmentRecorder:
         self.t0 = None
         self.last_obj = np.zeros(3)
 
-    def tick(self, t, cmd_pos, cmd_vel, ee_pos, ee_vel, wrench, grip_cmd=0.0, grip_pos=0.0, obj_pos=None, contact=0.0):
+    def tick(self, t, cmd_pos, cmd_vel, ee_pos, ee_vel, wrench, grip_cmd=0.0, grip_pos=0.0, obj_pos=None, contact=0.0,
+             tactile6=None):
         if self.t0 is None:
             self.t0 = float(t)
         valid = obj_pos is not None
         if valid:
             self.last_obj = np.asarray(obj_pos, np.float64)[:3] - self.p0
+        tac6 = np.zeros(6, np.float64) if tactile6 is None else np.asarray(tactile6, np.float64)[:6]
         r = np.concatenate([np.asarray(cmd_pos)[:3] - self.p0, np.asarray(cmd_vel)[:3], np.asarray(ee_pos)[:3] - self.p0,
                             np.asarray(ee_vel)[:3], np.asarray(wrench)[:6], [grip_cmd, grip_pos], self.last_obj,
-                            [float(valid), float(contact), float(t) - self.t0]])
+                            [float(valid), float(contact), float(t) - self.t0], tac6])
         self.rows.append(r.astype(np.float32))
 
     def finish(self) -> dict:
@@ -222,7 +252,8 @@ def resample_segment(x: np.ndarray, T: int = SEG_T) -> np.ndarray:
 # ----------------------------------------------------------------- analytic (actor-legal) per-segment features
 AN_NAMES = ["log_mean_fpar", "log_fz_static", "ls_mass", "ls_bias", "slide_mu", "log_f_over_v", "flat_x", "flat_y",
             "log_peak_f", "grip_slip", "obj_moved", "log_duration", "release_v", "log_slide",
-            "log_tactile_k", "has_tactile"]      # r7: ENVS r6 tactile_squeeze reading taken DURING this interaction
+            "log_tactile_k", "has_tactile",
+            "log_peak_tac_thumb", "log_peak_tac_index", "log_peak_tac_shear", "max_tac_slip"]
 N_AN = len(AN_NAMES)
 N_AN_LEGACY = 14
 
@@ -278,6 +309,11 @@ def analytic_features(x: np.ndarray, tactile_k: Optional[float] = None) -> np.nd
     if tactile_k is not None and np.isfinite(tactile_k) and tactile_k > 0:   # actor-legal SENSOR reading (N/m)
         f[14] = (np.log(tactile_k) - STIFF_REF) / 2.0
         f[15] = 1.0
+    if x.shape[1] >= N_CH:
+        f[16] = float(np.log1p(max(float(x[:, CH["tac_thumb"]].max()), 0.0)))
+        f[17] = float(np.log1p(max(float(x[:, CH["tac_index"]].max()), 0.0)))
+        f[18] = float(np.log1p(max(float(x[:, CH["tac_shear"]].max()), 0.0)))
+        f[19] = float(np.clip(float(x[:, CH["tac_slip"]].max()), 0.0, 5.0))
     return f
 
 
@@ -312,11 +348,17 @@ PARAM_VOCAB = sorted({
     # synthetic world
     "dir", "dist", "speed", "accel", "grip_force", "height", "aim_x", "aim_y", "search_r", "duration", "force",
     "depth", "stroke",
-    # ENVS stations (tranche1 scan)
+    # ENVS stations (tranche1 scan + industrial force-ramp & fine manipulation)
     "close_yaw", "dx", "dy", "dyaw", "lift_speed", "release_h", "dwell", "x", "y", "z", "yaw", "x0", "x1", "y0", "y1",
     "stop_time", "approach_speed", "lift_height", "vx", "vy", "suction", "lower_speed", "travel", "align", "correct",
     "compliance", "down_force", "search_hz", "timeout", "wiggle", "release_on_fail", "distance", "phi", "theta",
-    "yaw_rate",
+    "yaw_rate", "ramp_step", "ramp_max", "grip_max", "search_speed", "guard", "press_speed", "lateral_k", "search_force",
+    # SOTA 2026 dexterous humanoid & Tier-2 2027 100um/HRC frontier skills
+    "axial_limit_n", "torque_scale", "stiffness", "press_force_n", "ramp_step_n", "ramp_max_n",
+    "squeeze_alpha", "tactile_cap_n", "carry_speed", "preload_n",
+    "torque_start_nm", "torque_step_nm", "torque_max_nm", "retract_force_cap_n", "probe_only",
+    "tip_temp_c", "dwell_s", "bond_force_n", "yield_dist_m", "snag_limit_n", "cinch_limit_n", "handoff_limit_n", "suture_limit_n",
+    "extract_limit_n", "dispense_pressure_n", "f_cap", "qp_mu", "drape_limit_n", "handover_limit_n",
 })
 P_INDEX = {n: i for i, n in enumerate(PARAM_VOCAB)}
 N_PARAM = len(PARAM_VOCAB)

@@ -341,7 +341,8 @@ def train(args):
     keep = lambda f: f != args.holdout_family and (not args.families or f in args.families.split(","))
     tr = {f: s for f, s in load_stores(args.data, "train", dev, max_episodes=args.max_episodes).items() if keep(f)}
     va = {f: s for f, s in load_stores(args.data, "val", dev).items() if keep(f)}
-    model = PhysMemV2(args.variant, d=args.d, phys=not args.no_phys).to(dev)
+    n_refine = int(getattr(args, "n_refine", 0))
+    model = PhysMemV2(args.variant, d=args.d, phys=not args.no_phys, n_refine=n_refine).to(dev)
     fit_scalers(model, tr)
     if args.init:
         # adapter / fine-tune: start from a trained model; keep its output scalers, add call scalers for new skills
@@ -401,15 +402,15 @@ def train(args):
             curve.append(dict(step=step, val=summ))
             print(json.dumps(dict(step=step, val={k: round(v, 3) for k, v in summ.items()})), flush=True)
             # incremental checkpoint (a stopped job keeps its progress; the final save overwrites the same run name)
-            torch.save(dict(state=model.state_dict(), variant=args.variant, d=args.d, phys=model.phys, cfg=cfg,
-                            cfg_hash=cfg_hash, params=nparam, partial_step=step),
+            torch.save(dict(state=model.state_dict(), variant=args.variant, d=args.d, phys=model.phys,
+                            n_refine=model.n_refine, cfg=cfg, cfg_hash=cfg_hash, params=nparam, partial_step=step),
                        os.path.join(RESULTS, "checkpoints", f"{args.run}.partial.pt"))
     elapsed = time.time() - t0
     if model.variant == "typed":
         print("val variance temperature:", np.round(calibrate(model, va), 3).tolist(), flush=True)
     ck = os.path.join(RESULTS, "checkpoints", f"{args.run}.pt")
-    torch.save(dict(state=model.state_dict(), variant=args.variant, d=args.d, phys=model.phys, cfg=cfg, cfg_hash=cfg_hash,
-                    params=nparam), ck)
+    torch.save(dict(state=model.state_dict(), variant=args.variant, d=args.d, phys=model.phys,
+                    n_refine=model.n_refine, cfg=cfg, cfg_hash=cfg_hash, params=nparam), ck)
     json.dump(curve, open(os.path.join(RESULTS, "curves", f"{args.run}.json"), "w"))
     rows = [dict(run_id=args.run, experiment="v2_train", model="physmem_v2", variant=args.variant, seed=args.seed,
                  metric="throughput_samples_per_s", value=args.steps * args.bs / elapsed, status="observed",
@@ -448,7 +449,13 @@ def load_model(ck, device=None):
     c = torch.load(ck, map_location=dev, weights_only=False)
     sd0 = c["state"]
     w = sd0["head.call.0.weight"].shape[1]                 # infer the skill one-hot width of this checkpoint
-    m = PhysMemV2(c["variant"], d=c["d"], phys=c.get("phys", False), n_skills=w - 2 * S.N_PARAM).to(dev)
+    m = PhysMemV2(
+        c["variant"],
+        d=c["d"],
+        phys=c.get("phys", False),
+        n_skills=w - 2 * S.N_PARAM,
+        n_refine=int(c.get("n_refine", 0)),
+    ).to(dev)
     sd = c["state"]
     if "ev_supervised" not in sd:
         sd["ev_supervised"] = torch.ones(S.N_EVENTS, dtype=torch.bool, device=dev)
@@ -690,6 +697,7 @@ def main(argv=None):
     t.add_argument("--eval-every", type=int, default=5000)
     t.add_argument("--no-amp", action="store_true")
     t.add_argument("--no-phys", action="store_true", help="r1-style free head (no physics margins)")
+    t.add_argument("--n-refine", type=int, default=0, help="K-pass recurrent belief refinement iterations (typed only)")
     t.add_argument("--eval-splits", default="test,test_robot,test_stress")
     t.add_argument("--robot-balance", action="store_true", help="sample rows with inverse robot frequency per family")
     t.add_argument("--no-test", action="store_true")

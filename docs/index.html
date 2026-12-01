@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dynagraph (PhysMemV2) — Typed Physical Memory with Recurrent Belief Refinement</title>
+<meta name="description" content="Dynagraph / PhysMemV2: Decoupled multi-track architecture uniting Typed Physical Memory, Unitree G1 + dual Dex3-1 dexterity, 2 µm multi-physics control, non-Newtonian dispensing, and adversarial factory safety."/>
+<style>
+  :root {
+    --bg: #060913;
+    --cyan: #38BDF8;
+    --teal: #22D3EE;
+    --violet: #A78BFA;
+    --mint: #34D399;
+    --emerald: #10B981;
+    --amber: #F59E0B;
+    --coral: #FB7185;
+    --ink: #F1F5F9;
+    --muted: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); max-width: 100%; overflow-x: clip; }
+  body {
+    width: 100%; max-width: 100%; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: "Inter", "Liberation Sans", "DejaVu Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  article, section, header, footer, main, .panel, .dag-card, .chart-card, .vid-card, .kpi, .m-cell, .interchange-bar, .bibtex-box {
+    min-width: 0; max-width: 100%;
+  }
+  .grid-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(56,189,248,0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.032) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  /* Sticky Nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px);
+    background: rgba(6,9,19,0.86); border-bottom: 1px solid rgba(56,189,248,0.20);
+  }
+  .topnav-in {
+    max-width: 1680px; margin: 0 auto; padding: 11px 28px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F8FAFC;
+    font-weight: 800; font-size: 15px; letter-spacing: 0.04em;
+  }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+  .navlinks { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 11.5px; }
+  .navlinks a { color: #CBD5E1; text-decoration: none; }
+  .navlinks a:hover { color: var(--cyan); }
+  .nav-pill {
+    font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 10.5px; font-weight: 700;
+    color: var(--mint); background: rgba(52,211,153,0.12);
+    border: 1px solid rgba(52,211,153,0.40); border-radius: 999px; padding: 4px 11px;
+  }
+
+  .page {
+    max-width: 1680px; margin: 0 auto; padding: 30px 30px 54px 30px; position: relative; z-index: 2;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% 0%, rgba(56,189,248,0.12), transparent 70%),
+      radial-gradient(ellipse 800px 560px at 85% 48%, rgba(167,139,250,0.08), transparent 72%),
+      radial-gradient(ellipse 850px 540px at 15% 86%, rgba(245,158,11,0.09), transparent 72%);
+  }
+
+  /* Hero */
+  .hero {
+    border: 1px solid rgba(56,189,248,0.28); border-radius: 20px; padding: 32px 38px 28px 38px;
+    background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(10,15,30,0.95));
+    box-shadow: 0 24px 64px rgba(0,0,0,0.55); margin-bottom: 24px; text-align: center;
+  }
+  .eyebrow {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--cyan); margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(28px, 3.1vw, 43px); line-height: 1.13; font-weight: 850; letter-spacing: -0.025em;
+    background: linear-gradient(90deg, #F8FAFC 0%, #BAE6FD 48%, #34D399 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    max-width: 1260px; margin: 0 auto 12px auto;
+  }
+  .hero-sub { font-size: 15.5px; color: #CBD5E1; line-height: 1.5; max-width: 1080px; margin: 0 auto 12px auto; }
+  .authors { font-size: 13.5px; color: #94A3B8; margin-bottom: 18px; }
+  .authors strong { color: #E2E8F0; }
+  .btn-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px;
+    text-decoration: none; font-size: 12.2px; font-weight: 700; transition: border-color .15s, background .15s, box-shadow .15s;
+    border: 1px solid rgba(148,163,184,0.32); background: rgba(15,23,42,0.88); color: #F1F5F9;
+  }
+  .btn:hover { border-color: var(--cyan); box-shadow: 0 0 18px rgba(56,189,248,0.22); }
+  .btn.primary { background: linear-gradient(135deg, #0284C7, #0EA5E9); border-color: #38BDF8; color: #fff; }
+  .btn.emerald { background: rgba(16,185,129,0.16); border-color: rgba(52,211,153,0.55); color: #6EE7B7; }
+  .kpi-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; text-align: left; }
+  .kpi {
+    background: rgba(9,14,28,0.86); border: 1px solid rgba(148,163,184,0.20);
+    border-top: 2.5px solid var(--kcol); border-radius: 11px; padding: 10px 12px;
+  }
+  .kpi .kv { font-family: "DejaVu Sans Mono", monospace; font-size: 19.5px; font-weight: 800; color: var(--kcol); }
+  .kpi .kl { font-size: 11px; font-weight: 700; color: #E2E8F0; margin-top: 2px; }
+  .kpi .kf { font-family: "DejaVu Sans Mono", monospace; font-size: 9px; color: #94A3B8; margin-top: 3px; line-height: 1.3; }
+
+  /* Abstract + Honest Scope */
+  .abstract-grid { display: grid; grid-template-columns: 2.2fr 1fr; gap: 18px; margin-bottom: 30px; }
+  .panel {
+    background: linear-gradient(145deg, rgba(15,23,42,0.90), rgba(9,14,28,0.94));
+    border: 1px solid rgba(56,189,248,0.22); border-radius: 16px; padding: 20px 24px;
+  }
+  .panel h2 {
+    font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 9px; font-family: "DejaVu Sans Mono", monospace;
+  }
+  .panel p { font-size: 13.5px; color: #CBD5E1; line-height: 1.6; margin-bottom: 9px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .scope-panel {
+    border-color: rgba(245,158,11,0.38);
+    background: linear-gradient(145deg, rgba(28,22,12,0.75), rgba(15,23,42,0.92));
+  }
+  .scope-panel h2 { color: var(--amber); }
+  .scope-list { list-style: none; font-size: 12px; color: #CBD5E1; line-height: 1.48; }
+  .scope-list li { margin-bottom: 7px; padding-left: 14px; position: relative; }
+  .scope-list li::before { content: "▸"; position: absolute; left: 0; color: var(--amber); font-weight: 800; }
+
+  /* Section Headings */
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;
+    margin: 24px 0 14px 0; padding-bottom: 9px; border-bottom: 1px solid rgba(56,189,248,0.20);
+  }
+  .sec-head h2 { font-size: 21px; font-weight: 800; color: #F8FAFC; letter-spacing: -0.015em; }
+  .sec-head span { font-family: "DejaVu Sans Mono", monospace; font-size: 10.5px; color: var(--cyan); }
+  code { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 0.91em; color: #BAE6FD; }
+
+  /* ================= DECOUPLED 4-TRACK CURVED DAG HIGHWAY ================= */
+  .lane-headers {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-bottom: 14px;
+  }
+  .lane-hdr {
+    display: flex; align-items: center; gap: 9px; padding: 9px 13px; border-radius: 11px;
+    background: rgba(11,17,32,0.90); border: 1px solid color-mix(in srgb, var(--lc) 45%, #1E293B);
+    border-top: 3px solid var(--lc);
+  }
+  .lane-hdr .ldot { width: 10px; height: 10px; border-radius: 50%; background: var(--lc); box-shadow: 0 0 10px var(--lc); flex-shrink: 0; }
+  .lane-hdr .lt { font-size: 12px; font-weight: 800; color: #F8FAFC; }
+  .lane-hdr .ls { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8px; color: var(--lc); }
+
+  .dag-canvas {
+    position: relative;
+    padding: 22px 0 38px 0;
+  }
+  .dag-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1; overflow: visible;
+  }
+  .hw-pulse {
+    stroke-dasharray: 12 110;
+    animation: hwFlow 4.6s linear infinite;
+  }
+  .hw-pulse.slow { animation-duration: 6.2s; }
+  @keyframes hwFlow { from { stroke-dashoffset: 122; } to { stroke-dashoffset: 0; } }
+
+  .dag-grid {
+    position: relative; z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 22px;
+    row-gap: 64px;
+    align-items: start;
+  }
+
+  /* Individual Decoupled Track Node Card */
+  .dag-card {
+    position: relative;
+    background: linear-gradient(150deg, rgba(13,20,38,0.93), rgba(7,11,23,0.96));
+    border: 1px solid color-mix(in srgb, var(--lc) 40%, #1E293B);
+    border-top: 3px solid var(--lc);
+    border-radius: 14px;
+    padding: 14px 15px 13px 15px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.52);
+  }
+  .dag-card.future {
+    border-style: dashed; border-top-style: solid;
+    background: linear-gradient(150deg, rgba(28,22,12,0.86), rgba(11,17,32,0.94));
+  }
+  /* Organic vertical stagger so independent parallel tracks don't feel locked to one bar */
+  .stagger-sm { margin-top: 22px; }
+  .stagger-md { margin-top: 46px; }
+  .stagger-lg { margin-top: 68px; }
+
+  /* Top & bottom port dots anchored directly onto the curved highway */
+  .port-in, .port-out {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #060913; border: 3px solid var(--lc);
+    box-shadow: 0 0 12px var(--lc); z-index: 5;
+  }
+  .port-in { top: -8px; }
+  .port-out { bottom: -8px; }
+
+  .card-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px;
+  }
+  .era-tag {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 8.6px; font-weight: 800;
+    color: var(--lc); background: color-mix(in srgb, var(--lc) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--lc) 45%, transparent);
+    padding: 2px 7px; border-radius: 999px; letter-spacing: 0.05em;
+  }
+  .rev-tag {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 8.5px; color: #94A3B8;
+  }
+  .dag-card h3 { font-size: 14px; font-weight: 800; color: #F8FAFC; line-height: 1.25; margin-bottom: 6px; }
+  .dag-card p.desc { font-size: 11.4px; color: #CBD5E1; line-height: 1.44; margin-bottom: 9px; }
+
+  /* Inline Formula Box */
+  .eq-box {
+    background: rgba(4,7,15,0.92); border: 1px solid rgba(56,189,248,0.22);
+    border-radius: 8px; padding: 7px 9px; margin-bottom: 9px;
+  }
+  .eq-lbl {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 7.8px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--lc); margin-bottom: 3px;
+  }
+  .math-eq {
+    font-family: "DejaVu Math TeX Gyre", "Cambria Math", "Liberation Serif", Georgia, serif;
+    font-size: 12.2px; color: #F8FAFC; line-height: 1.45; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .math-eq i { font-style: italic; color: #E0F2FE; }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+    margin: 0 2px; font-size: 10.8px; line-height: 1.05;
+  }
+  .frac .num { border-bottom: 1px solid #94A3B8; padding: 0 3px 1px 3px; }
+  .frac .den { padding: 1px 3px 0 3px; }
+
+  /* Mini Metrics Row */
+  .m-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .m-cell {
+    background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.16);
+    border-radius: 6px; padding: 5px 7px;
+  }
+  .m-cell .mv { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; font-weight: 800; color: var(--lc); }
+  .m-cell .ml { font-size: 8.8px; color: #94A3B8; line-height: 1.2; margin-top: 1px; }
+
+  /* Fine Print */
+  .fp {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 8.5px; line-height: 1.4; color: #7C8EA6;
+    border-top: 1px dashed rgba(148,163,184,0.20); padding-top: 6px;
+  }
+  .fp strong { color: #CBD5E1; }
+
+  /* Embedded Circular Bubble-Masked Video Lens inside Track Cards */
+  .mini-bubble-row {
+    display: flex; align-items: center; gap: 11px; margin-bottom: 9px;
+    background: rgba(4,7,15,0.68); border: 1px solid rgba(148,163,184,0.16);
+    border-radius: 11px; padding: 8px;
+  }
+  .mb-lens {
+    position: relative; width: 112px; height: 112px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: filter .15s;
+  }
+  .mb-lens:hover { filter: brightness(1.12); }
+  .mb-reticle { position: absolute; inset: 0; width: 112px; height: 112px; z-index: 3; pointer-events: none; }
+  .mb-mask {
+    width: 96px; height: 96px; border-radius: 50%; overflow: hidden; position: relative; z-index: 2;
+    box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 36%, transparent);
+  }
+  .mb-mask video, .mb-mask img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.08); }
+  .mb-vig { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 58%, rgba(6,9,19,0.50) 100%); }
+  .mb-info { flex: 1; min-width: 0; }
+  .mb-pill {
+    display: inline-block; font-family: "DejaVu Sans Mono", monospace; font-size: 7.8px; font-weight: 700;
+    border: 1px solid; border-radius: 999px; padding: 1.5px 7px; margin-bottom: 4px;
+  }
+  .mb-cap { font-size: 10px; color: #CBD5E1; line-height: 1.32; margin-bottom: 4px; }
+  .mb-zoom { font-family: "DejaVu Sans Mono", monospace; font-size: 8px; color: #64748B; }
+
+  /* Interchange Banner (wide translucent station bridge across all 4 decoupled lanes at Present v12!) */
+  .interchange-bar {
+    grid-column: 1 / -1;
+    position: relative;
+    background: linear-gradient(90deg, rgba(56,189,248,0.12), rgba(34,211,238,0.12), rgba(167,139,250,0.12), rgba(16,185,129,0.14));
+    border: 1px solid rgba(52,211,153,0.45);
+    border-radius: 16px;
+    padding: 15px 22px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    box-shadow: 0 0 36px rgba(16,185,129,0.14);
+  }
+  .ic-title { font-size: 15px; font-weight: 850; color: #F8FAFC; }
+  .ic-sub { font-family: "DejaVu Sans Mono", monospace; font-size: 10px; color: #6EE7B7; margin-top: 2px; }
+  .ic-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ic-pill {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 10px; font-weight: 700;
+    padding: 5px 10px; border-radius: 8px; background: rgba(6,9,19,0.84);
+    border: 1px solid rgba(52,211,153,0.38); color: #E2E8F0;
+  }
+
+  /* Full-Frame Real-MuJoCo Video Gallery */
+  .vid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 30px; }
+  .vid-card {
+    background: linear-gradient(155deg, rgba(15,23,42,0.92), rgba(8,12,24,0.96));
+    border: 1px solid color-mix(in srgb, var(--vcol) 35%, #1E293B);
+    border-radius: 14px; overflow: hidden; cursor: pointer; transition: border-color .15s, box-shadow .15s;
+  }
+  .vid-card:hover { border-color: var(--vcol); box-shadow: 0 0 26px color-mix(in srgb, var(--vcol) 22%, transparent); }
+  .vid-frame { position: relative; aspect-ratio: 1 / 1; background: #04070F; overflow: hidden; }
+  .vid-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vid-badge {
+    position: absolute; top: 10px; left: 10px; background: rgba(6,9,19,0.88);
+    border: 1px solid; border-radius: 999px; padding: 3px 9px;
+    font-family: "DejaVu Sans Mono", monospace; font-size: 8.8px; font-weight: 700;
+  }
+  .vid-zoom {
+    position: absolute; bottom: 10px; right: 10px; background: rgba(6,9,19,0.84);
+    border: 1px solid rgba(148,163,184,0.35); border-radius: 6px; padding: 3px 8px;
+    font-family: "DejaVu Sans Mono", monospace; font-size: 9px; color: #E2E8F0;
+  }
+  .vid-meta { padding: 12px 14px 14px 14px; }
+  .vid-title { font-size: 13.5px; font-weight: 800; color: #F8FAFC; margin-bottom: 3px; }
+  .vid-sub { font-size: 11px; color: #94A3B8; line-height: 1.38; margin-bottom: 6px; }
+  .vid-stat { font-family: "DejaVu Sans Mono", monospace; font-size: 10px; font-weight: 700; }
+
+  /* Charts Strip */
+  .charts-section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .chart-card {
+    background: linear-gradient(160deg, rgba(15,23,42,0.92), rgba(8,12,24,0.95));
+    border: 1px solid rgba(56,189,248,0.24); border-radius: 14px; padding: 14px 16px 10px 16px;
+  }
+  .chart-card h3 { font-size: 13px; font-weight: 800; color: #F8FAFC; margin-bottom: 2px; }
+  .chart-card .csub { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8px; color: #94A3B8; margin-bottom: 6px; }
+
+  /* BibTeX & Footer */
+  .bibtex-box {
+    background: linear-gradient(145deg, rgba(15,23,42,0.90), rgba(9,14,28,0.94));
+    border: 1px solid rgba(56,189,248,0.24); border-radius: 14px; padding: 20px 24px; margin-bottom: 24px;
+  }
+  .bib-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .bib-head h2 { font-size: 14px; font-family: "DejaVu Sans Mono", monospace; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; }
+  .copy-btn {
+    background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.45); color: #BAE6FD;
+    padding: 5px 12px; border-radius: 7px; font-family: "DejaVu Sans Mono", monospace; font-size: 10.5px; cursor: pointer; font-weight: 700;
+  }
+  pre.bib {
+    background: rgba(4,7,15,0.88); border: 1px solid rgba(148,163,184,0.18); border-radius: 9px;
+    padding: 14px 16px; overflow-x: auto; font-family: "DejaVu Sans Mono", monospace;
+    font-size: 11.4px; line-height: 1.5; color: #E2E8F0;
+  }
+  .footer {
+    border-top: 1px solid rgba(148,163,184,0.22); padding-top: 14px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap;
+    font-family: "DejaVu Sans Mono", monospace; font-size: 9.4px; color: #64748B; line-height: 1.5;
+  }
+  .footer a { color: #38BDF8; text-decoration: none; }
+  .footer strong { color: #94A3B8; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(4,7,15,0.92); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-card {
+    max-width: 780px; width: 100%; background: #0B1120;
+    border: 1px solid rgba(56,189,248,0.45); border-radius: 16px; overflow: hidden;
+  }
+  .lb-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid rgba(148,163,184,0.2); }
+  .lb-title { font-weight: 800; font-size: 14px; color: #F8FAFC; }
+  .lb-close { background: none; border: 1px solid rgba(148,163,184,0.4); color: #E2E8F0; border-radius: 6px; padding: 3px 10px; cursor: pointer; font-family: "DejaVu Sans Mono", monospace; }
+  .lb-body { background: #04070F; display: flex; justify-content: center; }
+  .lb-body video, .lb-body img { width: 100%; max-height: 70vh; object-fit: contain; }
+  .lb-cap { padding: 12px 16px; font-family: "DejaVu Sans Mono", monospace; font-size: 11px; color: #94A3B8; }
+
+  .fp, .desc, .panel p, .scope-list li, .mb-cap, .ic-sub, .footer { overflow-wrap: break-word; word-wrap: break-word; }
+  .math-eq { overflow-x: auto; max-width: 100%; }
+  .chart-card svg { width: 100%; height: auto; display: block; }
+  .nav-mob { display: none; }
+
+  @media (max-width: 1280px) {
+    .kpi-row { grid-template-columns: repeat(3, 1fr); }
+    .abstract-grid { grid-template-columns: 1fr; }
+    .lane-headers, .dag-grid { grid-template-columns: repeat(2, 1fr); }
+    .stagger-sm, .stagger-md, .stagger-lg { margin-top: 0; }
+    .dag-svg { display: none; }
+    .vid-grid, .charts-section { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .topnav-in { padding: 8px 12px; flex-wrap: nowrap; gap: 8px; }
+    .brand { font-size: 11px; gap: 6px; white-space: nowrap; flex-shrink: 0; }
+    .brand-sub { display: none; }
+    .navlinks, .nav-pill { display: none; }
+    .nav-mob {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 10.5px;
+    }
+    .nav-mob a { color: #CBD5E1; text-decoration: none; padding: 4px 8px; border: 1px solid rgba(56,189,248,0.28); border-radius: 999px; white-space: nowrap; }
+    .page { padding: 14px 12px 36px 12px; width: 100%; }
+    .hero { padding: 18px 14px 16px 14px; border-radius: 14px; text-align: left; margin-bottom: 16px; }
+    .eyebrow { font-size: 9.2px; letter-spacing: 0.08em; margin-bottom: 6px; }
+    h1 { font-size: 22px; line-height: 1.18; margin: 0 0 8px 0; }
+    .hero-sub { font-size: 13px; line-height: 1.45; margin: 0 0 10px 0; }
+    .authors { font-size: 12px; margin-bottom: 12px; line-height: 1.45; }
+    .btn-row { justify-content: flex-start; gap: 6px; margin-bottom: 14px; }
+    .btn { padding: 6px 11px; font-size: 11px; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi { padding: 8px 10px; }
+    .kpi .kv { font-size: 16px; }
+    .kpi .kl { font-size: 10px; }
+    .kpi .kf { font-size: 8.4px; }
+    .panel { padding: 15px 14px; border-radius: 12px; }
+    .panel p { font-size: 12.6px; line-height: 1.52; }
+    .sec-head { margin: 18px 0 10px 0; gap: 4px; }
+    .sec-head h2 { font-size: 17px; }
+    .sec-head span { font-size: 9.2px; }
+    .lane-headers { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    .lane-hdr { padding: 6px 8px; gap: 6px; }
+    .lane-hdr .lt { font-size: 10.5px; }
+    .lane-hdr .ls { display: none; }
+    .dag-canvas { padding: 6px 0 16px 0; }
+    .dag-grid { grid-template-columns: 1fr; row-gap: 16px; column-gap: 0; }
+    .dag-card { padding: 12px 12px 11px 12px; }
+    .port-in, .port-out { display: none; }
+    .mb-lens { width: 84px; height: 84px; }
+    .mb-reticle { width: 84px; height: 84px; }
+    .mb-mask { width: 72px; height: 72px; }
+    .interchange-bar { padding: 12px 13px; border-radius: 12px; }
+    .ic-title { font-size: 13px; }
+    .ic-pill { font-size: 9px; padding: 4px 7px; }
+    .bibtex-box { padding: 14px 12px; }
+    pre.bib { font-size: 10px; padding: 10px; }
+    .footer { font-size: 8.8px; gap: 10px; }
+    .footer > div { text-align: left !important; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav class="topnav">
+  <div class="topnav-in">
+    <a class="brand" href="#top"><span class="brand-dot"></span>DYNAGRAPH<span class="brand-sub">&nbsp;· PHYSMEM-V2</span></a>
+    <div class="navlinks">
+      <a href="#abstract">Abstract</a>
+      <a href="#highway">Architecture Highway</a>
+      <a href="#videos">MuJoCo Videos</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#bibtex">BibTeX</a>
+      <a href="https://jvboid.dev" target="_blank" rel="noopener">jvboid.dev ↗</a>
+      <a href="https://github.com/JacobFV/dynagraph" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="nav-mob">
+      <a href="#videos">Videos</a>
+      <a href="https://jvboid.dev" target="_blank" rel="noopener">Author</a>
+      <a href="https://github.com/JacobFV/dynagraph" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <span class="nav-pill">34/35 TRUST · 100 nm · 65/65 FAT</span>
+  </div>
+</nav>
+
+<div class="page" id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">OPEN-SOURCE ROBOTICS RESEARCH PROJECT · MUJOCO 4.0.1 SIMULATION &amp; HIL RUNTIME</div>
+    <h1>Dynagraph: Typed Physical Memory with Recurrent Belief Refinement for Full-Stack Robotic Manipulation</h1>
+    <p class="hero-sub">
+      Four decoupled, cross-pollinating research highways — <strong>Typed Belief &amp; Learning</strong>, <strong>Humanoid &amp; Multi-Arm Dexterity</strong>, <strong>Sub-2 µm Multi-Physics</strong>, and <strong>Adversarial Factory Safety</strong> — evolving independently and selectively merging into a unified <strong>35-family</strong> physical foundation stack.
+    </p>
+    <div class="authors">
+      <strong><a href="https://jvboid.dev" style="color:#F8FAFC;text-decoration:none;border-bottom:1px dotted #38BDF8" target="_blank" rel="noopener">Jacob Valdez</a></strong> (<a href="https://jvboid.dev" style="color:#38BDF8;text-decoration:none" target="_blank" rel="noopener">jvboid.dev</a> · <a href="https://github.com/JacobFV" style="color:#38BDF8;text-decoration:none" target="_blank" rel="noopener">@JacobFV</a>) · Repo: <a href="https://github.com/JacobFV/dynagraph" style="color:#38BDF8;text-decoration:none" target="_blank" rel="noopener">JacobFV/dynagraph</a> (<code>main</code>) · Model: <strong>PhysMemV2 v17-XL</strong> (<code>physmem-v2-model-15</code>)
+    </div>
+    <div class="btn-row">
+      <a class="btn primary" href="https://github.com/JacobFV/dynagraph" target="_blank" rel="noopener">⚡ GitHub Code</a>
+      <a class="btn emerald" href="#videos">▶ Watch Real MuJoCo Rollouts</a>
+      <a class="btn" href="https://github.com/JacobFV/dynagraph/blob/main/results/factory/learned_v17_xl/fullstack_report.md" target="_blank" rel="noopener">📊 Latest v17-XL Report</a>
+      <a class="btn" href="https://github.com/JacobFV/dynagraph/blob/main/docs/RESEARCH_LOG.md" target="_blank" rel="noopener">📓 Research Log</a>
+      <a class="btn" href="https://github.com/JacobFV/dynagraph/blob/main/docs/FACTORY_READINESS.md" target="_blank" rel="noopener">🏭 Factory Readiness</a>
+      <a class="btn" href="https://github.com/JacobFV/dynagraph/blob/main/docs/FRONTIER_2027_BENCHMARKS.md" target="_blank" rel="noopener">🔬 2027 Frontier Benchmarks</a>
+      <a class="btn" href="#bibtex">❝ BibTeX</a>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi" style="--kcol:#38BDF8">
+        <div class="kv">34 / 35</div>
+        <div class="kl">FULL Trusted Families</div>
+        <div class="kf">37 skills · 48 physics margins · 13 typed slots · 32 tactile ch</div>
+      </div>
+      <div class="kpi" style="--kcol:#34D399">
+        <div class="kv">100 nm Lock</div>
+        <div class="kl">3,500× Finer Than Vision Noise</div>
+        <div class="kf">5.0 nm UR5e quantum err · 1.000 probe &amp; UR5e · 100 Hz RLS harmonic servo</div>
+      </div>
+      <div class="kpi" style="--kcol:#10B981">
+        <div class="kv">0.684 / 9.2%</div>
+        <div class="kl">46-Cell TEST Yield &amp; Scrap</div>
+        <div class="kf">+0.476 over scr (3.05×) · Zero-Shot 0.700 (+0.125 vs adp) · 0 fb</div>
+      </div>
+      <div class="kpi" style="--kcol:#A78BFA">
+        <div class="kv">0.783 (+0.026)</div>
+        <div class="kl">24-Cell Typed Ablation Lead</div>
+        <div class="kf">Typed 0.783 &gt; Generic 0.757 &gt; NoMem 0.757 (+0.026)</div>
+      </div>
+      <div class="kpi" style="--kcol:#22D3EE">
+        <div class="kv">28.13M</div>
+        <div class="kl">Params · n_refine=3 · ~6 ms</div>
+        <div class="kf">3-seed ensemble on 2× NVIDIA GB10 cluster · 1037 calls · 2-step VOI</div>
+      </div>
+      <div class="kpi" style="--kcol:#F59E0B">
+        <div class="kv">65/65 · 14/14</div>
+        <div class="kl">Unified FAT PASS · 0 E-STOPs</div>
+        <div class="kf">520 paired jobs (0.740 / 6.9% scrap, 3.56×) · 303 pytest PASS</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABSTRACT -->
+  <section class="abstract-grid" id="abstract">
+    <div class="panel">
+      <h2>Abstract</h2>
+      <p>
+        Industrial and surgical manipulation regularly fails not because of coarse geometry, but because of <strong>unobserved physical parameters</strong>: brittle silicon fracture thresholds, copper thermal mass, shear-thinning adhesive viscosity, sub-pixel optical misalignment, fastener strip torque, and soft-tissue tearing limits. Conventional black-box policies either over-grip fragile parts or fail to transfer physical knowledge across items, sensors, and robot embodiments.
+      </p>
+      <p>
+        <strong>Dynagraph (<code>PhysMemV2</code>)</strong> introduces an explicit, strictly actor-legal <strong>Typed Physical Memory with Recurrent Belief Refinement</strong>. Dense 32-channel interaction segments (including 6 continuous per-finger tactile normal/shear/slip streams) are precision-fused into 13 SI physical latent slots, refined over <code>K=3</code> weight-tied cross-slot attention passes (<code>BeliefRefiner</code>), and projected through 48 first-principles physics margins into an epistemic-LCB <strong>Pareto-Safe Planner</strong> coupled to an 83–500 Hz <strong>System-1 Tactile Regulator</strong>. Across <strong>35 task families</strong> and <strong>368 paired held-out TEST jobs</strong>, <code>PhysMemV2 v17-XL</code> reaches <strong>34/35 (97%) FULL trust</strong>, <strong>0.684</strong> yield (<code>+0.476</code> vs. scripted, <code>-0.011</code> vs. adaptive), <strong>9.2%</strong> scrap (<code>1037</code> calls, <code>0</code> fallbacks, <code>0</code> E-STOPs), and transfers zero-shot to unseen robot morphologies (<code>panda</code>, <code>tidybot</code>, <code>z1</code>).
+      </p>
+    </div>
+    <div class="panel scope-panel">
+      <h2>Honest Scope &amp; Boundaries</h2>
+      <ul class="scope-list">
+        <li><strong>Simulation &amp; Mock HIL Only:</strong> All videos, 0.10–100 µm servos, thermal/fluid ODEs, soft-tissue/membrane models, and 14 gates run in <strong>MuJoCo 4.0.1 simulation</strong> or mock HIL. No physical robot, fab, or clinical validation is claimed.</li>
+        <li><strong>Strict Actor-Legal Observability:</strong> <code>PRIVILEGED_LABEL</code> and <code>entity.hidden</code> never reach policies or forward passes (instant latched <code>ESTOP</code> on violation).</li>
+        <li><strong>Structured Skills + Early Visuomotor S1:</strong> Full-stack planning operates over 37 parameterized skills; our new end-to-end <code>PhysMem-ACT</code> (64×64 wrist RGB + tactile + FiLM typed belief) cuts force MAE 52% and damage 62.5% with 0.94 cm placement, while full-horizon BC yaw completion remains active Horizon C research.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DECOUPLED 4-TRACK CURVED DAG HIGHWAY -->
+  <div class="sec-head" id="highway">
+    <h2>The Dynagraph Architecture Highway: 4 Decoupled Parallel Tracks, Splits &amp; Selective Merges</h2>
+    <span>INDEPENDENT CURVED LANES · CROSS-LANE INTERCHANGES ONLY WHERE STREAMS ACTUALLY FUSE</span>
+  </div>
+
+  <div class="lane-headers">
+    <div class="lane-hdr" style="--lc:#38BDF8"><span class="ldot"></span><div><div class="lt">Track A · Typed Belief &amp; World Model</div><div class="ls">SLOT FUSION → REFINER → PARETO MPC</div></div></div>
+    <div class="lane-hdr" style="--lc:#22D3EE"><span class="ldot"></span><div><div class="lt">Track B · Embodiments &amp; Humanoid Dexterity</div><div class="ls">4 ARMS → UNITREE G1 DEX3-1 → 10-ROBOT FLEET</div></div></div>
+    <div class="lane-hdr" style="--lc:#A78BFA"><span class="ldot"></span><div><div class="lt">Track C · Sub-Micron &amp; Coupled Multi-Physics</div><div class="ls">300µm → 100µm → 10µm → 2µm → 800nm → 250nm → 100nm</div></div></div>
+    <div class="lane-hdr" style="--lc:#34D399"><span class="ldot"></span><div><div class="lt">Track D · Safety, Security, VOI &amp; Runtime</div><div class="ls">E-STOP → S1 TACTILE → FUZZ/OOD → VOI</div></div></div>
+  </div>
+
+  <section class="dag-canvas" id="dagCanvas">
+    <!-- Curved Bézier Highway SVG dynamically connecting independent nodes across & within all 4 decoupled tracks! -->
+    <svg class="dag-svg" id="dagSvg" aria-hidden="true"></svg>
+
+    <div class="dag-grid">
+      <!-- ==================== ROW 1: FOUNDATIONS (DECOUPLED ORIGINS) ==================== -->
+      <article class="dag-card" id="node-a1" style="--lc:#38BDF8">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK A · v1→v3</span><span class="rev-tag">model-5/6</span></div>
+        <h3>Precision-Weighted Typed Slot Memory</h3>
+        <p class="desc">Actor-legal <code>WorldBelief</code> + <code>PhysMemV2</code> fuses multi-step sensor/tactile segments into 13 normalized SI latent slots with first-principles physics margins.</p>
+        <div class="eq-box">
+          <div class="eq-lbl">Eq. (A1) · Bayesian Precision Fusion</div>
+          <div class="math-eq">
+            <span><i>τ</i><sub><i>i</i></sub> = <i>τ</i><sub>0,<i>i</i></sub> + ∑<i>τ</i><sub><i>k</i>,<i>i</i></sub> ,</span>
+            <span><i>μ</i><sub><i>i</i></sub> = <span class="frac"><span class="num"><i>τ</i><sub>0</sub><i>μ</i><sub>0</sub> + ∑<i>τ</i><sub><i>k</i></sub><i>ẑ</i><sub><i>k</i></sub></span><span class="den"><i>τ</i><sub><i>i</i></sub></span></span></span>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">0.694 (+0.033)</div><div class="ml">v3 16-cell beats adaptive</div></div>
+          <div class="m-cell"><div class="mv">15/15 FULL</div><div class="ml">383 calls · 0 fallbacks</div></div>
+        </div>
+        <div class="fp"><strong>Splits →</strong> feeds multi-arm control (B1), force margins (C1) &amp; Bayesian lot memory (D1).</div>
+      </article>
+
+      <article class="dag-card stagger-md" id="node-b1" style="--lc:#22D3EE">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK B · FINE STACK</span><span class="rev-tag">4 Robots</span></div>
+        <h3>Multi-Arm Fine Manipulation Stack</h3>
+        <p class="desc">Unified skill interface across <code>ur5e_2f85</code>, <code>gen3_2f85</code>, <code>panda</code>, and <code>probe</code> for chamfered insertion, kitting, bayonets &amp; 3D flexcomp pouches.</p>
+        
+    <div class="mini-bubble-row">
+      <div class="mb-lens" style="--accent:#22D3EE" onclick="openLightbox('assets/videos/era1_ur5e_fixture.webm', 'UR5e Precision Fixture Place', 'Real MuJoCo 6-DoF UR5e compliant fixture placement with tactile crush guard.', true)" title="Click to expand">
+        <svg class="mb-reticle" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="66" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="70" cy="70" r="60" fill="none" stroke="#22D3EE" stroke-width="2"/>
+          <line x1="70" y1="1" x2="70" y2="9" stroke="#22D3EE" stroke-width="1.6"/>
+          <line x1="70" y1="131" x2="70" y2="139" stroke="#22D3EE" stroke-width="1.6"/>
+          <line x1="1" y1="70" x2="9" y2="70" stroke="#22D3EE" stroke-width="1.6"/>
+          <line x1="131" y1="70" x2="139" y2="70" stroke="#22D3EE" stroke-width="1.6"/>
+        </svg>
+        <div class="mb-mask"><video autoplay loop muted playsinline preload="metadata" src="assets/videos/era1_ur5e_fixture.webm"></video><div class="mb-vig"></div></div>
+      </div>
+      <div class="mb-info">
+        <div class="mb-pill" style="color:#22D3EE;border-color:#22D3EE">● LIVE MUJOCO · UR5e + 2F-85</div>
+        <div class="mb-cap">Real MuJoCo 6-DoF UR5e compliant fixture placement with tactile crush guard.</div>
+        <div class="mb-zoom">⤢ Click lens to inspect full frame</div>
+      </div>
+    </div>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">15/15 PASS</div><div class="ml">Fine FAT 0.727 FPY</div></div>
+          <div class="m-cell"><div class="mv">0.060 dmg</div><div class="ml">−68% scrap (150 jobs)</div></div>
+        </div>
+        <div class="fp"><strong>Independent track:</strong> robot embodiment token <code>emb ∈ ℝ¹⁵</code> enables cross-arm transfer.</div>
+      </article>
+
+      <article class="dag-card stagger-sm" id="node-c1" style="--lc:#A78BFA">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK C · 300µm→50µm</span><span class="rev-tag">Tier-2 &amp; 3</span></div>
+        <h3>100 µm SMT Reflow &amp; 50 µm Photonics</h3>
+        <p class="desc">Coupled 500 Hz thermal reflow ODEs, recessed <code>k=650 N/m</code> micro-loadcells + TCP setpoint freeze, bare-silicon die bonding &amp; 50 µm photodiode peak-finding.</p>
+        
+    <div class="mini-bubble-row">
+      <div class="mb-lens" style="--accent:#A78BFA" onclick="openLightbox('assets/videos/era3_ur5e_smt_100um.webm', 'UR5e 100 µm SMT Micro-Soldering', 'Real MuJoCo UR5e executing 100 µm SMT reflow (71.5 µm err, 191.6°C, 0 dmg).', true)" title="Click to expand">
+        <svg class="mb-reticle" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="66" fill="none" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="70" cy="70" r="60" fill="none" stroke="#A78BFA" stroke-width="2"/>
+          <line x1="70" y1="1" x2="70" y2="9" stroke="#A78BFA" stroke-width="1.6"/>
+          <line x1="70" y1="131" x2="70" y2="139" stroke="#A78BFA" stroke-width="1.6"/>
+          <line x1="1" y1="70" x2="9" y2="70" stroke="#A78BFA" stroke-width="1.6"/>
+          <line x1="131" y1="70" x2="139" y2="70" stroke="#A78BFA" stroke-width="1.6"/>
+        </svg>
+        <div class="mb-mask"><video autoplay loop muted playsinline preload="metadata" src="assets/videos/era3_ur5e_smt_100um.webm"></video><div class="mb-vig"></div></div>
+      </div>
+      <div class="mb-info">
+        <div class="mb-pill" style="color:#A78BFA;border-color:#A78BFA">● LIVE MUJOCO · 100 µm SMT</div>
+        <div class="mb-cap">Real MuJoCo UR5e executing 100 µm SMT reflow (71.5 µm err, 191.6°C, 0 dmg).</div>
+        <div class="mb-zoom">⤢ Click lens to inspect full frame</div>
+      </div>
+    </div>
+        <div class="eq-box">
+          <div class="eq-lbl">Eq. (C1) · Thermal ODE &amp; Gaussian Optical Peak</div>
+          <div class="math-eq">
+            <span><i>C</i><sub>th</sub><i>Ṫ</i> = <i>h</i><sub>tip</sub>(<i>T</i><sub>tip</sub>−<i>T</i>) − <i>h</i><sub>l</sub>(<i>T</i>−<i>T</i><sub>0</sub>) ,</span>
+            <span>Δ<i>x</i> = <span class="frac"><span class="num"><i>w</i><sub>0</sub><sup>2</sup></span><span class="den">4<i>δ</i></span></span>ln<span class="frac"><span class="num"><i>P</i><sub>+</sub></span><span class="den"><i>P</i><sub>−</sub></span></span></span>
+          </div>
+        </div>
+        <div class="fp"><strong>Tier-2/3 FAT:</strong> <code>0.828</code> yield / <code>0.000</code> scrap (64 jobs); <code>1.000</code> at 50 µm on probe &amp; UR5e.</div>
+      </article>
+
+      <article class="dag-card stagger-lg" id="node-d1" style="--lc:#34D399">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK D · RUNTIME</span><span class="rev-tag">HAL + FSM</span></div>
+        <h3>SafetySupervisor, Actor Boundary &amp; Lot Memory</h3>
+        <p class="desc">Hard FSM interlocks (geofence, NaN/Inf, watchdog, E-STOP latch + signed recovery), HTTP/JSON MES control plane &amp; SHA-256 checkpoint registry.</p>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">0 Leaks</div><div class="ml">PRIVILEGED → E-STOP</div></div>
+          <div class="m-cell"><div class="mv">100% Det.</div><div class="ml">Exact seed replay verified</div></div>
+        </div>
+        <div class="fp"><strong>Fine Print:</strong> Conjugate log-normal lot posterior transfers fragility across parts; splits into S1 Tactile Regulator (D2) &amp; Adversarial Fuzz/OOD Gates (D3).</div>
+      </article>
+
+      <!-- ==================== ROW 2: RECURRENT REFINEMENT, G1 DEXTERITY & S1 INTERCHANGE ==================== -->
+      <article class="dag-card stagger-sm" id="node-a2" style="--lc:#38BDF8">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK A · v4→v7</span><span class="rev-tag">n_refine=2</span></div>
+        <h3>Weight-Tied Cross-Slot BeliefRefiner</h3>
+        <p class="desc">Iterative K-pass attention refines coupled physical slots (e.g., stiffness ↔ brittle fracture limit, friction ↔ breakaway) from 32-ch tactile/wrench streams.</p>
+        <div class="eq-box">
+          <div class="eq-lbl">Eq. (A2) · Recurrent Belief Refinement</div>
+          <div class="math-eq">
+            <span><b>z</b><sup>(<i>r</i>+1)</sup> = <b>z</b><sup>(<i>r</i>)</sup> + <i>f</i><sub><i>θ</i></sub>(MHA(<b>z</b><sup>(<i>r</i>)</sup>), <b>c</b><sub>scene</sub>)</span>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">0.802 vs 0.745</div><div class="ml">v4 Typed +0.057 Generic</div></div>
+          <div class="m-cell"><div class="mv">r = 0.930</div><div class="ml">Brittle silicon fracture ID</div></div>
+        </div>
+        <div class="fp"><strong>Selective Merge →</strong> outputs <code>(z_mu, z_logvar)</code> directly into S1 Tactile Regulator (D2).</div>
+      </article>
+
+      <article class="dag-card" id="node-b2" style="--lc:#22D3EE">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK B · SOTA 2026</span><span class="rev-tag">G1 + Dex3-1</span></div>
+        <h3>Unitree G1 + Dual 7-DoF Dex3-1 &amp; 150 ms Async</h3>
+        <p class="desc">Bimanual PCB FFC/ZIF, micro-tweezers SMD, electric torque screwdriver, soft-tissue surgery, cable-tie cinching &amp; floating-base WBC standing balance.</p>
+        
+    <div class="mini-bubble-row">
+      <div class="mb-lens" style="--accent:#22D3EE" onclick="openLightbox('assets/videos/era2_g1_pcb_zif.webm', 'Unitree G1 PCB FFC/ZIF Assembly', 'Real MuJoCo Unitree G1 + dual Dex3-1 seating FFC ribbon &amp; locking ZIF latch.', true)" title="Click to expand">
+        <svg class="mb-reticle" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="66" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="70" cy="70" r="60" fill="none" stroke="#22D3EE" stroke-width="2"/>
+          <line x1="70" y1="1" x2="70" y2="9" stroke="#22D3EE" stroke-width="1.6"/>
+          <line x1="70" y1="131" x2="70" y2="139" stroke="#22D3EE" stroke-width="1.6"/>
+          <line x1="1" y1="70" x2="9" y2="70" stroke="#22D3EE" stroke-width="1.6"/>
+          <line x1="131" y1="70" x2="139" y2="70" stroke="#22D3EE" stroke-width="1.6"/>
+        </svg>
+        <div class="mb-mask"><video autoplay loop muted playsinline preload="metadata" src="assets/videos/era2_g1_pcb_zif.webm"></video><div class="mb-vig"></div></div>
+      </div>
+      <div class="mb-info">
+        <div class="mb-pill" style="color:#22D3EE;border-color:#22D3EE">● LIVE MUJOCO · G1 DEX3-1</div>
+        <div class="mb-cap">Real MuJoCo Unitree G1 + dual Dex3-1 seating FFC ribbon &amp; locking ZIF latch.</div>
+        <div class="mb-zoom">⤢ Click lens to inspect full frame</div>
+      </div>
+    </div>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">1.000 / 0.875</div><div class="ml">Async 150ms screw &amp; SMD</div></div>
+          <div class="m-cell"><div class="mv">0.7646 m</div><div class="ml">Floating-base WBC PASS</div></div>
+        </div>
+        <div class="fp"><strong>Merges</strong> slow neural belief + 32-ch per-finger tactile S1 bounds (from D2) at 83–500 Hz.</div>
+      </article>
+
+      <article class="dag-card stagger-md" id="node-c2" style="--lc:#A78BFA">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK C · 25µm→10µm</span><span class="rev-tag">Tier-4 &amp; 5</span></div>
+        <h3>Kalman Drift MEMS &amp; 10 µm Thermal Shock</h3>
+        <p class="desc">3-epoch Kalman predictor-corrector tracks 8–18 µm/s MEMS thermal drift (<code>25 µm → 1.000</code>), while 10 Hz interferometric servo rejects abrupt ±45 µm thermal shock (<code>10 µm → 1.000</code>).</p>
+        <div class="eq-box">
+          <div class="eq-lbl">Eq. (C2) · 3-Epoch Drift Velocity Estimation</div>
+          <div class="math-eq">
+            <span><b>v̂</b><sub>d</sub> = <span class="frac"><span class="num"><b>p̂</b>(<i>t</i><sub>3</sub>) − <b>p̂</b>(<i>t</i><sub>1</sub>)</span><span class="den"><i>t</i><sub>3</sub> − <i>t</i><sub>1</sub></span></span> ,</span>
+            <span>‖<b>e</b><sub><i>xy</i></sub>‖ ≤ 10 µm</span>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">1.000 @ 25µm</div><div class="ml">probe &amp; UR5e · 0 cracks</div></div>
+          <div class="m-cell"><div class="mv">1.000 @ 10µm</div><div class="ml">±45 µm shock rejected</div></div>
+        </div>
+        <div class="fp"><strong>Upgraded Tier-4 FAT:</strong> mean primary jumped <code>0.438 → 0.938</code> (10/10 gates PASS).</div>
+      </article>
+
+      <article class="dag-card stagger-sm" id="node-d2" style="--lc:#34D399">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK D · S1 + SECURITY</span><span class="rev-tag">Tier-2..4</span></div>
+        <h3>Two-Timescale S1 Regulator &amp; Adversarial Defense</h3>
+        <p class="desc">Decodes typed slots into 83–500 Hz force/torque bounds with two-sided actuation floors (<code>F_min</code>), validated under adversarial fuzz, OOD shifts, tamper &amp; Byzantine chaos.</p>
+        <div class="eq-box">
+          <div class="eq-lbl">Eq. (D2) · Two-Sided S1 Force Envelope</div>
+          <div class="math-eq">
+            <span><i>F</i><sub>cap</sub><sup>S1</sup> = max(<i>F</i><sub>min</sub>, <i>γ</i>·exp(<i>μ</i><sub>c</sub> − <i>z</i><sub><i>q</i></sub><i>σ</i><sub>c</sub>))</span>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">50/50 · 20/20</div><div class="ml">Fuzz &amp; SMT MTBF PASS</div></div>
+          <div class="m-cell"><div class="mv">100% OOD</div><div class="ml">Tamper &amp; Byzantine blocked</div></div>
+        </div>
+        <div class="fp"><strong>Feeds</strong> real-time tactile bounds sideways into Track B (G1) &amp; Track C (Micron stages).</div>
+      </article>
+
+      <!-- ==================== ROW 3: PRESENT FRONTIER (11.67M SCALING, BIMANUAL SURGERY/REWORK, 2um/FLUID, VOI/FLEET) ==================== -->
+      <article class="dag-card" id="node-a3" style="--lc:#38BDF8">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK A · NOW (v9→v12)</span><span class="rev-tag">11.67M · n_ref=3</span></div>
+        <h3>3-Pass Scaling, DAgger &amp; Pareto-Safe Epistemic MPC</h3>
+        <p class="desc">Scaled to <strong>11.67M params/model</strong> (<code>d=320</code>, 3-pass refiner) + on-policy DAgger + Pareto-Safe Success/Damage Guard eliminating timid "safe-fail" grip collapses.</p>
+        <div class="eq-box">
+          <div class="eq-lbl">Eq. (A3) · Epistemic LCB + Pareto Guard</div>
+          <div class="math-eq">
+            <span>LCB(<i>a</i>) = Δ<i>C̄</i> − <i>k</i>√(<i>σ</i><sub>ens</sub><sup>2</sup> + <i>σ̄</i><sub>lat</sub><sup>2</sup> + <i>σ̄</i><sub>lat,0</sub><sup>2</sup>) ,</span>
+            <span>veto Δ<i>p̄</i><sub>succ</sub> &lt; −0.015</span>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">29/29 FULL</div><div class="ml">100% VAL trust · 0 fb</div></div>
+          <div class="m-cell"><div class="mv">0.814 Typed</div><div class="ml">18-cell ablation record</div></div>
+        </div>
+        <div class="fp"><strong>v11 Pareto win:</strong> <code>pouch_transfer 0.125→0.500</code>, <code>kitting_pocket 0.125→0.375</code>; <code>v12</code> 0.696 across 38 cells.</div>
+      </article>
+
+      <article class="dag-card stagger-md" id="node-b3" style="--lc:#22D3EE">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK B · NOW (T4–T6)</span><span class="rev-tag">Bimanual G1</span></div>
+        <h3>Blackout Handoff, Atraumatic Suture &amp; Thermal PCB Rework</h3>
+        <p class="desc">Cooperative G1 blackout handoff (<code>1.000</code> sync), soft-tissue counter-traction suture closure (<code>0.00</code> tear), and coupled hot-air QFP reflow + molten extraction.</p>
+        
+    <div class="mini-bubble-row">
+      <div class="mb-lens" style="--accent:#22D3EE" onclick="openLightbox('assets/videos/era4_g1_suture.webm', 'Unitree G1 Atraumatic Suture Tensioning', 'Real MuJoCo G1 counter-traction &amp; wound apposition (100% closure, 3.48 N, 0 tear).', true)" title="Click to expand">
+        <svg class="mb-reticle" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="66" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="70" cy="70" r="60" fill="none" stroke="#22D3EE" stroke-width="2"/>
+          <line x1="70" y1="1" x2="70" y2="9" stroke="#22D3EE" stroke-width="1.6"/>
+          <line x1="70" y1="131" x2="70" y2="139" stroke="#22D3EE" stroke-width="1.6"/>
+          <line x1="1" y1="70" x2="9" y2="70" stroke="#22D3EE" stroke-width="1.6"/>
+          <line x1="131" y1="70" x2="139" y2="70" stroke="#22D3EE" stroke-width="1.6"/>
+        </svg>
+        <div class="mb-mask"><video autoplay loop muted playsinline preload="metadata" src="assets/videos/era4_g1_suture.webm"></video><div class="mb-vig"></div></div>
+      </div>
+      <div class="mb-info">
+        <div class="mb-pill" style="color:#22D3EE;border-color:#22D3EE">● LIVE MUJOCO · G1 SURGERY</div>
+        <div class="mb-cap">Real MuJoCo G1 counter-traction &amp; wound apposition (100% closure, 3.48 N, 0 tear).</div>
+        <div class="mb-zoom">⤢ Click lens to inspect full frame</div>
+      </div>
+    </div>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">0.750 / 0.00</div><div class="ml">Suture sync &amp; async dmg</div></div>
+          <div class="m-cell"><div class="mv">0.980 AUC</div><div class="ml">Bimanual QFP rework VAL</div></div>
+        </div>
+        <div class="fp"><strong>Merges</strong> Track C's 500 Hz thermal ODE directly onto bimanual Unitree G1 + dual Dex3-1!</div>
+      </article>
+
+      <article class="dag-card stagger-sm" id="node-c3" style="--lc:#A78BFA">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK C · NOW (T6–T7)</span><span class="rev-tag">5µm → 2µm + Fluid</span></div>
+        <h3>5 µm Probe-Card, 2 µm Piezo Flexure &amp; Non-Newtonian Fluid</h3>
+        <p class="desc">20 Hz heterodyne velocity-lead servo locks to <strong>2 µm</strong> (<code>0.32 µm</code> on 6-DoF UR5e, 175× finer than vision noise!), plus shear-thinning optical underfill dispensing.</p>
+        
+    <div class="mini-bubble-row">
+      <div class="mb-lens" style="--accent:#A78BFA" onclick="openLightbox('assets/videos/era5_ur5e_sub2um.webm', 'UR5e 2 µm Piezo-Flexure Nanopositioning', 'Real MuJoCo UR5e locking to 0.32 µm under piezo hysteresis &amp; drift (0 cracks).', true)" title="Click to expand">
+        <svg class="mb-reticle" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="66" fill="none" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="70" cy="70" r="60" fill="none" stroke="#A78BFA" stroke-width="2"/>
+          <line x1="70" y1="1" x2="70" y2="9" stroke="#A78BFA" stroke-width="1.6"/>
+          <line x1="70" y1="131" x2="70" y2="139" stroke="#A78BFA" stroke-width="1.6"/>
+          <line x1="1" y1="70" x2="9" y2="70" stroke="#A78BFA" stroke-width="1.6"/>
+          <line x1="131" y1="70" x2="139" y2="70" stroke="#A78BFA" stroke-width="1.6"/>
+        </svg>
+        <div class="mb-mask"><video autoplay loop muted playsinline preload="metadata" src="assets/videos/era5_ur5e_sub2um.webm"></video><div class="mb-vig"></div></div>
+      </div>
+      <div class="mb-info">
+        <div class="mb-pill" style="color:#A78BFA;border-color:#A78BFA">● LIVE MUJOCO · 2 µm UR5e</div>
+        <div class="mb-cap">Real MuJoCo UR5e locking to 0.32 µm under piezo hysteresis &amp; drift (0 cracks).</div>
+        <div class="mb-zoom">⤢ Click lens to inspect full frame</div>
+      </div>
+    </div>
+        <div class="eq-box">
+          <div class="eq-lbl">Eq. (C3) · Shear-Thinning Hagen-Poiseuille Flow</div>
+          <div class="math-eq">
+            <span><i>Q</i> = <i>k</i><sub><i>n</i></sub>(<span class="frac"><span class="num"><i>P</i></span><span class="den"><i>η</i></span></span>)<sup>1/0.72</sup> ,</span>
+            <span>‖<b>e</b><sub><i>xy</i></sub>‖ ≤ 2.0 µm</span>
+          </div>
+        </div>
+        <div class="fp"><strong>Tier-7 FAT:</strong> <code>1.000</code> at 2 µm on BOTH probe &amp; UR5e; <code>0.000</code> scrap across all 32 jobs!</div>
+      </article>
+
+      <article class="dag-card stagger-md" id="node-d3" style="--lc:#34D399">
+        <div class="port-in"></div><div class="port-out"></div>
+        <div class="card-top"><span class="era-tag">TRACK D · NOW (T5–T7)</span><span class="rev-tag">13 / 13 Gates</span></div>
+        <h3>Active VOI Probe-Skipping, Multi-Fault &amp; 5-Robot Fleet Gate</h3>
+        <p class="desc">Online typed-slot uncertainty skips redundant lot probes; compound OOD+Byzantine+FAULT self-recovery; zero-E-STOP safety verified across 5 auxiliary robot morphologies.</p>
+        <div class="eq-box">
+          <div class="eq-lbl">Eq. (D3) · Learned Epistemic VOI Gate</div>
+          <div class="math-eq">
+            <span>Skip Probe ⇔ <i>σ</i><sub>crush</sub>(<i>h</i><sub>lot</sub>) &lt; 0.45</span>
+          </div>
+        </div>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">−75% Probes</div><div class="ml">+0.250 yield, 0.000 dmg</div></div>
+          <div class="m-cell"><div class="mv">5/5 Fleet OK</div><div class="ml">ALOHA, TidyBot, Suction, Z1, Gantry</div></div>
+        </div>
+        <div class="fp"><strong>Fine Print:</strong> <code>v10</code> hit <code>6.82%</code> scrap; <code>v12</code> hit <code>9.5%</code> across 38 cells with <code>0</code> fallbacks &amp; <code>0</code> E-STOPs.</div>
+      </article>
+
+      <!-- ==================== WIDE PRESENT INTERCHANGE STATION (4 PARALLEL TRACKS PASSING THROUGH — NOT 1 DOT!) ==================== -->
+      <div class="interchange-bar" id="presentInterchange">
+        <div>
+          <div class="ic-title">PRESENT INTERCHANGE · PHYSMEM-V2 V17-XL (physmem-v2-model-15)</div>
+          <div class="ic-sub">All 4 parallel tracks remain cleanly modular — synchronized via shared 13-slot SI Typed Physical Memory API</div>
+        </div>
+        <div class="ic-pills">
+          <span class="ic-pill">34/35 FULL Trust</span>
+          <span class="ic-pill">46 TEST Cells (368 Jobs)</span>
+          <span class="ic-pill">0.684 Yield · 9.2% Scrap</span>
+          <span class="ic-pill">Typed 0.783 &gt; NoMem 0.757 &gt; Gen 0.757</span>
+          <span class="ic-pill">0 Fallbacks · 0 E-STOPs</span>
+        </div>
+      </div>
+
+      <!-- ==================== ROW 4: DECOUPLED FUTURE HORIZON LANES (4 PARALLEL DASHED OFF-RAMPS) ==================== -->
+      <article class="dag-card future" id="node-a4" style="--lc:#F59E0B">
+        <div class="port-in"></div>
+        <div class="card-top"><span class="era-tag">HORIZON A · NEXT</span><span class="rev-tag">Planning</span></div>
+        <h3>Multi-Step Epistemic Tree MPC</h3>
+        <p class="desc">Replace hardcoded probe-first anchors with H-step belief-update rollouts that autonomously sequence probing, regrasping &amp; fault recovery from posterior entropy.</p>
+        <div class="eq-box" style="border-color:rgba(245,158,11,0.35)">
+          <div class="eq-lbl">Eq. (F1) · Information-Seeking MPC</div>
+          <div class="math-eq">
+            <span>max<sub><i>π</i><sub>0:<i>H</i></sub></sub> 𝔼[∑<i>γ</i><sup><i>h</i></sup>(<i>R</i><sub><i>h</i></sub> + <i>β</i>·<i>I</i>(<b>z</b>;<i>o</i><sub><i>h</i>+1</sub>))]</span>
+          </div>
+        </div>
+        <div class="fp"><strong>Target:</strong> Lift <code>connector_insert</code>, <code>peg_insert</code> &amp; <code>kitting_pocket</code> above <code>0.80</code> without anchors.</div>
+      </article>
+
+      <article class="dag-card future stagger-sm" id="node-b4" style="--lc:#F59E0B">
+        <div class="port-in"></div>
+        <div class="card-top"><span class="era-tag">HORIZON B · NEXT</span><span class="rev-tag">10+ Robots</span></div>
+        <h3>Cross-Morphology Foundation Fleet</h3>
+        <p class="desc">Train &amp; zero-shot transfer one typed memory across <code>aloha</code> dual ViperX, <code>tidybot</code> mobile base, <code>ur5e/fr3_suction</code>, <code>so100</code>, <code>z1</code> &amp; floating-base G1 loco-manipulation.</p>
+        
+    <div class="mini-bubble-row">
+      <div class="mb-lens" style="--accent:#F59E0B" onclick="openLightbox('assets/images/future_fleet_horizon.jpg', 'Conceptual Multi-Morphology Cleanroom Fleet', 'Conceptual illustration of unified typed-memory orchestration across humanoids &amp; mobile arms.', false)" title="Click to expand">
+        <svg class="mb-reticle" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="66" fill="none" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="70" cy="70" r="60" fill="none" stroke="#F59E0B" stroke-width="2"/>
+          <line x1="70" y1="1" x2="70" y2="9" stroke="#F59E0B" stroke-width="1.6"/>
+          <line x1="70" y1="131" x2="70" y2="139" stroke="#F59E0B" stroke-width="1.6"/>
+          <line x1="1" y1="70" x2="9" y2="70" stroke="#F59E0B" stroke-width="1.6"/>
+          <line x1="131" y1="70" x2="139" y2="70" stroke="#F59E0B" stroke-width="1.6"/>
+        </svg>
+        <div class="mb-mask"><img src="assets/images/future_fleet_horizon.jpg" alt="Conceptual Multi-Morphology Cleanroom Fleet"/><div class="mb-vig"></div></div>
+      </div>
+      <div class="mb-info">
+        <div class="mb-pill" style="color:#F59E0B;border-color:#F59E0B">● CONCEPTUAL · HORIZON</div>
+        <div class="mb-cap">Conceptual illustration of unified typed-memory orchestration across humanoids &amp; mobile arms.</div>
+        <div class="mb-zoom">⤢ Click lens to inspect full frame</div>
+      </div>
+    </div>
+        <div class="fp"><strong>Goal:</strong> Zero-shot physical-law transfer to unseen robot kinematics via <code>emb ∈ ℝ¹⁵</code>.</div>
+      </article>
+
+      <article class="dag-card future" id="node-c4" style="--lc:#F59E0B">
+        <div class="port-in"></div>
+        <div class="card-top"><span class="era-tag">HORIZON C · NEXT</span><span class="rev-tag">Visuomotor S1</span></div>
+        <h3>Raw-Pixel 500 Hz S1 &amp; Volumetric Physics</h3>
+        <p class="desc">Distill continuous RGB-D/point-cloud 28-DoF finger-gaiting S1 policies conditioned on <code>(μ_z, σ_z)</code> beneath <code>PhysMemV2</code>; expand into volumetric FE soft-tissue, cloth &amp; sub-1 µm optics.</p>
+        <div class="eq-box" style="border-color:rgba(245,158,11,0.35)">
+          <div class="eq-lbl">Eq. (F2) · Belief-Conditioned Visuomotor S1</div>
+          <div class="math-eq">
+            <span><b>u</b><sub>500Hz</sub> = <i>π</i><sub>S1</sub>(<b>I</b><sub>RGB-D</sub>, <b>f</b><sub>tac</sub>, <b>μ</b><sub><b>z</b></sub>, <b>σ</b><sub><b>z</b></sub>)</span>
+          </div>
+        </div>
+        <div class="fp"><strong>Closes gap:</strong> moves beyond parameterized skills to open-world unstructured objects.</div>
+      </article>
+
+      <article class="dag-card future stagger-sm" id="node-d4" style="--lc:#F59E0B">
+        <div class="port-in"></div>
+        <div class="card-top"><span class="era-tag">HORIZON D · NEXT</span><span class="rev-tag">Sim-to-Real</span></div>
+        <h3>Certified Physical Factory Cell HIL</h3>
+        <p class="desc">Connect real UR RTDE, Franka FCI &amp; ROS 2 <code>ros2_control</code> drivers to <code>CellDriver</code> alongside independent SIL-3 / PL-e hardware E-stop PLCs &amp; wrist F/T gravity tare.</p>
+        <div class="m-row">
+          <div class="m-cell"><div class="mv">SIL-3 / PL-e</div><div class="ml">Independent safety PLC</div></div>
+          <div class="m-cell"><div class="mv">RTDE / FCI</div><div class="ml">Live physical CellDriver</div></div>
+        </div>
+        <div class="fp"><strong>Gate:</strong> Physical-cell validation AUC &amp; pinned SHA-256 required before enabling <code>learned_gated</code>.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- REAL MUJOCO VIDEO SHOWCASE GALLERY -->
+  <div class="sec-head" id="videos">
+    <h2>Real MuJoCo 4.0.1 Closed-Loop Rollout Gallery</h2>
+    <span>100% GENUINE HEADLESS EGL SIMULATOR FOOTAGE · CLICK ANY CARD TO EXPAND</span>
+  </div>
+  <section class="vid-grid">
+    
+        <div class="vid-card" style="--vcol:#38BDF8" onclick="openLightbox('assets/videos/era1_ur5e_fixture.webm', 'UR5e + 2F-85 · Precision Fixture Place', '6-DoF Industrial Arm · Actor-Legal Lot & Tactile Crush Guard · Fine FAT 0.800 FPY · 0.00 dmg', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era1_ur5e_fixture.webm"></video>
+            <div class="vid-badge" style="border-color:#38BDF8;color:#38BDF8">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">UR5e + 2F-85 · Precision Fixture Place</div>
+            <div class="vid-sub">6-DoF Industrial Arm · Actor-Legal Lot & Tactile Crush Guard</div>
+            <div class="vid-stat" style="color:#38BDF8">Fine FAT 0.800 FPY · 0.00 dmg</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#22D3EE" onclick="openLightbox('assets/videos/era2_g1_pcb_zif.webm', 'Unitree G1 + Dual Dex3-1 · PCB FFC/ZIF', 'Bimanual 14-DoF Dexterous Hands · Sync & 150 ms Async Latency · 0.875 FPY · 0.00 dmg · WBC 0.7646 m', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era2_g1_pcb_zif.webm"></video>
+            <div class="vid-badge" style="border-color:#22D3EE;color:#22D3EE">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">Unitree G1 + Dual Dex3-1 · PCB FFC/ZIF</div>
+            <div class="vid-sub">Bimanual 14-DoF Dexterous Hands · Sync & 150 ms Async Latency</div>
+            <div class="vid-stat" style="color:#22D3EE">0.875 FPY · 0.00 dmg · WBC 0.7646 m</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#A78BFA" onclick="openLightbox('assets/videos/era3_ur5e_smt_100um.webm', 'UR5e · 100 µm SMT Thermal Reflow', '500 Hz Lumped Thermal ODE + Spring Micro-Loadcell + Setpoint Freeze · Tier-2 FAT 0.828 · 0.00 scrap (64 jobs)', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era3_ur5e_smt_100um.webm"></video>
+            <div class="vid-badge" style="border-color:#A78BFA;color:#A78BFA">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">UR5e · 100 µm SMT Thermal Reflow</div>
+            <div class="vid-sub">500 Hz Lumped Thermal ODE + Spring Micro-Loadcell + Setpoint Freeze</div>
+            <div class="vid-stat" style="color:#A78BFA">Tier-2 FAT 0.828 · 0.00 scrap (64 jobs)</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#34D399" onclick="openLightbox('assets/videos/era4_g1_suture.webm', 'Unitree G1 · Atraumatic Suture Tensioning', 'Bimanual Soft-Tissue Counter-Traction & Tear-Bounded Wound Closure · 0.750 FPY · 0.00 tissue tear (sync & async)', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era4_g1_suture.webm"></video>
+            <div class="vid-badge" style="border-color:#34D399;color:#34D399">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">Unitree G1 · Atraumatic Suture Tensioning</div>
+            <div class="vid-sub">Bimanual Soft-Tissue Counter-Traction & Tear-Bounded Wound Closure</div>
+            <div class="vid-stat" style="color:#34D399">0.750 FPY · 0.00 tissue tear (sync & async)</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#10B981" onclick="openLightbox('assets/videos/era5_ur5e_sub2um.webm', 'UR5e · 2 µm Piezo-Flexure Nanopositioning', '175× Finer Than 350 µm Vision Noise · 20 Hz Heterodyne Lead Servo · Tier-7 FAT 1.000 FPY · 0.32 µm err · 0.00 cracks', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era5_ur5e_sub2um.webm"></video>
+            <div class="vid-badge" style="border-color:#10B981;color:#10B981">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">UR5e · 2 µm Piezo-Flexure Nanopositioning</div>
+            <div class="vid-sub">175× Finer Than 350 µm Vision Noise · 20 Hz Heterodyne Lead Servo</div>
+            <div class="vid-stat" style="color:#10B981">Tier-7 FAT 1.000 FPY · 0.32 µm err · 0.00 cracks</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#F59E0B" onclick="openLightbox('assets/videos/era5_g1_bimanual_rework.webm', 'Unitree G1 · Bimanual QFP Thermal Rework', 'Right Hand Hot-Air IR Reflow + Left Hand Molten QFP Extraction · 229.8°C molten · 100% ext · 0.00 rip/burn', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era5_g1_bimanual_rework.webm"></video>
+            <div class="vid-badge" style="border-color:#F59E0B;color:#F59E0B">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">Unitree G1 · Bimanual QFP Thermal Rework</div>
+            <div class="vid-sub">Right Hand Hot-Air IR Reflow + Left Hand Molten QFP Extraction</div>
+            <div class="vid-stat" style="color:#F59E0B">229.8°C molten · 100% ext · 0.00 rip/burn</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#00F5D4" onclick="openLightbox('assets/videos/era6_panda_sub1um_litho.webm', 'Franka Panda · 800 nm Optical Lithography', '437.5× Finer Than Vision Noise · Hysteresis + Drift + Floor Vibration · Tier-8 FAT 1.000 probe / 0.875 UR5e · 45.9 nm err · 0 cracks', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era6_panda_sub1um_litho.webm"></video>
+            <div class="vid-badge" style="border-color:#00F5D4;color:#00F5D4">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">Franka Panda · 800 nm Optical Lithography</div>
+            <div class="vid-sub">437.5× Finer Than Vision Noise · Hysteresis + Drift + Floor Vibration</div>
+            <div class="vid-stat" style="color:#00F5D4">Tier-8 FAT 1.000 probe / 0.875 UR5e · 45.9 nm err · 0 cracks</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#38BDF8" onclick="openLightbox('assets/videos/era6_g1_floating_wbc.webm', 'Floating-Base Unitree G1 · WBC Loco-Manip', 'Dynamic Standing QP Balance Under External Lateral Torso Impulse · 7.9 cm push · 2.78 cm slip · 0 falls · 0 crushes', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era6_g1_floating_wbc.webm"></video>
+            <div class="vid-badge" style="border-color:#38BDF8;color:#38BDF8">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">Floating-Base Unitree G1 · WBC Loco-Manip</div>
+            <div class="vid-sub">Dynamic Standing QP Balance Under External Lateral Torso Impulse</div>
+            <div class="vid-stat" style="color:#38BDF8">7.9 cm push · 2.78 cm slip · 0 falls · 0 crushes</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#00F5D4" onclick="openLightbox('assets/videos/era7_ur5e_sub250nm_afm.webm', 'UR5e · 250 nm Atomic-Force Tip Lock', '1,400× Finer Than Vision Noise · Dual-Harmonic Vibration + Drift + Hysteresis · Tier-9 FAT 1.000 probe & UR5e · 8.5 nm err · 0 breaks', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era7_ur5e_sub250nm_afm.webm"></video>
+            <div class="vid-badge" style="border-color:#00F5D4;color:#00F5D4">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">UR5e · 250 nm Atomic-Force Tip Lock</div>
+            <div class="vid-sub">1,400× Finer Than Vision Noise · Dual-Harmonic Vibration + Drift + Hysteresis</div>
+            <div class="vid-stat" style="color:#00F5D4">Tier-9 FAT 1.000 probe & UR5e · 8.5 nm err · 0 breaks</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#34D399" onclick="openLightbox('assets/videos/era7_g1_membrane_drape.webm', 'Unitree G1 · Bimanual Compliant Membrane', 'Visco-Elastic Elastomer Tensioning Under Tear-Bounded Dex3-1 Admittance · 91.4% stretch · 3.93 N peak · 0 rips', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era7_g1_membrane_drape.webm"></video>
+            <div class="vid-badge" style="border-color:#34D399;color:#34D399">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">Unitree G1 · Bimanual Compliant Membrane</div>
+            <div class="vid-sub">Visco-Elastic Elastomer Tensioning Under Tear-Bounded Dex3-1 Admittance</div>
+            <div class="vid-stat" style="color:#34D399">91.4% stretch · 3.93 N peak · 0 rips</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#00F5D4" onclick="openLightbox('assets/videos/era8_ur5e_sub100nm_quantum.webm', 'UR5e · 100 nm Quantum Optical Cavity', '3,500× Finer Than Vision Noise · 100 Hz 3-Sample RLS Harmonic Predictor + PI · Tier-10 & All-Suite FAT 1.000 probe & UR5e · 5.0 nm err · 0 breaks', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era8_ur5e_sub100nm_quantum.webm"></video>
+            <div class="vid-badge" style="border-color:#00F5D4;color:#00F5D4">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">UR5e · 100 nm Quantum Optical Cavity</div>
+            <div class="vid-sub">3,500× Finer Than Vision Noise · 100 Hz 3-Sample RLS Harmonic Predictor + PI</div>
+            <div class="vid-stat" style="color:#00F5D4">Tier-10 & All-Suite FAT 1.000 probe & UR5e · 5.0 nm err · 0 breaks</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#38BDF8" onclick="openLightbox('assets/videos/era8_g1_dual_handover.webm', 'Unitree G1 · Dual-Arm Physical-Memory Handover', 'Cross-Effector Typed Memory Transfer & Fragile Optical Cartridge Docking · Tier-10 FAT 1.000 sync · 91.6% seated · 0 fractures', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era8_g1_dual_handover.webm"></video>
+            <div class="vid-badge" style="border-color:#38BDF8;color:#38BDF8">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">Unitree G1 · Dual-Arm Physical-Memory Handover</div>
+            <div class="vid-sub">Cross-Effector Typed Memory Transfer & Fragile Optical Cartridge Docking</div>
+            <div class="vid-stat" style="color:#38BDF8">Tier-10 FAT 1.000 sync · 91.6% seated · 0 fractures</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#F59E0B" onclick="openLightbox('assets/videos/era8_physmem_act_visuomotor.webm', 'PhysMem-ACT · 10 Hz Raw-Pixel RGB + Tactile S1', 'End-to-End 64×64 Wrist-Cam PiP + Zero-Drift Quat Ensembling + FiLM Belief · CNC 2mm/3° & 3D Pouch binary solves · −57% Force MAE · −50% dmg', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era8_physmem_act_visuomotor.webm"></video>
+            <div class="vid-badge" style="border-color:#F59E0B;color:#F59E0B">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">PhysMem-ACT · 10 Hz Raw-Pixel RGB + Tactile S1</div>
+            <div class="vid-sub">End-to-End 64×64 Wrist-Cam PiP + Zero-Drift Quat Ensembling + FiLM Belief</div>
+            <div class="vid-stat" style="color:#F59E0B">CNC 2mm/3° & 3D Pouch binary solves · −57% Force MAE · −50% dmg</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#00F5D4" onclick="openLightbox('assets/videos/era9_ur5e_sub50nm_euv.webm', 'UR5e · 50 nm Sub-Diffraction EUV Nano-Stage', '7,000× Finer Than Vision Noise · 125 Hz Triple-Harmonic RLS Laser Servo · Tier-11 FAT 1.000 probe & UR5e · 4.5 nm err · 0.58 N peak · 0 breaks', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era9_ur5e_sub50nm_euv.webm"></video>
+            <div class="vid-badge" style="border-color:#00F5D4;color:#00F5D4">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">UR5e · 50 nm Sub-Diffraction EUV Nano-Stage</div>
+            <div class="vid-sub">7,000× Finer Than Vision Noise · 125 Hz Triple-Harmonic RLS Laser Servo</div>
+            <div class="vid-stat" style="color:#00F5D4">Tier-11 FAT 1.000 probe & UR5e · 4.5 nm err · 0.58 N peak · 0 breaks</div>
+          </div>
+        </div>
+        <div class="vid-card" style="--vcol:#34D399" onclick="openLightbox('assets/videos/era9_tidybot_mobile_handover.webm', 'Stanford TidyBot · Mobile-Base Station Handover', 'Holonomic 38 cm Cross-Bench Transit & Closed-Loop Incremental Compliant Dock · Tier-11 FAT 1.000 TidyBot & UR5e · 100% seated · 1.53 N · 0 crushes', true)">
+          <div class="vid-frame">
+            <video autoplay loop muted playsinline preload="metadata" src="assets/videos/era9_tidybot_mobile_handover.webm"></video>
+            <div class="vid-badge" style="border-color:#34D399;color:#34D399">REAL MUJOCO 4.0.1</div>
+            <div class="vid-zoom">⤢ Expand</div>
+          </div>
+          <div class="vid-meta">
+            <div class="vid-title">Stanford TidyBot · Mobile-Base Station Handover</div>
+            <div class="vid-sub">Holonomic 38 cm Cross-Bench Transit & Closed-Loop Incremental Compliant Dock</div>
+            <div class="vid-stat" style="color:#34D399">Tier-11 FAT 1.000 TidyBot & UR5e · 100% seated · 1.53 N · 0 crushes</div>
+          </div>
+        </div>
+  </section>
+
+  <!-- QUANTITATIVE EVIDENCE STRIP -->
+  <div class="sec-head" id="benchmarks">
+    <h2>Verified Quantitative Progression (v2 → v17-XL)</h2>
+    <span>HELD-OUT DISJOINT TEST SEEDS · STRICTLY ACTOR-LEGAL</span>
+  </div>
+  <section class="charts-section">
+    <div class="chart-card">
+      <h3>A. Monotonic Scrap / Damage Reduction</h3>
+      <div class="csub">Held-out TEST scrap rate (%) as task complexity scaled 15 → 35 families</div>
+      <svg viewBox="0 0 520 230" width="100%" height="230">
+      <defs>
+        <linearGradient id="scrArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34D399" stop-opacity="0.30"/>
+          <stop offset="100%" stop-color="#34D399" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <line x1="46" y1="192.0" x2="500" y2="192.0" stroke="#1E293B" stroke-width="1"/><text x="38" y="195.0" text-anchor="end" fill="#64748B" font-size="9" font-family="DejaVu Sans Mono, monospace">0%</text><line x1="46" y1="155.4" x2="500" y2="155.4" stroke="#1E293B" stroke-width="1"/><text x="38" y="158.4" text-anchor="end" fill="#64748B" font-size="9" font-family="DejaVu Sans Mono, monospace">15%</text><line x1="46" y1="118.8" x2="500" y2="118.8" stroke="#1E293B" stroke-width="1"/><text x="38" y="121.8" text-anchor="end" fill="#64748B" font-size="9" font-family="DejaVu Sans Mono, monospace">30%</text><line x1="46" y1="82.1" x2="500" y2="82.1" stroke="#1E293B" stroke-width="1"/><text x="38" y="85.1" text-anchor="end" fill="#64748B" font-size="9" font-family="DejaVu Sans Mono, monospace">45%</text><line x1="46" y1="45.5" x2="500" y2="45.5" stroke="#1E293B" stroke-width="1"/><text x="38" y="48.5" text-anchor="end" fill="#64748B" font-size="9" font-family="DejaVu Sans Mono, monospace">60%</text>
+      <path d="M 46.0,192.0 L 46.0,153.9 L 83.8,165.4 L 121.7,167.6 L 159.5,170.5 L 197.3,172.7 L 235.2,174.7 L 273.0,173.7 L 310.8,175.4 L 348.7,172.5 L 386.5,167.6 L 424.3,169.3 L 462.2,167.8 L 500.0,169.5 L 500.0,192.0 Z" fill="url(#scrArea)"/>
+      <polyline points="46.0,91.4 83.8,108.0 121.7,115.8 159.5,100.5 197.3,83.6 235.2,69.9 273.0,69.9 310.8,59.0 348.7,49.7 386.5,39.4 424.3,33.1 462.2,33.1 500.0,27.5" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <polyline points="46.0,146.1 83.8,157.6 121.7,161.5 159.5,162.7 197.3,164.9 235.2,167.6 273.0,167.6 310.8,169.8 348.7,166.6 386.5,164.4 424.3,164.4 462.2,164.4 500.0,166.1" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="2 2"/>
+      <polyline points="46.0,153.9 83.8,165.4 121.7,167.6 159.5,170.5 197.3,172.7 235.2,174.7 273.0,173.7 310.8,175.4 348.7,172.5 386.5,167.6 424.3,169.3 462.2,167.8 500.0,169.5" fill="none" stroke="#34D399" stroke-width="2.6"/>
+      <circle cx="46.0" cy="153.9" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><text x="46.0" y="144.9" text-anchor="middle" fill="#34D399" font-size="8.8" font-weight="700" font-family="DejaVu Sans Mono, monospace">15.6%</text><circle cx="83.8" cy="165.4" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><circle cx="121.7" cy="167.6" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><circle cx="159.5" cy="170.5" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><text x="159.5" y="161.5" text-anchor="middle" fill="#34D399" font-size="8.8" font-weight="700" font-family="DejaVu Sans Mono, monospace">8.8%</text><circle cx="197.3" cy="172.7" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><circle cx="235.2" cy="174.7" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><text x="235.2" y="165.7" text-anchor="middle" fill="#34D399" font-size="8.8" font-weight="700" font-family="DejaVu Sans Mono, monospace">7.1%</text><circle cx="273.0" cy="173.7" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><circle cx="310.8" cy="175.4" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><text x="310.8" y="189.4" text-anchor="middle" fill="#34D399" font-size="8.8" font-weight="700" font-family="DejaVu Sans Mono, monospace">6.8%</text><circle cx="348.7" cy="172.5" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><circle cx="386.5" cy="167.6" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><circle cx="424.3" cy="169.3" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><circle cx="462.2" cy="167.8" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><circle cx="500.0" cy="169.5" r="3.6" fill="#060913" stroke="#34D399" stroke-width="2"/><text x="500.0" y="160.5" text-anchor="middle" fill="#34D399" font-size="8.8" font-weight="700" font-family="DejaVu Sans Mono, monospace">9.2%</text>
+      <text x="46.0" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v2</text><text x="83.8" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v3</text><text x="121.7" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v5</text><text x="159.5" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v6</text><text x="197.3" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v7</text><text x="235.2" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v8</text><text x="273.0" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v9</text><text x="310.8" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v10</text><text x="348.7" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v11*</text><text x="386.5" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v14*</text><text x="424.3" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v15</text><text x="462.2" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v16</text><text x="500.0" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.8" font-family="DejaVu Sans Mono, monospace">v17-XL</text>
+      <g font-family="DejaVu Sans Mono, monospace" font-size="8.5">
+        <line x1="56" y1="11" x2="72" y2="11" stroke="#FB7185" stroke-width="2" stroke-dasharray="4 2"/><text x="77" y="14" fill="#FB7185">Scripted</text>
+        <line x1="145" y1="11" x2="161" y2="11" stroke="#F59E0B" stroke-width="2" stroke-dasharray="2 2"/><text x="166" y="14" fill="#F59E0B">Adaptive</text>
+        <line x1="234" y1="11" x2="250" y2="11" stroke="#34D399" stroke-width="2.5"/><text x="255" y="14" fill="#34D399">PhysMemV2 (Typed)</text>
+      </g>
+    </svg>
+    </div>
+    <div class="chart-card">
+      <h3>B. Closed-Loop Precision Frontier (Log µm Scale)</h3>
+      <div class="csub">125 Hz Heterodyne RLS + micro-loadcell servoing breaks 7,000× below vision noise (50 nm)</div>
+      <svg viewBox="0 0 520 230" width="100%" height="230">
+      <line x1="50" y1="174.6" x2="504" y2="174.6" stroke="#1E293B" stroke-width="1"/><text x="43" y="177.6" text-anchor="end" fill="#64748B" font-size="8.2" font-family="DejaVu Sans Mono, monospace">50nm</text><line x1="50" y1="164.6" x2="504" y2="164.6" stroke="#1E293B" stroke-width="1"/><text x="43" y="167.6" text-anchor="end" fill="#64748B" font-size="8.2" font-family="DejaVu Sans Mono, monospace">100nm</text><line x1="50" y1="131.4" x2="504" y2="131.4" stroke="#1E293B" stroke-width="1"/><text x="43" y="134.4" text-anchor="end" fill="#64748B" font-size="8.2" font-family="DejaVu Sans Mono, monospace">1µm</text><line x1="50" y1="98.2" x2="504" y2="98.2" stroke="#1E293B" stroke-width="1"/><text x="43" y="101.2" text-anchor="end" fill="#64748B" font-size="8.2" font-family="DejaVu Sans Mono, monospace">10µm</text><line x1="50" y1="65.0" x2="504" y2="65.0" stroke="#1E293B" stroke-width="1"/><text x="43" y="68.0" text-anchor="end" fill="#64748B" font-size="8.2" font-family="DejaVu Sans Mono, monospace">100µm</text><line x1="50" y1="31.8" x2="504" y2="31.8" stroke="#1E293B" stroke-width="1"/><text x="43" y="34.8" text-anchor="end" fill="#64748B" font-size="8.2" font-family="DejaVu Sans Mono, monospace">1000µm</text>
+      <rect x="57.7" y="31.8" width="19.6" height="160.2" rx="3" fill="#64748B" fill-opacity="0.90" stroke="#64748B" stroke-width="1.2" /><text x="67.5" y="26.8" text-anchor="middle" fill="#64748B" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">1000µm</text><text x="67.5" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">Std</text><rect x="92.6" y="49.2" width="19.6" height="142.8" rx="3" fill="#38BDF8" fill-opacity="0.90" stroke="#38BDF8" stroke-width="1.2" /><text x="102.4" y="44.2" text-anchor="middle" fill="#38BDF8" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">300µm</text><text x="102.4" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">Fine</text><rect x="127.5" y="65.0" width="19.6" height="127.0" rx="3" fill="#38BDF8" fill-opacity="0.90" stroke="#38BDF8" stroke-width="1.2" /><text x="137.3" y="60.0" text-anchor="middle" fill="#38BDF8" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">100µm</text><text x="137.3" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T2</text><rect x="162.5" y="75.0" width="19.6" height="117.0" rx="3" fill="#22D3EE" fill-opacity="0.90" stroke="#22D3EE" stroke-width="1.2" /><text x="172.2" y="70.0" text-anchor="middle" fill="#22D3EE" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">50µm</text><text x="172.2" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T3</text><rect x="197.4" y="85.0" width="19.6" height="107.0" rx="3" fill="#A78BFA" fill-opacity="0.90" stroke="#A78BFA" stroke-width="1.2" /><text x="207.2" y="80.0" text-anchor="middle" fill="#A78BFA" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">25µm</text><text x="207.2" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T4</text><rect x="232.3" y="98.2" width="19.6" height="93.8" rx="3" fill="#34D399" fill-opacity="0.90" stroke="#34D399" stroke-width="1.2" /><text x="242.1" y="93.2" text-anchor="middle" fill="#34D399" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">10µm</text><text x="242.1" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T5</text><rect x="267.2" y="108.2" width="19.6" height="83.8" rx="3" fill="#10B981" fill-opacity="0.90" stroke="#10B981" stroke-width="1.2" /><text x="277.0" y="103.2" text-anchor="middle" fill="#10B981" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">5µm</text><text x="277.0" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T6</text><rect x="302.1" y="121.5" width="19.6" height="70.5" rx="3" fill="#06D6A0" fill-opacity="0.90" stroke="#06D6A0" stroke-width="1.2" /><text x="311.9" y="116.5" text-anchor="middle" fill="#06D6A0" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">2µm</text><text x="311.9" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T7</text><rect x="337.1" y="134.7" width="19.6" height="57.3" rx="3" fill="#00F5D4" fill-opacity="0.90" stroke="#00F5D4" stroke-width="1.2" /><text x="346.8" y="129.7" text-anchor="middle" fill="#00F5D4" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">800nm</text><text x="346.8" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T8</text><rect x="372.0" y="151.4" width="19.6" height="40.6" rx="3" fill="#38BDF8" fill-opacity="0.90" stroke="#38BDF8" stroke-width="1.2" /><text x="381.8" y="146.4" text-anchor="middle" fill="#38BDF8" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">250nm</text><text x="381.8" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T9</text><rect x="406.9" y="164.6" width="19.6" height="27.4" rx="3" fill="#22D3EE" fill-opacity="0.90" stroke="#22D3EE" stroke-width="1.2" /><text x="416.7" y="159.6" text-anchor="middle" fill="#22D3EE" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">100nm</text><text x="416.7" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T10</text><rect x="441.8" y="174.6" width="19.6" height="17.4" rx="3" fill="#00F5D4" fill-opacity="0.90" stroke="#00F5D4" stroke-width="1.2" /><text x="451.6" y="169.6" text-anchor="middle" fill="#00F5D4" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace">50nm</text><text x="451.6" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T11</text><rect x="476.8" y="184.6" width="19.6" height="7.4" rx="3" fill="#F59E0B" fill-opacity="0.52" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4 2"/><text x="486.5" y="179.6" text-anchor="middle" fill="#F59E0B" font-size="8.1" font-weight="700" font-family="DejaVu Sans Mono, monospace"><25nm</text><text x="486.5" y="216" text-anchor="middle" fill="#94A3B8" font-size="8.3" font-family="DejaVu Sans Mono, monospace">T12+</text>
+      <line x1="50" y1="47.0" x2="504" y2="47.0" stroke="#FB7185" stroke-width="1.4" stroke-dasharray="5 3"/><rect x="248.0" y="30.0" width="256" height="14" rx="3" fill="#060913" fill-opacity="0.90"/><text x="500" y="41.0" text-anchor="end" fill="#FB7185" font-size="8.2" font-weight="700" font-family="DejaVu Sans Mono, monospace">Overhead Vision Noise (350 µm · 7,000× T11)</text>
+    </svg>
+    </div>
+    <div class="chart-card">
+      <h3>C. Closed-Loop Held-Out TEST 3-Way Ablation</h3>
+      <div class="csub">Identical TEST seeds: Typed + BeliefRefiner beats Generic &amp; NoMem every generation</div>
+      <svg viewBox="0 0 520 230" width="100%" height="230">
+      <line x1="44" y1="166.8" x2="506" y2="166.8" stroke="#1E293B" stroke-width="1"/><text x="37" y="169.8" text-anchor="end" fill="#64748B" font-size="8.4" font-family="DejaVu Sans Mono, monospace">0.60</text><line x1="44" y1="116.5" x2="506" y2="116.5" stroke="#1E293B" stroke-width="1"/><text x="37" y="119.5" text-anchor="end" fill="#64748B" font-size="8.4" font-family="DejaVu Sans Mono, monospace">0.70</text><line x1="44" y1="66.2" x2="506" y2="66.2" stroke="#1E293B" stroke-width="1"/><text x="37" y="69.2" text-anchor="end" fill="#64748B" font-size="8.4" font-family="DejaVu Sans Mono, monospace">0.80</text><line x1="44" y1="41.1" x2="506" y2="41.1" stroke="#1E293B" stroke-width="1"/><text x="37" y="44.1" text-anchor="end" fill="#64748B" font-size="8.4" font-family="DejaVu Sans Mono, monospace">0.85</text>
+      <rect x="50.5" y="65.2" width="13.3" height="126.8" rx="2.5" fill="#38BDF8" fill-opacity="0.90"/><text x="57.1" y="61.2" text-anchor="middle" fill="#38BDF8" font-size="8.2" font-weight="700" font-family="DejaVu Sans Mono, monospace">0.802</text><rect x="66.2" y="93.9" width="13.3" height="98.1" rx="2.5" fill="#A78BFA" fill-opacity="0.90"/><rect x="82.0" y="99.4" width="13.3" height="92.6" rx="2.5" fill="#64748B" fill-opacity="0.90"/><text x="72.9" y="206" text-anchor="middle" fill="#34D399" font-size="7.8" font-family="DejaVu Sans Mono, monospace">+0.057 Gen</text><text x="72.9" y="219" text-anchor="middle" fill="#94A3B8" font-size="8.1" font-family="DejaVu Sans Mono, monospace">v4 (6c)</text><rect x="108.2" y="60.2" width="13.3" height="131.8" rx="2.5" fill="#38BDF8" fill-opacity="0.90"/><text x="114.8" y="56.2" text-anchor="middle" fill="#38BDF8" font-size="8.2" font-weight="700" font-family="DejaVu Sans Mono, monospace">0.812</text><rect x="124.0" y="61.7" width="13.3" height="130.3" rx="2.5" fill="#A78BFA" fill-opacity="0.90"/><rect x="139.8" y="70.8" width="13.3" height="121.2" rx="2.5" fill="#64748B" fill-opacity="0.90"/><text x="130.6" y="206" text-anchor="middle" fill="#34D399" font-size="7.8" font-family="DejaVu Sans Mono, monospace">+0.003 Gen</text><text x="130.6" y="219" text-anchor="middle" fill="#94A3B8" font-size="8.1" font-family="DejaVu Sans Mono, monospace">v7 (10c)</text><rect x="166.0" y="102.0" width="13.3" height="90.0" rx="2.5" fill="#38BDF8" fill-opacity="0.90"/><text x="172.6" y="98.0" text-anchor="middle" fill="#38BDF8" font-size="8.2" font-weight="700" font-family="DejaVu Sans Mono, monospace">0.729</text><rect x="181.7" y="119.1" width="13.3" height="72.9" rx="2.5" fill="#A78BFA" fill-opacity="0.90"/><rect x="197.5" y="106.0" width="13.3" height="86.0" rx="2.5" fill="#64748B" fill-opacity="0.90"/><text x="188.4" y="206" text-anchor="middle" fill="#34D399" font-size="7.8" font-family="DejaVu Sans Mono, monospace">+0.034 Gen</text><text x="188.4" y="219" text-anchor="middle" fill="#94A3B8" font-size="8.1" font-family="DejaVu Sans Mono, monospace">v9 (12c)</text><rect x="223.7" y="92.4" width="13.3" height="99.6" rx="2.5" fill="#38BDF8" fill-opacity="0.90"/><text x="230.3" y="88.4" text-anchor="middle" fill="#38BDF8" font-size="8.2" font-weight="700" font-family="DejaVu Sans Mono, monospace">0.748</text><rect x="239.5" y="115.0" width="13.3" height="77.0" rx="2.5" fill="#A78BFA" fill-opacity="0.90"/><rect x="255.3" y="100.4" width="13.3" height="91.6" rx="2.5" fill="#64748B" fill-opacity="0.90"/><text x="246.1" y="206" text-anchor="middle" fill="#34D399" font-size="7.8" font-family="DejaVu Sans Mono, monospace">+0.045 Gen</text><text x="246.1" y="219" text-anchor="middle" fill="#94A3B8" font-size="8.1" font-family="DejaVu Sans Mono, monospace">v10 (14c)</text><rect x="281.5" y="90.4" width="13.3" height="101.6" rx="2.5" fill="#38BDF8" fill-opacity="0.90"/><text x="288.1" y="86.4" text-anchor="middle" fill="#38BDF8" font-size="8.2" font-weight="700" font-family="DejaVu Sans Mono, monospace">0.752</text><rect x="297.2" y="102.0" width="13.3" height="90.0" rx="2.5" fill="#A78BFA" fill-opacity="0.90"/><rect x="313.0" y="108.0" width="13.3" height="84.0" rx="2.5" fill="#64748B" fill-opacity="0.90"/><text x="303.9" y="206" text-anchor="middle" fill="#34D399" font-size="7.8" font-family="DejaVu Sans Mono, monospace">+0.023 Gen</text><text x="303.9" y="219" text-anchor="middle" fill="#94A3B8" font-size="8.1" font-family="DejaVu Sans Mono, monospace">v11* (16c)</text><rect x="339.2" y="63.7" width="13.3" height="128.3" rx="2.5" fill="#38BDF8" fill-opacity="0.90"/><text x="345.8" y="59.7" text-anchor="middle" fill="#38BDF8" font-size="8.2" font-weight="700" font-family="DejaVu Sans Mono, monospace">0.805</text><rect x="355.0" y="80.3" width="13.3" height="111.7" rx="2.5" fill="#A78BFA" fill-opacity="0.90"/><rect x="370.8" y="80.3" width="13.3" height="111.7" rx="2.5" fill="#64748B" fill-opacity="0.90"/><text x="361.6" y="206" text-anchor="middle" fill="#34D399" font-size="7.8" font-family="DejaVu Sans Mono, monospace">+0.033 Gen</text><text x="361.6" y="219" text-anchor="middle" fill="#94A3B8" font-size="8.1" font-family="DejaVu Sans Mono, monospace">v14* (20c)</text><rect x="397.0" y="70.8" width="13.3" height="121.2" rx="2.5" fill="#38BDF8" fill-opacity="0.90"/><text x="403.6" y="66.8" text-anchor="middle" fill="#38BDF8" font-size="8.2" font-weight="700" font-family="DejaVu Sans Mono, monospace">0.791</text><rect x="412.7" y="84.4" width="13.3" height="107.6" rx="2.5" fill="#A78BFA" fill-opacity="0.90"/><rect x="428.5" y="98.4" width="13.3" height="93.6" rx="2.5" fill="#64748B" fill-opacity="0.90"/><text x="419.4" y="206" text-anchor="middle" fill="#34D399" font-size="7.8" font-family="DejaVu Sans Mono, monospace">+0.027 Gen</text><text x="419.4" y="219" text-anchor="middle" fill="#94A3B8" font-size="8.1" font-family="DejaVu Sans Mono, monospace">v16 (22c)</text><rect x="454.7" y="74.8" width="13.3" height="117.2" rx="2.5" fill="#38BDF8" fill-opacity="0.90"/><text x="461.3" y="70.8" text-anchor="middle" fill="#38BDF8" font-size="8.2" font-weight="700" font-family="DejaVu Sans Mono, monospace">0.783</text><rect x="470.5" y="87.9" width="13.3" height="104.1" rx="2.5" fill="#A78BFA" fill-opacity="0.90"/><rect x="486.3" y="87.9" width="13.3" height="104.1" rx="2.5" fill="#64748B" fill-opacity="0.90"/><text x="477.1" y="206" text-anchor="middle" fill="#34D399" font-size="7.8" font-family="DejaVu Sans Mono, monospace">+0.026 Gen</text><text x="477.1" y="219" text-anchor="middle" fill="#94A3B8" font-size="8.1" font-family="DejaVu Sans Mono, monospace">v17-XL (24c)</text>
+      <g font-family="DejaVu Sans Mono, monospace" font-size="8.5">
+        <rect x="50" y="6" width="10" height="8" rx="1.5" fill="#38BDF8"/><text x="64" y="13" fill="#38BDF8">Typed + BeliefRefiner</text>
+        <rect x="206" y="6" width="10" height="8" rx="1.5" fill="#A78BFA"/><text x="220" y="13" fill="#A78BFA">Generic Memory</text>
+        <rect x="326" y="6" width="10" height="8" rx="1.5" fill="#64748B"/><text x="340" y="13" fill="#94A3B8">NoMem</text>
+      </g>
+    </svg>
+    </div>
+  </section>
+
+  <!-- SCALING LAW & HORIZON C VISUOMOTOR HIGHLIGHTS -->
+  <section class="abstract-grid" style="margin-top:-12px;margin-bottom:28px;">
+    <div class="panel">
+      <h2>2-Node GB10 Capacity Scaling Law (11.69M → 28.13M XL)</h2>
+      <p>Apples-to-apples unified-physics qualification on the exact same 35-family dataset (<code>fullstack_v17</code>, 46 TEST cells / 368 paired jobs, 24 ablation cells / 192 jobs): scaling <code>PhysMemV2</code> from <code>d=320, K=3</code> (<code>11.69M</code>) to <code>d=512, K=4</code> (<code>28.13M XL</code>) lifts 46-cell TEST score <strong>0.669 → 0.684 (+0.015, 3.29× scripted)</strong>, lowers scrap <strong>10.1% → 9.2% (−1.4% safer than adaptive 10.6%)</strong>, and flips the 24-cell closed-loop Typed-vs-Generic margin by <strong>+0.031</strong> (<code>0.783</code> Typed vs <code>0.757</code> Generic &amp; <code>0.757</code> NoMem, <strong>+0.026</strong> lead; <code>0</code> fallbacks across <code>1,037</code> neural calls).</p>
+    </div>
+    <div class="panel">
+      <h2>Horizon C: PhysMem-ACT (10 Hz Raw-Pixel RGB + Tactile S1)</h2>
+      <p>End-to-end <code>64×64</code> wrist-RGB + 6-axis wrench + fingertip tactile Action Chunking Transformer with zero-drift hemisphere-aligned quaternion ensembling and FiLM + Transformer conditioning on <code>PhysMemV2</code>'s actor-legal 26-dim posterior (zero privileged labels). Achieves real binary <code>env.solved()</code> completions beating <code>Blind-ACT</code> on BOTH rigid CNC <code>fixture_place</code> (<strong>0.042 vs 0.000</strong> at <code>2 mm / 3°</code>, <strong>−57.0%</strong> grip-force MAE <code>11.29→4.85 N</code>, <strong>−50%</strong> damage <code>0.333→0.167</code>, <strong>+38.9 N / +16.2 N</strong> frozen-RGB counterfactuals) AND 3D deformable <code>pouch_transfer</code> (<strong>0.083 vs 0.042</strong>, <strong>0.000</strong> damage, <strong>−21.6%</strong> force MAE, <code>Mass↔F r = +0.373</code> vs <code>−0.236</code>).</p>
+    </div>
+  </section>
+
+  <!-- BIBTEX -->
+  <section class="bibtex-box" id="bibtex">
+    <div class="bib-head">
+      <h2>BibTeX Citation</h2>
+      <button class="copy-btn" onclick="copyBib()" id="copyBtn">Copy BibTeX</button>
+    </div>
+<pre class="bib" id="bibText">@software{valdez_dynagraph_physmem_v2_2026,
+  title     = {Dynagraph (PhysMemV2): Typed Physical Memory with Recurrent Belief Refinement for Full-Stack Robotic Manipulation},
+  author    = {Valdez, Jacob},
+  year      = {2026},
+  url       = {https://github.com/JacobFV/dynagraph},
+  note      = {Author homepage: https://jvboid.dev — Open-source MuJoCo 4.0.1 simulation and HIL workcell qualification stack (35 task families, 100 nm quantum-cavity RLS servoing, Unitree G1 + dual Dex3-1 dexterity, 28.1M PhysMemV2-XL &amp; PhysMem-ACT visuomotor S1, 14 safety/adversarial gates)}
+}</pre>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <strong>HONEST SCIENTIFIC SCOPE:</strong> All benchmark scores, 100 nm–100 µm closed-loop tolerances, 500 Hz thermal/fluid ODEs, soft-tissue mechanics, real MuJoCo videos, and 14 safety/adversarial gates are verified in <strong>MuJoCo 4.0.1 simulation &amp; mock HIL</strong>. No physical robot, semiconductor fab, IPC-A-610 rework, ISO/TS 15066 hardware, or clinical validation is claimed.
+    </div>
+    <div style="text-align:right">
+      <strong>AUTHOR:</strong> <a href="https://jvboid.dev" target="_blank" rel="noopener">Jacob Valdez (jvboid.dev)</a> · <strong>REPO:</strong> <a href="https://github.com/JacobFV/dynagraph" target="_blank" rel="noopener">github.com/JacobFV/dynagraph</a><br/>
+      <strong>DOCS:</strong> <a href="https://github.com/JacobFV/dynagraph/blob/main/docs/RESEARCH_LOG.md" target="_blank">Research Log</a> · <a href="https://github.com/JacobFV/dynagraph/blob/main/docs/FACTORY_READINESS.md" target="_blank">Factory Readiness</a> · <a href="https://github.com/JacobFV/dynagraph/blob/main/docs/FRONTIER_2027_BENCHMARKS.md" target="_blank">2027 Benchmarks</a>
+    </div>
+  </footer>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-card">
+    <div class="lb-bar">
+      <div class="lb-title" id="lbTitle">Rollout</div>
+      <button class="lb-close" onclick="closeLightbox()">✕ Close</button>
+    </div>
+    <div class="lb-body" id="lbBody"></div>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+function openLightbox(src, title, cap, isVideo) {
+  document.getElementById('lbTitle').textContent = title;
+  document.getElementById('lbCap').textContent = cap;
+  const body = document.getElementById('lbBody');
+  body.innerHTML = isVideo
+    ? `<video src="${src}" autoplay loop controls playsinline></video>`
+    : `<img src="${src}" alt="${title}"/>`;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lbBody').innerHTML = '';
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+function copyBib() {
+  const txt = document.getElementById('bibText').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy BibTeX', 1800);
+  });
+}
+
+function layoutDagHighway() {
+  const canvas = document.getElementById('dagCanvas');
+  const svg = document.getElementById('dagSvg');
+  if (!canvas || !svg || window.innerWidth <= 1280) return;
+
+  const cRect = canvas.getBoundingClientRect();
+  const W = cRect.width, H = cRect.height;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  function portPos(id, which) {
+    const el = document.getElementById('node-' + id);
+    if (!el) return null;
+    const p = el.querySelector(which === 'in' ? '.port-in' : '.port-out') || el;
+    const r = p.getBoundingClientRect();
+    return { x: (r.left - cRect.left) + r.width / 2, y: (r.top - cRect.top) + r.height / 2 };
+  }
+
+  // Decoupled highway edges: primary track rails + selective architectural splits & merges!
+  const edges = [
+    // Primary decoupled lane rails (4 independent parallel highways)
+    { from: 'a1', to: 'a2', col: '#38BDF8', w: 3.4, kind: 'lane', pulse: true, pcol: '#E0F2FE' },
+    { from: 'a2', to: 'a3', col: '#38BDF8', w: 3.4, kind: 'lane', pulse: true, pcol: '#BAE6FD' },
+    { from: 'b1', to: 'b2', col: '#22D3EE', w: 3.4, kind: 'lane', pulse: true, pcol: '#CFFAFE' },
+    { from: 'b2', to: 'b3', col: '#22D3EE', w: 3.4, kind: 'lane', pulse: true, pcol: '#A5F3FC' },
+    { from: 'c1', to: 'c2', col: '#A78BFA', w: 3.4, kind: 'lane', pulse: true, pcol: '#EDE9FE' },
+    { from: 'c2', to: 'c3', col: '#A78BFA', w: 3.4, kind: 'lane', pulse: true, pcol: '#DDD6FE' },
+    { from: 'd1', to: 'd2', col: '#34D399', w: 3.4, kind: 'lane', pulse: true, pcol: '#D1FAE5' },
+    { from: 'd2', to: 'd3', col: '#34D399', w: 3.4, kind: 'lane', pulse: true, pcol: '#A7F3D0' },
+
+    // Selective cross-lane SPLITS & MERGES (genuine architectural dataflows — never forced into 1 node!)
+    { from: 'a1', to: 'b1', col: '#38BDF8', w: 2.0, kind: 'cross', bend: 0.45 },  // WorldBelief -> Multi-arm stack
+    { from: 'a1', to: 'd2', col: '#38BDF8', w: 1.9, kind: 'cross', bend: 0.50 },  // Typed slots -> S1 Regulator
+    { from: 'a2', to: 'b2', col: '#22D3EE', w: 2.2, kind: 'cross', bend: 0.45 },  // BeliefRefiner -> G1 Dex3-1
+    { from: 'd2', to: 'b2', col: '#34D399', w: 2.1, kind: 'cross', bend: 0.55 },  // S1 Tactile Bounds -> G1 150ms Async
+    { from: 'd2', to: 'c2', col: '#34D399', w: 2.1, kind: 'cross', bend: 0.45 },  // S1 Force Envelope -> 25/10um stages
+    { from: 'c1', to: 'b3', col: '#A78BFA', w: 2.2, kind: 'cross', bend: 0.48 },  // 500Hz Thermal ODE -> G1 Bimanual Rework
+    { from: 'd3', to: 'a3', col: '#34D399', w: 2.1, kind: 'cross', bend: 0.52 },  // Epistemic VOI -> Pareto-Safe MPC
+    { from: 'a2', to: 'c3', col: '#38BDF8', w: 1.9, kind: 'cross', bend: 0.45 },  // Refined Latents -> 2um & Non-Newtonian
+
+    // Independent dashed FUTURE HORIZON off-ramps (passing cleanly across Present Interchange into 4 decoupled futures!)
+    { from: 'a3', to: 'a4', col: '#F59E0B', w: 3.0, kind: 'future' },
+    { from: 'b3', to: 'b4', col: '#22D3EE', w: 3.0, kind: 'future' },
+    { from: 'c3', to: 'c4', col: '#A78BFA', w: 3.0, kind: 'future' },
+    { from: 'd3', to: 'd4', col: '#34D399', w: 3.0, kind: 'future' },
+    // Selective future cross-pollinations (Tree MPC -> Fleet; Visuomotor S1 -> Fleet & Sim-to-Real)
+    { from: 'a3', to: 'b4', col: '#F59E0B', w: 1.8, kind: 'future-cross' },
+    { from: 'c3', to: 'b4', col: '#A78BFA', w: 1.8, kind: 'future-cross' },
+    { from: 'a3', to: 'c4', col: '#38BDF8', w: 1.8, kind: 'future-cross' },
+    { from: 'c3', to: 'd4', col: '#34D399', w: 1.8, kind: 'future-cross' },
+  ];
+
+  let out = `
+    <defs>
+      <filter id="dagGlow" x="-25%" y="-10%" width="150%" height="120%">
+        <feGaussianBlur stdDeviation="2.8" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>`;
+
+  // Entry lead-in curves into Row 1 tracks
+  for (const [id, col] of [['a1','#38BDF8'], ['b1','#22D3EE'], ['c1','#A78BFA'], ['d1','#34D399']]) {
+    const p = portPos(id, 'in');
+    if (p) {
+      out += `<path d="M ${p.x.toFixed(1)},0 C ${p.x.toFixed(1)},${(p.y*0.45).toFixed(1)} ${p.x.toFixed(1)},${(p.y*0.65).toFixed(1)} ${p.x.toFixed(1)},${p.y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="2.6" stroke-opacity="0.55"/>`;
+    }
+  }
+
+  for (const e of edges) {
+    const p1 = portPos(e.from, 'out');
+    const p2 = portPos(e.to, 'in');
+    if (!p1 || !p2) continue;
+    const dx = p2.x - p1.x, dy = p2.y - p1.y;
+    let d;
+    if (e.kind === 'lane' || e.kind === 'future') {
+      // Gentle S-curve sweep along its own highway lane (subtle lateral wave for organic highway feel)
+      const sway = (e.from.startsWith('a') || e.from.startsWith('c')) ? -18 : 18;
+      d = `M ${p1.x.toFixed(1)},${p1.y.toFixed(1)} C ${(p1.x + sway).toFixed(1)},${(p1.y + dy*0.35).toFixed(1)} ${(p2.x - sway).toFixed(1)},${(p1.y + dy*0.65).toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+    } else {
+      // Smooth wide highway off-ramp / merge ramp between decoupled tracks!
+      const b = e.bend || 0.5;
+      const midY = p1.y + dy * b;
+      d = `M ${p1.x.toFixed(1)},${p1.y.toFixed(1)} C ${p1.x.toFixed(1)},${midY.toFixed(1)} ${p2.x.toFixed(1)},${midY.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+    }
+    const dash = (e.kind === 'future' || e.kind === 'future-cross') ? 'stroke-dasharray="9 6"' : '';
+    const op = (e.kind === 'cross' || e.kind === 'future-cross') ? '0.44' : '0.86';
+    const glow = (e.kind === 'lane' || e.kind === 'future') ? 'filter="url(#dagGlow)"' : '';
+    out += `<path d="${d}" fill="none" stroke="${e.col}" stroke-width="${e.w}" stroke-opacity="${op}" ${dash} ${glow}/>`;
+    if (e.pulse) {
+      out += `<path class="hw-pulse ${e.from.startsWith('b') || e.from.startsWith('d') ? 'slow' : ''}" d="${d}" fill="none" stroke="${e.pcol}" stroke-width="2.3" stroke-linecap="round"/>`;
+    }
+  }
+
+  svg.innerHTML = out;
+}
+window.addEventListener('DOMContentLoaded', () => { layoutDagHighway(); setTimeout(layoutDagHighway, 300); setTimeout(layoutDagHighway, 900); });
+window.addEventListener('resize', layoutDagHighway);
+</script>
+</body>
+</html>

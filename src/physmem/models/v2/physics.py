@@ -23,12 +23,22 @@ import torch
 from . import spec as S
 
 G = 9.81
-K_PHYS = 23
+K_PHYS = 48
 PHYS_NAMES = ["grip_margin", "payload_margin", "log_grip_force", "lift_height", "push_force_margin",
               "push_goal_err", "push_goal_abs", "log_travel", "breakaway_margin", "open_goal_err", "open_goal_abs",
               "slam_speed", "open_grip_margin", "insert_capture", "insert_search", "jam", "sweep_goal_err",
               "sweep_goal_abs", "sweep_stall_margin", "log_mass",
-              "crush_margin", "dent_margin", "overweight"]
+              "crush_margin", "dent_margin", "overweight",
+              "dex_force_margin", "dex_tweezer_crush_margin", "dex_tweezer_grip_margin",
+              "dex_strip_margin", "dex_drive_margin",
+              "smt_delam_margin", "wafer_bond_margin", "harness_snag_margin", "hrc_sep_margin",
+              "optical_ferrule_margin", "cable_cinch_margin",
+              "mems_nano_margin", "handoff_prism_margin",
+              "sub10um_crystal_margin", "suture_tissue_margin",
+              "sub5um_bump_margin", "rework_peel_margin",
+              "viscous_blowout_margin", "sub2um_cantilever_margin",
+              "sub1um_reticle_margin", "g1_wbc_crush_margin",
+              "sub250nm_afm_margin", "membrane_drape_margin"]
 NK = len(S.SKILLS)
 SK = {n: i for i, n in enumerate(S.SKILLS)}
 GOAL_T = S.ENT_TYPES.index("goal_region")
@@ -147,4 +157,71 @@ def physics_features(z, call_raw, emb, ent, ent_mask):
     phi[:, 21] = torch.where(is_("insert") & H("down_force"), lg(crush) - lg(P("down_force").abs().clamp(min=0.5)),
                              torch.zeros_like(v))
     phi[:, 22] = torch.where(is_("handover"), lg(m * G) - lg(payload * G), torch.zeros_like(v))  # > 0: overweight -> flag
+    # ---- r10: SOTA 2026 multi-fingered dexterous humanoid physics margins (Unitree G1 + dual Dex3-1)
+    dex_f = is_("dex_ffc_insert") | is_("dex_zif_latch") | is_("dex_tissue_retract")
+    f_cmd_dex = torch.where(
+        is_("dex_ffc_insert"),
+        P("axial_limit_n").abs(),
+        torch.where(is_("dex_zif_latch"), P("press_force_n").abs(), P("retract_force_cap_n").abs()),
+    )
+    phi[:, 23] = torch.where(dex_f, lg(crush) - lg(f_cmd_dex.clamp(min=0.5)), torch.zeros_like(v))
+    tw = is_("dex_tweezer_pick_place")
+    phi[:, 24] = torch.where(tw, lg(crush) - lg(P("tactile_cap_n").abs().clamp(min=0.5)), torch.zeros_like(v))
+    tau_tw = (0.075 + 0.62 * P("squeeze_alpha").clamp(0.0, 1.0)).clamp(min=0.02)
+    phi[:, 25] = torch.where(tw, lg(tau_tw) - lg((0.30 * lat["stiffness"]).clamp(min=0.005)), torch.zeros_like(v))
+    drv = is_("dex_driver_drive")
+    t_lim = lat["torque_limit"]
+    t_fl = lat["thread_friction"]
+    t_cmd = torch.where(H("torque_max_nm"), P("torque_max_nm").abs(), P("torque_start_nm").abs()).clamp(min=0.01)
+    phi[:, 26] = torch.where(drv, lg(t_lim) - lg(t_cmd), torch.zeros_like(v))   # > 0: below brass strip torque
+    phi[:, 27] = torch.where(drv, lg(t_cmd) - lg(t_fl), torch.zeros_like(v))    # > 0: above thread frictionloss
+    # ---- r12: Tier-2 2027 100um SMT solder, wafer die bond, micro-harness & ISO/TS 15066 HRC safety margins
+    smt = is_("smt_micro_solder")
+    phi[:, 28] = torch.where(smt, lg(crush) - lg(P("press_force_n").abs().clamp(min=0.2)), torch.zeros_like(v))
+    wfr = is_("wafer_die_bond")
+    phi[:, 29] = torch.where(wfr, lg(crush) - lg(P("bond_force_n").abs().clamp(min=0.2)), torch.zeros_like(v))
+    hrn = is_("micro_harness_mate")
+    phi[:, 30] = torch.where(hrn, lg(crush) - lg(P("snag_limit_n").abs().clamp(min=0.5)), torch.zeros_like(v))
+    hrc = is_("hrc_safe_assemble")
+    phi[:, 31] = torch.where(hrc, (P("yield_dist_m") - 0.18) / 0.08, torch.zeros_like(v))
+    # ---- r13: Tier-3 2027 50um photonic active alignment & bimanual G1 cable-tie cinch margins
+    opt = is_("micro_optical_align")
+    phi[:, 32] = torch.where(opt, lg(crush) - lg(P("press_force_n").abs().clamp(min=0.2)), torch.zeros_like(v))
+    cin = is_("dex_cable_cinch")
+    phi[:, 33] = torch.where(cin, lg(crush) - lg(P("cinch_limit_n").abs().clamp(min=0.5)), torch.zeros_like(v))
+    # ---- r14: Tier-4 2027 25um drift-compensated MEMS & bimanual G1 tactile handoff margins
+    mems = is_("nano_piezo_align")
+    phi[:, 34] = torch.where(mems, lg(crush) - lg(P("press_force_n").abs().clamp(min=0.2)), torch.zeros_like(v))
+    hnd = is_("dex_tactile_handoff")
+    phi[:, 35] = torch.where(hnd, lg(crush) - lg(P("handoff_limit_n").abs().clamp(min=0.5)), torch.zeros_like(v))
+    # ---- r15: Tier-5 2027 10um thermal-shock nanomanipulation & surgical suture tension margins
+    s10 = is_("sub10um_thermal_shock")
+    phi[:, 36] = torch.where(s10, lg(crush) - lg(P("press_force_n").abs().clamp(min=0.2)), torch.zeros_like(v))
+    sut = is_("dex_suture_tension")
+    phi[:, 37] = torch.where(sut, lg(crush) - lg(P("suture_limit_n").abs().clamp(min=0.5)), torch.zeros_like(v))
+    # ---- r16: Tier-6 2027 5um wafer probe-card & bimanual G1 thermal+tweezer PCB rework margins
+    s5 = is_("sub5um_probe_card")
+    phi[:, 38] = torch.where(s5, lg(crush) - lg(P("press_force_n").abs().clamp(min=0.2)), torch.zeros_like(v))
+    rwk = is_("dex_bimanual_rework")
+    phi[:, 39] = torch.where(rwk, lg(crush) - lg(P("extract_limit_n").abs().clamp(min=0.5)), torch.zeros_like(v))
+    # ---- r17: Tier-7 2027 non-Newtonian viscous dispense & 2um piezo flexure margins
+    vis = is_("viscous_dispense")
+    phi[:, 40] = torch.where(vis, lg(crush) - lg(P("dispense_pressure_n").abs().clamp(min=0.2)), torch.zeros_like(v))
+    s2 = is_("sub2um_flexure")
+    phi[:, 41] = torch.where(s2, lg(crush) - lg(P("press_force_n").abs().clamp(min=0.2)), torch.zeros_like(v))
+    # ---- r18: Tier-8 2027 800nm optical lithography & floating-base Unitree G1 WBC loco-manipulation margins
+    s1 = is_("sub1um_litho_align")
+    phi[:, 42] = torch.where(s1, lg(crush) - lg(P("press_force_n").abs().clamp(min=0.2)), torch.zeros_like(v))
+    g1w = is_("g1_wbc_loco_manip")
+    phi[:, 43] = torch.where(g1w, lg(crush) - lg(P("f_cap").abs().clamp(min=1.0)), torch.zeros_like(v))
+    # ---- r19: Tier-9 2027 250nm AFM tip lock & bimanual compliant membrane alignment margins
+    afm = is_("sub250nm_afm_lock")
+    phi[:, 44] = torch.where(afm, lg(crush) - lg(P("press_force_n").abs().clamp(min=0.15)), torch.zeros_like(v))
+    drp = is_("dex_membrane_drape")
+    phi[:, 45] = torch.where(drp, lg(crush) - lg(P("drape_limit_n").abs().clamp(min=0.5)), torch.zeros_like(v))
+    # ---- r20: Tier-10 2027 100nm quantum optical-cavity lock & coordinated dual-arm handover margins
+    qnt = is_("sub100nm_quantum_lock")
+    phi[:, 46] = torch.where(qnt, lg(crush) - lg(P("press_force_n").abs().clamp(min=0.15)), torch.zeros_like(v))
+    dho = is_("dex_dual_handover")
+    phi[:, 47] = torch.where(dho, lg(crush) - lg(P("handover_limit_n").abs().clamp(min=0.5)), torch.zeros_like(v))
     return phi.clamp(-10, 10), base, bmask

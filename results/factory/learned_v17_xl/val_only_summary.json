@@ -1,0 +1,1794 @@
+{
+  "schema": "physmem-v2-model-15",
+  "n_params": 28128051,
+  "trusted_count": 34,
+  "dmg_trusted_count": 24,
+  "trust": {
+    "bimanual_cable_cinch": {
+      "auc": 0.8651,
+      "success_auc": 0.8651,
+      "damage_auc": 0.9152,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "bimanual_membrane_drape": {
+      "auc": 0.8835,
+      "success_auc": 0.8835,
+      "damage_auc": 0.9239,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "bimanual_pcb_rework": {
+      "auc": 0.8707,
+      "success_auc": 0.8707,
+      "damage_auc": 0.8378,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "bin_clearing": {
+      "auc": 0.9239,
+      "success_auc": 0.9239,
+      "damage_auc": 0.5464,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "connector_insert": {
+      "auc": 0.9407,
+      "success_auc": 0.9407,
+      "damage_auc": null,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "deformable_suture_tension": {
+      "auc": 0.8825,
+      "success_auc": 0.8825,
+      "damage_auc": 0.9148,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "door_open": {
+      "auc": 0.6041,
+      "success_auc": 0.6041,
+      "damage_auc": 0.9255,
+      "trusted": false,
+      "damage_trusted": true
+    },
+    "drawer_open": {
+      "auc": 0.761,
+      "success_auc": 0.761,
+      "damage_auc": 0.6733,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "dual_arm_handoff_fault": {
+      "auc": 0.9107,
+      "success_auc": 0.9107,
+      "damage_auc": 0.9053,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "dual_arm_handover_assembly": {
+      "auc": 0.9412,
+      "success_auc": 0.9412,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "fixture_place": {
+      "auc": 0.9515,
+      "success_auc": 0.9515,
+      "damage_auc": 0.3717,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "g1_floating_loco_manip": {
+      "auc": 0.7284,
+      "success_auc": 0.7284,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "handheld_driver_screw": {
+      "auc": 0.8279,
+      "success_auc": 0.8279,
+      "damage_auc": 0.8839,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "handheld_tweezer_smd": {
+      "auc": 0.7731,
+      "success_auc": 0.7731,
+      "damage_auc": 0.7042,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "hrc_shared_assembly": {
+      "auc": 0.8171,
+      "success_auc": 0.8171,
+      "damage_auc": 0.9744,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "kitting_pocket": {
+      "auc": 0.8364,
+      "success_auc": 0.8364,
+      "damage_auc": 0.7595,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "micro_optical_align": {
+      "auc": 0.9936,
+      "success_auc": 0.9936,
+      "damage_auc": 0.9978,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "micro_wire_harness": {
+      "auc": 0.9953,
+      "success_auc": 0.9953,
+      "damage_auc": 0.9894,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "nano_piezo_align": {
+      "auc": 0.9861,
+      "success_auc": 0.9861,
+      "damage_auc": 0.9985,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "pcb_ffc_zif": {
+      "auc": 0.9297,
+      "success_auc": 0.9297,
+      "damage_auc": null,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "peg_insert": {
+      "auc": 0.8468,
+      "success_auc": 0.8468,
+      "damage_auc": 0.7,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "pouch_transfer": {
+      "auc": 0.9444,
+      "success_auc": 0.9444,
+      "damage_auc": 0.6635,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "small_peg_insert": {
+      "auc": 0.9225,
+      "success_auc": 0.9225,
+      "damage_auc": 0.9062,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "smt_micro_solder": {
+      "auc": 0.8844,
+      "success_auc": 0.8844,
+      "damage_auc": 0.977,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "sub100nm_quantum_interfero": {
+      "auc": 1.0,
+      "success_auc": 1.0,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "sub10um_thermal_shock": {
+      "auc": 0.9976,
+      "success_auc": 0.9976,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "sub1um_optical_litho": {
+      "auc": 0.9855,
+      "success_auc": 0.9855,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "sub250nm_atomic_afm": {
+      "auc": 0.9872,
+      "success_auc": 0.9872,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "sub2um_piezo_flexure": {
+      "auc": 1.0,
+      "success_auc": 1.0,
+      "damage_auc": 0.9934,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "sub5um_wafer_probe_card": {
+      "auc": 0.9946,
+      "success_auc": 0.9946,
+      "damage_auc": 0.9935,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "surgical_tissue_suture": {
+      "auc": 0.8077,
+      "success_auc": 0.8077,
+      "damage_auc": 0.5733,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "tight_insert": {
+      "auc": 0.9331,
+      "success_auc": 0.9331,
+      "damage_auc": 0.8696,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "twist_lock": {
+      "auc": 0.8103,
+      "success_auc": 0.8103,
+      "damage_auc": 0.4966,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "viscous_micro_dispense": {
+      "auc": 0.9483,
+      "success_auc": 0.9483,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "wafer_die_bond": {
+      "auc": 0.9856,
+      "success_auc": 0.9856,
+      "damage_auc": 0.9982,
+      "trusted": true,
+      "damage_trusted": true
+    }
+  },
+  "val_typed": {
+    "bimanual_cable_cinch": {
+      "n_rows": 73,
+      "success_rate": 0.274,
+      "damage_rate": 0.247,
+      "success_auc": 0.8651,
+      "damage_auc": 0.9152,
+      "auc": 0.8651,
+      "success_brier": 0.1308,
+      "progress_rmse": 0.1624,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.247,
+        "latent:crush:corr@k0": -0.146,
+        "latent:stiffness:corr@k1": 0.82,
+        "latent:crush:corr@k1": -0.074
+      }
+    },
+    "bimanual_membrane_drape": {
+      "n_rows": 71,
+      "success_rate": 0.197,
+      "damage_rate": 0.225,
+      "success_auc": 0.8835,
+      "damage_auc": 0.9239,
+      "auc": 0.8835,
+      "success_brier": 0.117,
+      "progress_rmse": 0.365,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": -0.097,
+        "latent:crush:corr@k0": 0.231,
+        "latent:stiffness:corr@k1": 0.933,
+        "latent:crush:corr@k1": 0.331
+      }
+    },
+    "bimanual_pcb_rework": {
+      "n_rows": 75,
+      "success_rate": 0.147,
+      "damage_rate": 0.307,
+      "success_auc": 0.8707,
+      "damage_auc": 0.8378,
+      "auc": 0.8707,
+      "success_brier": 0.1189,
+      "progress_rmse": 0.1103,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.004,
+        "latent:damping:corr@k0": 0.017,
+        "latent:crush:corr@k0": 0.098,
+        "latent:stiffness:corr@k1": 0.95,
+        "latent:damping:corr@k1": 0.245,
+        "latent:crush:corr@k1": -0.027
+      }
+    },
+    "bin_clearing": {
+      "n_rows": 283,
+      "success_rate": 0.081,
+      "damage_rate": 0.046,
+      "success_auc": 0.9239,
+      "damage_auc": 0.5464,
+      "auc": 0.9239,
+      "success_brier": 0.0617,
+      "progress_rmse": 0.1788,
+      "latent_corrs": {
+        "latent:mass:corr@k0": 0.42,
+        "latent:friction:corr@k0": -0.055,
+        "latent:grip_friction:corr@k0": 0.097,
+        "latent:stiffness:corr@k0": 0.74,
+        "latent:crush:corr@k0": 0.734,
+        "latent:mass:corr@k1": 0.356,
+        "latent:friction:corr@k1": -0.045,
+        "latent:grip_friction:corr@k1": -0.002,
+        "latent:stiffness:corr@k1": 0.983,
+        "latent:crush:corr@k1": 0.976,
+        "latent:mass:corr@k2": 0.306,
+        "latent:friction:corr@k2": -0.049,
+        "latent:grip_friction:corr@k2": -0.12,
+        "latent:stiffness:corr@k2": 0.993,
+        "latent:crush:corr@k2": 0.99,
+        "latent:mass:corr@k3": 0.289,
+        "latent:friction:corr@k3": -0.076,
+        "latent:grip_friction:corr@k3": -0.151,
+        "latent:stiffness:corr@k3": 0.997,
+        "latent:crush:corr@k3": 0.996
+      }
+    },
+    "connector_insert": {
+      "n_rows": 170,
+      "success_rate": 0.153,
+      "damage_rate": 0.0,
+      "success_auc": 0.9407,
+      "damage_auc": null,
+      "auc": 0.9407,
+      "success_brier": 0.0899,
+      "progress_rmse": 0.2162,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.032,
+        "latent:friction:corr@k0": 0.216,
+        "latent:grip_friction:corr@k0": -0.283,
+        "latent:stiffness:corr@k0": 0.254,
+        "latent:clearance:corr@k0": 0.107,
+        "latent:mass:corr@k1": 0.909,
+        "latent:friction:corr@k1": 0.256,
+        "latent:grip_friction:corr@k1": -0.181,
+        "latent:stiffness:corr@k1": 0.865,
+        "latent:clearance:corr@k1": -0.109,
+        "latent:mass:corr@k2": 0.953,
+        "latent:friction:corr@k2": 0.363,
+        "latent:grip_friction:corr@k2": 0.026,
+        "latent:stiffness:corr@k2": 0.891,
+        "latent:clearance:corr@k2": -0.154,
+        "latent:mass:corr@k3": 0.961,
+        "latent:friction:corr@k3": 0.301,
+        "latent:grip_friction:corr@k3": -0.159,
+        "latent:stiffness:corr@k3": 0.907,
+        "latent:clearance:corr@k3": -0.413
+      }
+    },
+    "deformable_suture_tension": {
+      "n_rows": 75,
+      "success_rate": 0.293,
+      "damage_rate": 0.147,
+      "success_auc": 0.8825,
+      "damage_auc": 0.9148,
+      "auc": 0.8825,
+      "success_brier": 0.134,
+      "progress_rmse": 0.1804,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": -0.047,
+        "latent:crush:corr@k0": 0.227,
+        "latent:stiffness:corr@k1": 0.866,
+        "latent:crush:corr@k1": -0.276
+      }
+    },
+    "door_open": {
+      "n_rows": 144,
+      "success_rate": 0.125,
+      "damage_rate": 0.153,
+      "success_auc": 0.6041,
+      "damage_auc": 0.9255,
+      "auc": 0.6041,
+      "success_brier": 0.117,
+      "progress_rmse": 0.2582,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.082,
+        "latent:grip_friction:corr@k0": 0.088,
+        "latent:damping:corr@k0": 0.057,
+        "latent:breakaway:corr@k0": 0.015,
+        "latent:crush:corr@k0": 0.12,
+        "latent:mass:corr@k1": 0.269,
+        "latent:grip_friction:corr@k1": -0.014,
+        "latent:damping:corr@k1": -0.174,
+        "latent:breakaway:corr@k1": 0.074,
+        "latent:crush:corr@k1": 0.336,
+        "latent:mass:corr@k2": 0.406,
+        "latent:grip_friction:corr@k2": 0.212,
+        "latent:damping:corr@k2": -0.104,
+        "latent:breakaway:corr@k2": 0.049,
+        "latent:crush:corr@k2": 0.228,
+        "latent:mass:corr@k3": 0.321,
+        "latent:grip_friction:corr@k3": 0.38,
+        "latent:damping:corr@k3": -0.129,
+        "latent:breakaway:corr@k3": 0.163,
+        "latent:crush:corr@k3": 0.124
+      }
+    },
+    "drawer_open": {
+      "n_rows": 65,
+      "success_rate": 0.538,
+      "damage_rate": 0.077,
+      "success_auc": 0.761,
+      "damage_auc": 0.6733,
+      "auc": 0.761,
+      "success_brier": 0.245,
+      "progress_rmse": 0.1892,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.163,
+        "latent:grip_friction:corr@k0": -0.427,
+        "latent:damping:corr@k0": -0.075,
+        "latent:breakaway:corr@k0": -0.036,
+        "latent:crush:corr@k0": 0.093,
+        "latent:mass:corr@k1": 0.29,
+        "latent:grip_friction:corr@k1": -0.073,
+        "latent:damping:corr@k1": -0.624,
+        "latent:breakaway:corr@k1": -0.642,
+        "latent:crush:corr@k1": 0.36
+      }
+    },
+    "dual_arm_handoff_fault": {
+      "n_rows": 68,
+      "success_rate": 0.176,
+      "damage_rate": 0.338,
+      "success_auc": 0.9107,
+      "damage_auc": 0.9053,
+      "auc": 0.9107,
+      "success_brier": 0.1227,
+      "progress_rmse": 0.1773,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.038,
+        "latent:crush:corr@k0": 0.141,
+        "latent:stiffness:corr@k1": 0.877,
+        "latent:crush:corr@k1": 0.076
+      }
+    },
+    "dual_arm_handover_assembly": {
+      "n_rows": 20,
+      "success_rate": 0.15,
+      "damage_rate": 0.2,
+      "success_auc": 0.9412,
+      "damage_auc": 1.0,
+      "auc": 0.9412,
+      "success_brier": 0.101,
+      "progress_rmse": 0.2683,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": -0.446,
+        "latent:crush:corr@k0": 0.286
+      }
+    },
+    "fixture_place": {
+      "n_rows": 154,
+      "success_rate": 0.201,
+      "damage_rate": 0.013,
+      "success_auc": 0.9515,
+      "damage_auc": 0.3717,
+      "auc": 0.9515,
+      "success_brier": 0.0892,
+      "progress_rmse": 0.3,
+      "latent_corrs": {
+        "latent:mass:corr@k0": 0.013,
+        "latent:friction:corr@k0": 0.088,
+        "latent:grip_friction:corr@k0": 0.022,
+        "latent:stiffness:corr@k0": 0.483,
+        "latent:crush:corr@k0": 0.651,
+        "latent:mass:corr@k1": 0.688,
+        "latent:friction:corr@k1": 0.15,
+        "latent:grip_friction:corr@k1": 0.276,
+        "latent:stiffness:corr@k1": 0.945,
+        "latent:crush:corr@k1": 0.899,
+        "latent:mass:corr@k2": 0.799,
+        "latent:friction:corr@k2": 0.323,
+        "latent:grip_friction:corr@k2": 0.585,
+        "latent:stiffness:corr@k2": 0.971,
+        "latent:crush:corr@k2": 0.927,
+        "latent:mass:corr@k3": 0.878,
+        "latent:friction:corr@k3": 0.049,
+        "latent:grip_friction:corr@k3": 0.623,
+        "latent:stiffness:corr@k3": 0.976,
+        "latent:crush:corr@k3": 0.962
+      }
+    },
+    "g1_floating_loco_manip": {
+      "n_rows": 30,
+      "success_rate": 0.1,
+      "damage_rate": 0.1,
+      "success_auc": 0.7284,
+      "damage_auc": 1.0,
+      "auc": 0.7284,
+      "success_brier": 0.088,
+      "progress_rmse": 0.3106,
+      "latent_corrs": {
+        "latent:mass:corr@k0": 0.295,
+        "latent:friction:corr@k0": -0.472,
+        "latent:stiffness:corr@k0": -0.032,
+        "latent:crush:corr@k0": -0.034
+      }
+    },
+    "handheld_driver_screw": {
+      "n_rows": 50,
+      "success_rate": 0.44,
+      "damage_rate": 0.16,
+      "success_auc": 0.8279,
+      "damage_auc": 0.8839,
+      "auc": 0.8279,
+      "success_brier": 0.189,
+      "progress_rmse": 0.3948,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": -0.208,
+        "latent:breakaway:corr@k0": -0.124,
+        "latent:torque_limit:corr@k0": 0.194,
+        "latent:thread_friction:corr@k0": 0.092
+      }
+    },
+    "handheld_tweezer_smd": {
+      "n_rows": 73,
+      "success_rate": 0.233,
+      "damage_rate": 0.027,
+      "success_auc": 0.7731,
+      "damage_auc": 0.7042,
+      "auc": 0.7731,
+      "success_brier": 0.157,
+      "progress_rmse": 0.3185,
+      "latent_corrs": {
+        "latent:grip_friction:corr@k0": 0.098,
+        "latent:stiffness:corr@k0": 0.037,
+        "latent:crush:corr@k0": 0.04,
+        "latent:grip_friction:corr@k1": 0.131,
+        "latent:stiffness:corr@k1": -0.157,
+        "latent:crush:corr@k1": 0.079
+      }
+    },
+    "hrc_shared_assembly": {
+      "n_rows": 40,
+      "success_rate": 0.875,
+      "damage_rate": 0.025,
+      "success_auc": 0.8171,
+      "damage_auc": 0.9744,
+      "auc": 0.8171,
+      "success_brier": 0.132,
+      "progress_rmse": 0.1088,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.011
+      }
+    },
+    "kitting_pocket": {
+      "n_rows": 370,
+      "success_rate": 0.032,
+      "damage_rate": 0.014,
+      "success_auc": 0.8364,
+      "damage_auc": 0.7595,
+      "auc": 0.8364,
+      "success_brier": 0.0318,
+      "progress_rmse": 0.2572,
+      "latent_corrs": {
+        "latent:mass:corr@k0": 0.233,
+        "latent:friction:corr@k0": 0.015,
+        "latent:grip_friction:corr@k0": -0.054,
+        "latent:stiffness:corr@k0": 0.867,
+        "latent:clearance:corr@k0": -0.144,
+        "latent:crush:corr@k0": 0.832,
+        "latent:mass:corr@k1": 0.633,
+        "latent:friction:corr@k1": -0.021,
+        "latent:grip_friction:corr@k1": 0.128,
+        "latent:stiffness:corr@k1": 0.942,
+        "latent:clearance:corr@k1": -0.034,
+        "latent:crush:corr@k1": 0.901,
+        "latent:mass:corr@k2": 0.572,
+        "latent:friction:corr@k2": -0.07,
+        "latent:grip_friction:corr@k2": -0.019,
+        "latent:stiffness:corr@k2": 0.933,
+        "latent:clearance:corr@k2": 0.071,
+        "latent:crush:corr@k2": 0.888,
+        "latent:mass:corr@k3": 0.587,
+        "latent:friction:corr@k3": -0.148,
+        "latent:grip_friction:corr@k3": -0.212,
+        "latent:stiffness:corr@k3": 0.954,
+        "latent:clearance:corr@k3": -0.103,
+        "latent:crush:corr@k3": 0.919
+      }
+    },
+    "micro_optical_align": {
+      "n_rows": 72,
+      "success_rate": 0.403,
+      "damage_rate": 0.097,
+      "success_auc": 0.9936,
+      "damage_auc": 0.9978,
+      "auc": 0.9936,
+      "success_brier": 0.0765,
+      "progress_rmse": 0.0448,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.35,
+        "latent:offset_x:corr@k0": -0.129,
+        "latent:offset_y:corr@k0": -0.152,
+        "latent:crush:corr@k0": 0.1,
+        "latent:stiffness:corr@k1": 0.913,
+        "latent:offset_x:corr@k1": 0.009,
+        "latent:offset_y:corr@k1": -0.04,
+        "latent:crush:corr@k1": 0.912
+      }
+    },
+    "micro_wire_harness": {
+      "n_rows": 72,
+      "success_rate": 0.431,
+      "damage_rate": 0.125,
+      "success_auc": 0.9953,
+      "damage_auc": 0.9894,
+      "auc": 0.9953,
+      "success_brier": 0.1066,
+      "progress_rmse": 0.1312,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.48,
+        "latent:offset_y:corr@k0": 0.053,
+        "latent:crush:corr@k0": -0.158,
+        "latent:stiffness:corr@k1": 0.909,
+        "latent:offset_y:corr@k1": -0.009,
+        "latent:crush:corr@k1": 0.124
+      }
+    },
+    "nano_piezo_align": {
+      "n_rows": 69,
+      "success_rate": 0.406,
+      "damage_rate": 0.174,
+      "success_auc": 0.9861,
+      "damage_auc": 0.9985,
+      "auc": 0.9861,
+      "success_brier": 0.0633,
+      "progress_rmse": 0.0826,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.17,
+        "latent:offset_x:corr@k0": -0.061,
+        "latent:offset_y:corr@k0": 0.039,
+        "latent:crush:corr@k0": 0.094,
+        "latent:stiffness:corr@k1": 0.901,
+        "latent:offset_x:corr@k1": 0.175,
+        "latent:offset_y:corr@k1": -0.042,
+        "latent:crush:corr@k1": 0.895
+      }
+    },
+    "pcb_ffc_zif": {
+      "n_rows": 80,
+      "success_rate": 0.425,
+      "damage_rate": 0.0,
+      "success_auc": 0.9297,
+      "damage_auc": null,
+      "auc": 0.9297,
+      "success_brier": 0.1612,
+      "progress_rmse": 0.1577,
+      "latent_corrs": {
+        "latent:grip_friction:corr@k0": -0.211,
+        "latent:stiffness:corr@k0": 0.171,
+        "latent:breakaway:corr@k0": 0.05,
+        "latent:crush:corr@k0": -0.317,
+        "latent:grip_friction:corr@k1": -0.012,
+        "latent:stiffness:corr@k1": 0.335,
+        "latent:breakaway:corr@k1": -0.078,
+        "latent:crush:corr@k1": 0.426
+      }
+    },
+    "peg_insert": {
+      "n_rows": 82,
+      "success_rate": 0.183,
+      "damage_rate": 0.024,
+      "success_auc": 0.8468,
+      "damage_auc": 0.7,
+      "auc": 0.8468,
+      "success_brier": 0.1134,
+      "progress_rmse": 0.213,
+      "latent_corrs": {
+        "latent:mass:corr@k0": 0.011,
+        "latent:friction:corr@k0": -0.089,
+        "latent:grip_friction:corr@k0": 0.02,
+        "latent:stiffness:corr@k0": 0.34,
+        "latent:clearance:corr@k0": 0.03,
+        "latent:crush:corr@k0": -0.067,
+        "latent:mass:corr@k1": 0.939,
+        "latent:friction:corr@k1": -0.128,
+        "latent:grip_friction:corr@k1": -0.166,
+        "latent:stiffness:corr@k1": 0.802,
+        "latent:clearance:corr@k1": -0.043,
+        "latent:crush:corr@k1": -0.258
+      }
+    },
+    "pouch_transfer": {
+      "n_rows": 73,
+      "success_rate": 0.123,
+      "damage_rate": 0.11,
+      "success_auc": 0.9444,
+      "damage_auc": 0.6635,
+      "auc": 0.9444,
+      "success_brier": 0.0605,
+      "progress_rmse": 0.1548,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.39,
+        "latent:friction:corr@k0": -0.189,
+        "latent:stiffness:corr@k0": 0.139,
+        "latent:crush:corr@k0": 0.464,
+        "latent:mass:corr@k1": 0.323,
+        "latent:friction:corr@k1": -0.381,
+        "latent:stiffness:corr@k1": 0.767,
+        "latent:crush:corr@k1": 0.806,
+        "latent:mass:corr@k2": 0.631,
+        "latent:friction:corr@k2": -0.483,
+        "latent:stiffness:corr@k2": 0.895,
+        "latent:crush:corr@k2": 0.951,
+        "latent:mass:corr@k3": 0.508,
+        "latent:friction:corr@k3": -0.626,
+        "latent:stiffness:corr@k3": 0.906,
+        "latent:crush:corr@k3": 0.966
+      }
+    },
+    "small_peg_insert": {
+      "n_rows": 50,
+      "success_rate": 0.2,
+      "damage_rate": 0.04,
+      "success_auc": 0.9225,
+      "damage_auc": 0.9062,
+      "auc": 0.9225,
+      "success_brier": 0.1062,
+      "progress_rmse": 0.3159,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.177,
+        "latent:friction:corr@k0": 0.255,
+        "latent:grip_friction:corr@k0": -0.104,
+        "latent:stiffness:corr@k0": 0.054,
+        "latent:clearance:corr@k0": 0.106,
+        "latent:crush:corr@k0": 0.054,
+        "latent:mass:corr@k1": 0.232,
+        "latent:friction:corr@k1": 0.413,
+        "latent:grip_friction:corr@k1": -0.137,
+        "latent:stiffness:corr@k1": 0.568,
+        "latent:clearance:corr@k1": 0.094,
+        "latent:crush:corr@k1": -0.115
+      }
+    },
+    "smt_micro_solder": {
+      "n_rows": 70,
+      "success_rate": 0.271,
+      "damage_rate": 0.171,
+      "success_auc": 0.8844,
+      "damage_auc": 0.977,
+      "auc": 0.8844,
+      "success_brier": 0.1216,
+      "progress_rmse": 0.1689,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.054,
+        "latent:offset_x:corr@k0": 0.097,
+        "latent:offset_y:corr@k0": -0.015,
+        "latent:damping:corr@k0": 0.201,
+        "latent:crush:corr@k0": 0.051,
+        "latent:stiffness:corr@k1": 0.385,
+        "latent:offset_x:corr@k1": 0.394,
+        "latent:offset_y:corr@k1": -0.041,
+        "latent:damping:corr@k1": 0.058,
+        "latent:crush:corr@k1": 0.314
+      }
+    },
+    "sub100nm_quantum_interfero": {
+      "n_rows": 21,
+      "success_rate": 0.381,
+      "damage_rate": 0.19,
+      "success_auc": 1.0,
+      "damage_auc": 1.0,
+      "auc": 1.0,
+      "success_brier": 0.0564,
+      "progress_rmse": 0.1664,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": -0.076,
+        "latent:offset_x:corr@k0": 0.158,
+        "latent:offset_y:corr@k0": 0.078,
+        "latent:crush:corr@k0": -0.084
+      }
+    },
+    "sub10um_thermal_shock": {
+      "n_rows": 73,
+      "success_rate": 0.384,
+      "damage_rate": 0.123,
+      "success_auc": 0.9976,
+      "damage_auc": 1.0,
+      "auc": 0.9976,
+      "success_brier": 0.0785,
+      "progress_rmse": 0.1327,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.078,
+        "latent:offset_x:corr@k0": 0.109,
+        "latent:offset_y:corr@k0": 0.263,
+        "latent:crush:corr@k0": 0.102,
+        "latent:stiffness:corr@k1": 0.856,
+        "latent:offset_x:corr@k1": -0.199,
+        "latent:offset_y:corr@k1": 0.24,
+        "latent:crush:corr@k1": 0.868
+      }
+    },
+    "sub1um_optical_litho": {
+      "n_rows": 73,
+      "success_rate": 0.37,
+      "damage_rate": 0.096,
+      "success_auc": 0.9855,
+      "damage_auc": 1.0,
+      "auc": 0.9855,
+      "success_brier": 0.0835,
+      "progress_rmse": 0.0755,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": -0.123,
+        "latent:offset_x:corr@k0": 0.161,
+        "latent:offset_y:corr@k0": 0.02,
+        "latent:damping:corr@k0": 0.003,
+        "latent:crush:corr@k0": -0.098,
+        "latent:stiffness:corr@k1": 0.878,
+        "latent:offset_x:corr@k1": -0.06,
+        "latent:offset_y:corr@k1": -0.253,
+        "latent:damping:corr@k1": 0.078,
+        "latent:crush:corr@k1": 0.85
+      }
+    },
+    "sub250nm_atomic_afm": {
+      "n_rows": 74,
+      "success_rate": 0.419,
+      "damage_rate": 0.081,
+      "success_auc": 0.9872,
+      "damage_auc": 1.0,
+      "auc": 0.9872,
+      "success_brier": 0.0694,
+      "progress_rmse": 0.099,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.114,
+        "latent:offset_x:corr@k0": -0.104,
+        "latent:offset_y:corr@k0": 0.044,
+        "latent:damping:corr@k0": -0.056,
+        "latent:crush:corr@k0": 0.177,
+        "latent:stiffness:corr@k1": 0.768,
+        "latent:offset_x:corr@k1": 0.059,
+        "latent:offset_y:corr@k1": 0.038,
+        "latent:damping:corr@k1": 0.01,
+        "latent:crush:corr@k1": 0.577
+      }
+    },
+    "sub2um_piezo_flexure": {
+      "n_rows": 72,
+      "success_rate": 0.444,
+      "damage_rate": 0.097,
+      "success_auc": 1.0,
+      "damage_auc": 0.9934,
+      "auc": 1.0,
+      "success_brier": 0.0592,
+      "progress_rmse": 0.033,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.136,
+        "latent:offset_x:corr@k0": 0.085,
+        "latent:offset_y:corr@k0": 0.013,
+        "latent:crush:corr@k0": 0.014,
+        "latent:stiffness:corr@k1": 0.915,
+        "latent:offset_x:corr@k1": 0.007,
+        "latent:offset_y:corr@k1": 0.154,
+        "latent:crush:corr@k1": 0.921
+      }
+    },
+    "sub5um_wafer_probe_card": {
+      "n_rows": 73,
+      "success_rate": 0.425,
+      "damage_rate": 0.096,
+      "success_auc": 0.9946,
+      "damage_auc": 0.9935,
+      "auc": 0.9946,
+      "success_brier": 0.0711,
+      "progress_rmse": 0.0858,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.418,
+        "latent:offset_x:corr@k0": 0.122,
+        "latent:offset_y:corr@k0": -0.037,
+        "latent:crush:corr@k0": 0.375,
+        "latent:stiffness:corr@k1": 0.932,
+        "latent:offset_x:corr@k1": 0.107,
+        "latent:offset_y:corr@k1": -0.041,
+        "latent:crush:corr@k1": 0.935
+      }
+    },
+    "surgical_tissue_suture": {
+      "n_rows": 80,
+      "success_rate": 0.213,
+      "damage_rate": 0.062,
+      "success_auc": 0.8077,
+      "damage_auc": 0.5733,
+      "auc": 0.8077,
+      "success_brier": 0.1407,
+      "progress_rmse": 0.1845,
+      "latent_corrs": {
+        "latent:grip_friction:corr@k0": 0.006,
+        "latent:stiffness:corr@k0": 0.504,
+        "latent:crush:corr@k0": 0.109,
+        "latent:grip_friction:corr@k1": 0.089,
+        "latent:stiffness:corr@k1": 0.253,
+        "latent:crush:corr@k1": -0.147
+      }
+    },
+    "tight_insert": {
+      "n_rows": 275,
+      "success_rate": 0.145,
+      "damage_rate": 0.047,
+      "success_auc": 0.9331,
+      "damage_auc": 0.8696,
+      "auc": 0.9331,
+      "success_brier": 0.0809,
+      "progress_rmse": 0.2956,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.043,
+        "latent:friction:corr@k0": -0.029,
+        "latent:grip_friction:corr@k0": 0.15,
+        "latent:stiffness:corr@k0": 0.305,
+        "latent:clearance:corr@k0": -0.028,
+        "latent:crush:corr@k0": 0.023,
+        "latent:mass:corr@k1": 0.919,
+        "latent:friction:corr@k1": 0.021,
+        "latent:grip_friction:corr@k1": 0.174,
+        "latent:stiffness:corr@k1": 0.868,
+        "latent:clearance:corr@k1": -0.266,
+        "latent:crush:corr@k1": 0.081,
+        "latent:mass:corr@k2": 0.925,
+        "latent:friction:corr@k2": 0.023,
+        "latent:grip_friction:corr@k2": 0.096,
+        "latent:stiffness:corr@k2": 0.88,
+        "latent:clearance:corr@k2": -0.069,
+        "latent:crush:corr@k2": 0.309,
+        "latent:mass:corr@k3": 0.813,
+        "latent:friction:corr@k3": 0.196,
+        "latent:grip_friction:corr@k3": 0.282,
+        "latent:stiffness:corr@k3": 0.895,
+        "latent:clearance:corr@k3": -0.291,
+        "latent:crush:corr@k3": 0.23
+      }
+    },
+    "twist_lock": {
+      "n_rows": 148,
+      "success_rate": 0.209,
+      "damage_rate": 0.02,
+      "success_auc": 0.8103,
+      "damage_auc": 0.4966,
+      "auc": 0.8103,
+      "success_brier": 0.1577,
+      "progress_rmse": 0.2671,
+      "latent_corrs": {
+        "latent:grip_friction:corr@k0": 0.058,
+        "latent:damping:corr@k0": 0.164,
+        "latent:breakaway:corr@k0": 0.013,
+        "latent:crush:corr@k0": 0.286,
+        "latent:grip_friction:corr@k1": -0.194,
+        "latent:damping:corr@k1": 0.088,
+        "latent:breakaway:corr@k1": 0.312,
+        "latent:crush:corr@k1": 0.335,
+        "latent:grip_friction:corr@k2": -0.14,
+        "latent:damping:corr@k2": 0.058,
+        "latent:breakaway:corr@k2": 0.24,
+        "latent:crush:corr@k2": 0.479,
+        "latent:grip_friction:corr@k3": -0.108,
+        "latent:damping:corr@k3": -0.328,
+        "latent:breakaway:corr@k3": 0.213,
+        "latent:crush:corr@k3": 0.597
+      }
+    },
+    "viscous_micro_dispense": {
+      "n_rows": 73,
+      "success_rate": 0.342,
+      "damage_rate": 0.11,
+      "success_auc": 0.9483,
+      "damage_auc": 1.0,
+      "auc": 0.9483,
+      "success_brier": 0.0966,
+      "progress_rmse": 0.1024,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.162,
+        "latent:offset_x:corr@k0": -0.196,
+        "latent:offset_y:corr@k0": -0.028,
+        "latent:damping:corr@k0": 0.118,
+        "latent:crush:corr@k0": 0.128,
+        "latent:stiffness:corr@k1": 0.916,
+        "latent:offset_x:corr@k1": -0.022,
+        "latent:offset_y:corr@k1": -0.412,
+        "latent:damping:corr@k1": 0.389,
+        "latent:crush:corr@k1": 0.886
+      }
+    },
+    "wafer_die_bond": {
+      "n_rows": 70,
+      "success_rate": 0.243,
+      "damage_rate": 0.129,
+      "success_auc": 0.9856,
+      "damage_auc": 0.9982,
+      "auc": 0.9856,
+      "success_brier": 0.1009,
+      "progress_rmse": 0.1625,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.215,
+        "latent:offset_x:corr@k0": -0.012,
+        "latent:offset_y:corr@k0": -0.11,
+        "latent:crush:corr@k0": 0.164,
+        "latent:stiffness:corr@k1": 0.922,
+        "latent:offset_x:corr@k1": -0.063,
+        "latent:offset_y:corr@k1": 0.069,
+        "latent:crush:corr@k1": 0.901
+      }
+    }
+  },
+  "val_generic": {
+    "bimanual_cable_cinch": {
+      "n_rows": 73,
+      "success_rate": 0.274,
+      "damage_rate": 0.247,
+      "success_auc": 0.8651,
+      "damage_auc": 0.8879,
+      "auc": 0.8651,
+      "success_brier": 0.1267,
+      "progress_rmse": 0.1572,
+      "latent_corrs": {}
+    },
+    "bimanual_membrane_drape": {
+      "n_rows": 71,
+      "success_rate": 0.197,
+      "damage_rate": 0.225,
+      "success_auc": 0.8133,
+      "damage_auc": 0.9057,
+      "auc": 0.8133,
+      "success_brier": 0.1257,
+      "progress_rmse": 0.3593,
+      "latent_corrs": {}
+    },
+    "bimanual_pcb_rework": {
+      "n_rows": 75,
+      "success_rate": 0.147,
+      "damage_rate": 0.307,
+      "success_auc": 0.831,
+      "damage_auc": 0.8712,
+      "auc": 0.831,
+      "success_brier": 0.115,
+      "progress_rmse": 0.1186,
+      "latent_corrs": {}
+    },
+    "bin_clearing": {
+      "n_rows": 283,
+      "success_rate": 0.081,
+      "damage_rate": 0.046,
+      "success_auc": 0.9104,
+      "damage_auc": 0.6527,
+      "auc": 0.9104,
+      "success_brier": 0.064,
+      "progress_rmse": 0.1948,
+      "latent_corrs": {}
+    },
+    "connector_insert": {
+      "n_rows": 170,
+      "success_rate": 0.153,
+      "damage_rate": 0.0,
+      "success_auc": 0.9338,
+      "damage_auc": null,
+      "auc": 0.9338,
+      "success_brier": 0.0867,
+      "progress_rmse": 0.2028,
+      "latent_corrs": {}
+    },
+    "deformable_suture_tension": {
+      "n_rows": 75,
+      "success_rate": 0.293,
+      "damage_rate": 0.147,
+      "success_auc": 0.8636,
+      "damage_auc": 0.8878,
+      "auc": 0.8636,
+      "success_brier": 0.1393,
+      "progress_rmse": 0.1917,
+      "latent_corrs": {}
+    },
+    "door_open": {
+      "n_rows": 144,
+      "success_rate": 0.125,
+      "damage_rate": 0.153,
+      "success_auc": 0.6786,
+      "damage_auc": 0.9281,
+      "auc": 0.6786,
+      "success_brier": 0.1113,
+      "progress_rmse": 0.2529,
+      "latent_corrs": {}
+    },
+    "drawer_open": {
+      "n_rows": 65,
+      "success_rate": 0.538,
+      "damage_rate": 0.077,
+      "success_auc": 0.7429,
+      "damage_auc": 0.6867,
+      "auc": 0.7429,
+      "success_brier": 0.2403,
+      "progress_rmse": 0.1899,
+      "latent_corrs": {}
+    },
+    "dual_arm_handoff_fault": {
+      "n_rows": 68,
+      "success_rate": 0.176,
+      "damage_rate": 0.338,
+      "success_auc": 0.9137,
+      "damage_auc": 0.887,
+      "auc": 0.9137,
+      "success_brier": 0.1178,
+      "progress_rmse": 0.176,
+      "latent_corrs": {}
+    },
+    "dual_arm_handover_assembly": {
+      "n_rows": 20,
+      "success_rate": 0.15,
+      "damage_rate": 0.2,
+      "success_auc": 0.7843,
+      "damage_auc": 1.0,
+      "auc": 0.7843,
+      "success_brier": 0.1118,
+      "progress_rmse": 0.3114,
+      "latent_corrs": {}
+    },
+    "fixture_place": {
+      "n_rows": 154,
+      "success_rate": 0.201,
+      "damage_rate": 0.013,
+      "success_auc": 0.9604,
+      "damage_auc": 0.3849,
+      "auc": 0.9604,
+      "success_brier": 0.0784,
+      "progress_rmse": 0.1922,
+      "latent_corrs": {}
+    },
+    "g1_floating_loco_manip": {
+      "n_rows": 30,
+      "success_rate": 0.1,
+      "damage_rate": 0.1,
+      "success_auc": 0.716,
+      "damage_auc": 1.0,
+      "auc": 0.716,
+      "success_brier": 0.0881,
+      "progress_rmse": 0.3338,
+      "latent_corrs": {}
+    },
+    "handheld_driver_screw": {
+      "n_rows": 50,
+      "success_rate": 0.44,
+      "damage_rate": 0.16,
+      "success_auc": 0.836,
+      "damage_auc": 0.8482,
+      "auc": 0.836,
+      "success_brier": 0.1894,
+      "progress_rmse": 0.398,
+      "latent_corrs": {}
+    },
+    "handheld_tweezer_smd": {
+      "n_rows": 73,
+      "success_rate": 0.233,
+      "damage_rate": 0.027,
+      "success_auc": 0.8078,
+      "damage_auc": 0.7324,
+      "auc": 0.8078,
+      "success_brier": 0.1576,
+      "progress_rmse": 0.3132,
+      "latent_corrs": {}
+    },
+    "hrc_shared_assembly": {
+      "n_rows": 40,
+      "success_rate": 0.875,
+      "damage_rate": 0.025,
+      "success_auc": 0.92,
+      "damage_auc": 0.9744,
+      "auc": 0.92,
+      "success_brier": 0.1498,
+      "progress_rmse": 0.1037,
+      "latent_corrs": {}
+    },
+    "kitting_pocket": {
+      "n_rows": 370,
+      "success_rate": 0.032,
+      "damage_rate": 0.014,
+      "success_auc": 0.8194,
+      "damage_auc": 0.5408,
+      "auc": 0.8194,
+      "success_brier": 0.0326,
+      "progress_rmse": 0.2828,
+      "latent_corrs": {}
+    },
+    "micro_optical_align": {
+      "n_rows": 72,
+      "success_rate": 0.403,
+      "damage_rate": 0.097,
+      "success_auc": 0.9904,
+      "damage_auc": 1.0,
+      "auc": 0.9904,
+      "success_brier": 0.0731,
+      "progress_rmse": 0.0491,
+      "latent_corrs": {}
+    },
+    "micro_wire_harness": {
+      "n_rows": 72,
+      "success_rate": 0.431,
+      "damage_rate": 0.125,
+      "success_auc": 0.9969,
+      "damage_auc": 0.9859,
+      "auc": 0.9969,
+      "success_brier": 0.1063,
+      "progress_rmse": 0.1383,
+      "latent_corrs": {}
+    },
+    "nano_piezo_align": {
+      "n_rows": 69,
+      "success_rate": 0.406,
+      "damage_rate": 0.174,
+      "success_auc": 0.9756,
+      "damage_auc": 0.9576,
+      "auc": 0.9756,
+      "success_brier": 0.0656,
+      "progress_rmse": 0.0856,
+      "latent_corrs": {}
+    },
+    "pcb_ffc_zif": {
+      "n_rows": 80,
+      "success_rate": 0.425,
+      "damage_rate": 0.0,
+      "success_auc": 0.8881,
+      "damage_auc": null,
+      "auc": 0.8881,
+      "success_brier": 0.189,
+      "progress_rmse": 0.1576,
+      "latent_corrs": {}
+    },
+    "peg_insert": {
+      "n_rows": 82,
+      "success_rate": 0.183,
+      "damage_rate": 0.024,
+      "success_auc": 0.8239,
+      "damage_auc": 0.5687,
+      "auc": 0.8239,
+      "success_brier": 0.1151,
+      "progress_rmse": 0.2112,
+      "latent_corrs": {}
+    },
+    "pouch_transfer": {
+      "n_rows": 73,
+      "success_rate": 0.123,
+      "damage_rate": 0.11,
+      "success_auc": 0.9479,
+      "damage_auc": 0.525,
+      "auc": 0.9479,
+      "success_brier": 0.0569,
+      "progress_rmse": 0.1579,
+      "latent_corrs": {}
+    },
+    "small_peg_insert": {
+      "n_rows": 50,
+      "success_rate": 0.2,
+      "damage_rate": 0.04,
+      "success_auc": 0.93,
+      "damage_auc": 0.3333,
+      "auc": 0.93,
+      "success_brier": 0.1042,
+      "progress_rmse": 0.3188,
+      "latent_corrs": {}
+    },
+    "smt_micro_solder": {
+      "n_rows": 70,
+      "success_rate": 0.271,
+      "damage_rate": 0.171,
+      "success_auc": 0.903,
+      "damage_auc": 0.9756,
+      "auc": 0.903,
+      "success_brier": 0.1211,
+      "progress_rmse": 0.1753,
+      "latent_corrs": {}
+    },
+    "sub100nm_quantum_interfero": {
+      "n_rows": 21,
+      "success_rate": 0.381,
+      "damage_rate": 0.19,
+      "success_auc": 1.0,
+      "damage_auc": 1.0,
+      "auc": 1.0,
+      "success_brier": 0.0632,
+      "progress_rmse": 0.1835,
+      "latent_corrs": {}
+    },
+    "sub10um_thermal_shock": {
+      "n_rows": 73,
+      "success_rate": 0.384,
+      "damage_rate": 0.123,
+      "success_auc": 0.9849,
+      "damage_auc": 1.0,
+      "auc": 0.9849,
+      "success_brier": 0.0812,
+      "progress_rmse": 0.1595,
+      "latent_corrs": {}
+    },
+    "sub1um_optical_litho": {
+      "n_rows": 73,
+      "success_rate": 0.37,
+      "damage_rate": 0.096,
+      "success_auc": 0.9509,
+      "damage_auc": 1.0,
+      "auc": 0.9509,
+      "success_brier": 0.0911,
+      "progress_rmse": 0.0787,
+      "latent_corrs": {}
+    },
+    "sub250nm_atomic_afm": {
+      "n_rows": 74,
+      "success_rate": 0.419,
+      "damage_rate": 0.081,
+      "success_auc": 0.9962,
+      "damage_auc": 1.0,
+      "auc": 0.9962,
+      "success_brier": 0.073,
+      "progress_rmse": 0.0995,
+      "latent_corrs": {}
+    },
+    "sub2um_piezo_flexure": {
+      "n_rows": 72,
+      "success_rate": 0.444,
+      "damage_rate": 0.097,
+      "success_auc": 1.0,
+      "damage_auc": 0.9978,
+      "auc": 1.0,
+      "success_brier": 0.0514,
+      "progress_rmse": 0.0159,
+      "latent_corrs": {}
+    },
+    "sub5um_wafer_probe_card": {
+      "n_rows": 73,
+      "success_rate": 0.425,
+      "damage_rate": 0.096,
+      "success_auc": 0.99,
+      "damage_auc": 0.9632,
+      "auc": 0.99,
+      "success_brier": 0.0648,
+      "progress_rmse": 0.089,
+      "latent_corrs": {}
+    },
+    "surgical_tissue_suture": {
+      "n_rows": 80,
+      "success_rate": 0.213,
+      "damage_rate": 0.062,
+      "success_auc": 0.8571,
+      "damage_auc": 0.648,
+      "auc": 0.8571,
+      "success_brier": 0.1342,
+      "progress_rmse": 0.1842,
+      "latent_corrs": {}
+    },
+    "tight_insert": {
+      "n_rows": 275,
+      "success_rate": 0.145,
+      "damage_rate": 0.047,
+      "success_auc": 0.9309,
+      "damage_auc": 0.638,
+      "auc": 0.9309,
+      "success_brier": 0.0819,
+      "progress_rmse": 0.3115,
+      "latent_corrs": {}
+    },
+    "twist_lock": {
+      "n_rows": 148,
+      "success_rate": 0.209,
+      "damage_rate": 0.02,
+      "success_auc": 0.6777,
+      "damage_auc": 0.6391,
+      "auc": 0.6777,
+      "success_brier": 0.1602,
+      "progress_rmse": 0.2609,
+      "latent_corrs": {}
+    },
+    "viscous_micro_dispense": {
+      "n_rows": 73,
+      "success_rate": 0.342,
+      "damage_rate": 0.11,
+      "success_auc": 0.9567,
+      "damage_auc": 1.0,
+      "auc": 0.9567,
+      "success_brier": 0.0966,
+      "progress_rmse": 0.1129,
+      "latent_corrs": {}
+    },
+    "wafer_die_bond": {
+      "n_rows": 70,
+      "success_rate": 0.243,
+      "damage_rate": 0.129,
+      "success_auc": 0.9556,
+      "damage_auc": 1.0,
+      "auc": 0.9556,
+      "success_brier": 0.0977,
+      "progress_rmse": 0.1633,
+      "latent_corrs": {}
+    }
+  },
+  "val_nomem": {
+    "bimanual_cable_cinch": {
+      "n_rows": 73,
+      "success_rate": 0.274,
+      "damage_rate": 0.247,
+      "success_auc": 0.8802,
+      "damage_auc": 0.9162,
+      "auc": 0.8802,
+      "success_brier": 0.1291,
+      "progress_rmse": 0.1582,
+      "latent_corrs": {}
+    },
+    "bimanual_membrane_drape": {
+      "n_rows": 71,
+      "success_rate": 0.197,
+      "damage_rate": 0.225,
+      "success_auc": 0.8221,
+      "damage_auc": 0.7307,
+      "auc": 0.8221,
+      "success_brier": 0.1216,
+      "progress_rmse": 0.3581,
+      "latent_corrs": {}
+    },
+    "bimanual_pcb_rework": {
+      "n_rows": 75,
+      "success_rate": 0.147,
+      "damage_rate": 0.307,
+      "success_auc": 0.8125,
+      "damage_auc": 0.8035,
+      "auc": 0.8125,
+      "success_brier": 0.115,
+      "progress_rmse": 0.1128,
+      "latent_corrs": {}
+    },
+    "bin_clearing": {
+      "n_rows": 283,
+      "success_rate": 0.081,
+      "damage_rate": 0.046,
+      "success_auc": 0.9174,
+      "damage_auc": 0.6279,
+      "auc": 0.9174,
+      "success_brier": 0.0632,
+      "progress_rmse": 0.2103,
+      "latent_corrs": {}
+    },
+    "connector_insert": {
+      "n_rows": 170,
+      "success_rate": 0.153,
+      "damage_rate": 0.0,
+      "success_auc": 0.9274,
+      "damage_auc": null,
+      "auc": 0.9274,
+      "success_brier": 0.0919,
+      "progress_rmse": 0.2107,
+      "latent_corrs": {}
+    },
+    "deformable_suture_tension": {
+      "n_rows": 75,
+      "success_rate": 0.293,
+      "damage_rate": 0.147,
+      "success_auc": 0.8979,
+      "damage_auc": 0.8793,
+      "auc": 0.8979,
+      "success_brier": 0.1384,
+      "progress_rmse": 0.1812,
+      "latent_corrs": {}
+    },
+    "door_open": {
+      "n_rows": 144,
+      "success_rate": 0.125,
+      "damage_rate": 0.153,
+      "success_auc": 0.5476,
+      "damage_auc": 0.9057,
+      "auc": 0.5476,
+      "success_brier": 0.119,
+      "progress_rmse": 0.2553,
+      "latent_corrs": {}
+    },
+    "drawer_open": {
+      "n_rows": 65,
+      "success_rate": 0.538,
+      "damage_rate": 0.077,
+      "success_auc": 0.6105,
+      "damage_auc": 0.7567,
+      "auc": 0.6105,
+      "success_brier": 0.2812,
+      "progress_rmse": 0.1869,
+      "latent_corrs": {}
+    },
+    "dual_arm_handoff_fault": {
+      "n_rows": 68,
+      "success_rate": 0.176,
+      "damage_rate": 0.338,
+      "success_auc": 0.8973,
+      "damage_auc": 0.8918,
+      "auc": 0.8973,
+      "success_brier": 0.1182,
+      "progress_rmse": 0.1738,
+      "latent_corrs": {}
+    },
+    "dual_arm_handover_assembly": {
+      "n_rows": 20,
+      "success_rate": 0.15,
+      "damage_rate": 0.2,
+      "success_auc": 0.7647,
+      "damage_auc": 1.0,
+      "auc": 0.7647,
+      "success_brier": 0.105,
+      "progress_rmse": 0.2728,
+      "latent_corrs": {}
+    },
+    "fixture_place": {
+      "n_rows": 154,
+      "success_rate": 0.201,
+      "damage_rate": 0.013,
+      "success_auc": 0.8864,
+      "damage_auc": 0.0658,
+      "auc": 0.8864,
+      "success_brier": 0.0977,
+      "progress_rmse": 0.3469,
+      "latent_corrs": {}
+    },
+    "g1_floating_loco_manip": {
+      "n_rows": 30,
+      "success_rate": 0.1,
+      "damage_rate": 0.1,
+      "success_auc": 0.8272,
+      "damage_auc": 1.0,
+      "auc": 0.8272,
+      "success_brier": 0.0869,
+      "progress_rmse": 0.2981,
+      "latent_corrs": {}
+    },
+    "handheld_driver_screw": {
+      "n_rows": 50,
+      "success_rate": 0.44,
+      "damage_rate": 0.16,
+      "success_auc": 0.7581,
+      "damage_auc": 0.8839,
+      "auc": 0.7581,
+      "success_brier": 0.2149,
+      "progress_rmse": 0.4169,
+      "latent_corrs": {}
+    },
+    "handheld_tweezer_smd": {
+      "n_rows": 73,
+      "success_rate": 0.233,
+      "damage_rate": 0.027,
+      "success_auc": 0.7731,
+      "damage_auc": 0.7254,
+      "auc": 0.7731,
+      "success_brier": 0.1553,
+      "progress_rmse": 0.3227,
+      "latent_corrs": {}
+    },
+    "hrc_shared_assembly": {
+      "n_rows": 40,
+      "success_rate": 0.875,
+      "damage_rate": 0.025,
+      "success_auc": 0.9886,
+      "damage_auc": 1.0,
+      "auc": 0.9886,
+      "success_brier": 0.1848,
+      "progress_rmse": 0.1157,
+      "latent_corrs": {}
+    },
+    "kitting_pocket": {
+      "n_rows": 370,
+      "success_rate": 0.032,
+      "damage_rate": 0.014,
+      "success_auc": 0.8932,
+      "damage_auc": 0.3562,
+      "auc": 0.8932,
+      "success_brier": 0.0323,
+      "progress_rmse": 0.2612,
+      "latent_corrs": {}
+    },
+    "micro_optical_align": {
+      "n_rows": 72,
+      "success_rate": 0.403,
+      "damage_rate": 0.097,
+      "success_auc": 0.9976,
+      "damage_auc": 1.0,
+      "auc": 0.9976,
+      "success_brier": 0.0894,
+      "progress_rmse": 0.0464,
+      "latent_corrs": {}
+    },
+    "micro_wire_harness": {
+      "n_rows": 72,
+      "success_rate": 0.431,
+      "damage_rate": 0.125,
+      "success_auc": 0.9953,
+      "damage_auc": 0.9841,
+      "auc": 0.9953,
+      "success_brier": 0.1121,
+      "progress_rmse": 0.1307,
+      "latent_corrs": {}
+    },
+    "nano_piezo_align": {
+      "n_rows": 69,
+      "success_rate": 0.406,
+      "damage_rate": 0.174,
+      "success_auc": 0.9869,
+      "damage_auc": 0.9708,
+      "auc": 0.9869,
+      "success_brier": 0.067,
+      "progress_rmse": 0.0872,
+      "latent_corrs": {}
+    },
+    "pcb_ffc_zif": {
+      "n_rows": 80,
+      "success_rate": 0.425,
+      "damage_rate": 0.0,
+      "success_auc": 0.929,
+      "damage_auc": null,
+      "auc": 0.929,
+      "success_brier": 0.1834,
+      "progress_rmse": 0.1549,
+      "latent_corrs": {}
+    },
+    "peg_insert": {
+      "n_rows": 82,
+      "success_rate": 0.183,
+      "damage_rate": 0.024,
+      "success_auc": 0.797,
+      "damage_auc": 0.2625,
+      "auc": 0.797,
+      "success_brier": 0.1154,
+      "progress_rmse": 0.212,
+      "latent_corrs": {}
+    },
+    "pouch_transfer": {
+      "n_rows": 73,
+      "success_rate": 0.123,
+      "damage_rate": 0.11,
+      "success_auc": 0.9531,
+      "damage_auc": 0.4135,
+      "auc": 0.9531,
+      "success_brier": 0.0581,
+      "progress_rmse": 0.1563,
+      "latent_corrs": {}
+    },
+    "small_peg_insert": {
+      "n_rows": 50,
+      "success_rate": 0.2,
+      "damage_rate": 0.04,
+      "success_auc": 0.9125,
+      "damage_auc": 1.0,
+      "auc": 0.9125,
+      "success_brier": 0.1015,
+      "progress_rmse": 0.3057,
+      "latent_corrs": {}
+    },
+    "smt_micro_solder": {
+      "n_rows": 70,
+      "success_rate": 0.271,
+      "damage_rate": 0.171,
+      "success_auc": 0.8627,
+      "damage_auc": 0.977,
+      "auc": 0.8627,
+      "success_brier": 0.1219,
+      "progress_rmse": 0.1679,
+      "latent_corrs": {}
+    },
+    "sub100nm_quantum_interfero": {
+      "n_rows": 21,
+      "success_rate": 0.381,
+      "damage_rate": 0.19,
+      "success_auc": 1.0,
+      "damage_auc": 1.0,
+      "auc": 1.0,
+      "success_brier": 0.0642,
+      "progress_rmse": 0.1796,
+      "latent_corrs": {}
+    },
+    "sub10um_thermal_shock": {
+      "n_rows": 73,
+      "success_rate": 0.384,
+      "damage_rate": 0.123,
+      "success_auc": 0.9968,
+      "damage_auc": 1.0,
+      "auc": 0.9968,
+      "success_brier": 0.0843,
+      "progress_rmse": 0.1485,
+      "latent_corrs": {}
+    },
+    "sub1um_optical_litho": {
+      "n_rows": 73,
+      "success_rate": 0.37,
+      "damage_rate": 0.096,
+      "success_auc": 0.9855,
+      "damage_auc": 1.0,
+      "auc": 0.9855,
+      "success_brier": 0.0889,
+      "progress_rmse": 0.0824,
+      "latent_corrs": {}
+    },
+    "sub250nm_atomic_afm": {
+      "n_rows": 74,
+      "success_rate": 0.419,
+      "damage_rate": 0.081,
+      "success_auc": 0.9865,
+      "damage_auc": 1.0,
+      "auc": 0.9865,
+      "success_brier": 0.0778,
+      "progress_rmse": 0.0989,
+      "latent_corrs": {}
+    },
+    "sub2um_piezo_flexure": {
+      "n_rows": 72,
+      "success_rate": 0.444,
+      "damage_rate": 0.097,
+      "success_auc": 1.0,
+      "damage_auc": 1.0,
+      "auc": 1.0,
+      "success_brier": 0.0548,
+      "progress_rmse": 0.0292,
+      "latent_corrs": {}
+    },
+    "sub5um_wafer_probe_card": {
+      "n_rows": 73,
+      "success_rate": 0.425,
+      "damage_rate": 0.096,
+      "success_auc": 0.9985,
+      "damage_auc": 0.961,
+      "auc": 0.9985,
+      "success_brier": 0.0641,
+      "progress_rmse": 0.0876,
+      "latent_corrs": {}
+    },
+    "surgical_tissue_suture": {
+      "n_rows": 80,
+      "success_rate": 0.213,
+      "damage_rate": 0.062,
+      "success_auc": 0.845,
+      "damage_auc": 0.6293,
+      "auc": 0.845,
+      "success_brier": 0.1361,
+      "progress_rmse": 0.1818,
+      "latent_corrs": {}
+    },
+    "tight_insert": {
+      "n_rows": 275,
+      "success_rate": 0.145,
+      "damage_rate": 0.047,
+      "success_auc": 0.9259,
+      "damage_auc": 0.5646,
+      "auc": 0.9259,
+      "success_brier": 0.0834,
+      "progress_rmse": 0.3016,
+      "latent_corrs": {}
+    },
+    "twist_lock": {
+      "n_rows": 148,
+      "success_rate": 0.209,
+      "damage_rate": 0.02,
+      "success_auc": 0.7634,
+      "damage_auc": 0.6552,
+      "auc": 0.7634,
+      "success_brier": 0.1554,
+      "progress_rmse": 0.2498,
+      "latent_corrs": {}
+    },
+    "viscous_micro_dispense": {
+      "n_rows": 73,
+      "success_rate": 0.342,
+      "damage_rate": 0.11,
+      "success_auc": 0.955,
+      "damage_auc": 1.0,
+      "auc": 0.955,
+      "success_brier": 0.0977,
+      "progress_rmse": 0.1135,
+      "latent_corrs": {}
+    },
+    "wafer_die_bond": {
+      "n_rows": 70,
+      "success_rate": 0.243,
+      "damage_rate": 0.129,
+      "success_auc": 0.9734,
+      "damage_auc": 1.0,
+      "auc": 0.9734,
+      "success_brier": 0.1029,
+      "progress_rmse": 0.1657,
+      "latent_corrs": {}
+    }
+  }
+}

@@ -17,7 +17,23 @@ import numpy as np
 
 from physmem.v2.api import EmbodimentSpec
 
-ASSETS = Path(os.environ.get('PHYSMEM_ASSETS', str(Path.home() / 'dynagraph' / 'assets')))
+def _resolve_assets() -> Path:
+    env_path = os.environ.get('PHYSMEM_ASSETS')
+    if env_path:
+        return Path(env_path)
+    candidates = [
+        Path.cwd() / 'assets',
+        Path(__file__).resolve().parents[3] / 'assets',
+        Path.home() / 'dynagraph' / 'assets',
+        Path.home() / 'dynagraph_assets_local' / 'assets',
+    ]
+    for cand in candidates:
+        if cand.is_dir():
+            return cand
+    return Path.home() / 'dynagraph' / 'assets'
+
+
+ASSETS = _resolve_assets()
 
 
 def scene_defaults(spec: mujoco.MjSpec, timestep: float = 0.002):

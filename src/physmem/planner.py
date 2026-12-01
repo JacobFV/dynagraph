@@ -34,6 +34,7 @@ class PlannerConfig:
     c_prog: float = 0.5
     lam_effort: float = 0.1
     lam_risk: float = 1.0
+    lam_damage: float = 0.8
     lam_time: float = 0.02
     lam_unc: float = 0.25
     pop: int = 256
@@ -118,9 +119,10 @@ class CEMPlanner:
         d = m.decode(o)
         prog = d["cont"][:, S.OUT_CONT.index("progress")].clamp(0, 1)
         dur = d["cont"][:, S.OUT_CONT.index("duration")].clamp(min=0)
+        p_dmg = d["p"][:, S.OUT_EVENTS.index("damage")]
         cost = (c.c_fail * (1 - d["success"]) + c.c_prog * (1 - prog) + c.lam_effort * torch.log1p(d["effort"] / self.eff_ref)
-                + c.lam_risk * d["risk"] + c.lam_time * dur)
-        parts = dict(p_success=d["success"], progress=prog, effort=d["effort"], risk=d["risk"], duration=dur)
+                + c.lam_risk * d["risk"] + c.lam_damage * p_dmg + c.lam_time * dur)
+        parts = dict(p_success=d["success"], progress=prog, effort=d["effort"], risk=d["risk"], damage=p_dmg, duration=dur)
         return cost.reshape(P, Sn), {k: v.reshape(P, Sn).mean(1) for k, v in parts.items()}
 
     # --------------------------------------------------------- CEM

@@ -10,6 +10,8 @@ import os
 import pytest
 import torch
 
+pytest.importorskip("transformers.models.inkling2_loop.modeling_inkling2_loop")
+
 from physmem.models.inkling import (CoreHooks, InklingCore, frozen_checksum, instrumented_forward, lora_modules,
                                     set_lora_enabled, tiny_text_model)
 

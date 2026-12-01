@@ -1,0 +1,6324 @@
+{
+  "timestamp_utc": "2026-11-29T00:03:36Z",
+  "schema": "physmem-v2-model-8",
+  "train_device": "cuda",
+  "train_seconds": 2767.53,
+  "qual_seconds": 634.87,
+  "n_params": 7821107,
+  "n_refine": 2,
+  "min_auc": 0.72,
+  "trusted_count": 20,
+  "typed_checkpoints": [
+    "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+    "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+    "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt"
+  ],
+  "generic_checkpoints": [
+    "results/factory/models_v7/checkpoints/physmem_v2_fullstack_generic_s0.pt"
+  ],
+  "nomem_checkpoints": [
+    "results/factory/models_v7/checkpoints/physmem_v2_fullstack_nomem_s0.pt"
+  ],
+  "sha256_manifest_path": "results/factory/models_v7/sha256_manifest.json",
+  "trust_path": "results/factory/models_v7/trust.json",
+  "verifications": [
+    {
+      "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+      "ok": true,
+      "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+      "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+      "schema": "unknown",
+      "variant": "typed",
+      "n_params": 7821107,
+      "finite_weights": true,
+      "smoke_latency_ms": 19.223,
+      "errors": []
+    },
+    {
+      "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+      "ok": true,
+      "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+      "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+      "schema": "unknown",
+      "variant": "typed",
+      "n_params": 7821107,
+      "finite_weights": true,
+      "smoke_latency_ms": 5.614,
+      "errors": []
+    },
+    {
+      "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+      "ok": true,
+      "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+      "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+      "schema": "unknown",
+      "variant": "typed",
+      "n_params": 7821107,
+      "finite_weights": true,
+      "smoke_latency_ms": 5.668,
+      "errors": []
+    },
+    {
+      "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_generic_s0.pt",
+      "ok": true,
+      "sha256": "7cef3a3a4c0dd4363db2f66ed34a79b1f377cb3832916687dbc469a95691aa96",
+      "expected_sha256": "7cef3a3a4c0dd4363db2f66ed34a79b1f377cb3832916687dbc469a95691aa96",
+      "schema": "unknown",
+      "variant": "generic",
+      "n_params": 6703613,
+      "finite_weights": true,
+      "smoke_latency_ms": 5.084,
+      "errors": []
+    },
+    {
+      "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_nomem_s0.pt",
+      "ok": true,
+      "sha256": "b76a266eab7ecd450efc8d1d6584671f3425056e80df0dd177400d52603b0ecc",
+      "expected_sha256": "b76a266eab7ecd450efc8d1d6584671f3425056e80df0dd177400d52603b0ecc",
+      "schema": "unknown",
+      "variant": "nomem",
+      "n_params": 3637731,
+      "finite_weights": true,
+      "smoke_latency_ms": 4.284,
+      "errors": []
+    }
+  ],
+  "trust": {
+    "bimanual_cable_cinch": {
+      "auc": 0.939,
+      "success_auc": 0.939,
+      "damage_auc": 0.8844,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "bin_clearing": {
+      "auc": 0.9274,
+      "success_auc": 0.9274,
+      "damage_auc": 0.7509,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "connector_insert": {
+      "auc": 0.9458,
+      "success_auc": 0.9458,
+      "damage_auc": null,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "door_open": {
+      "auc": 0.6247,
+      "success_auc": 0.6247,
+      "damage_auc": 0.9302,
+      "trusted": false,
+      "damage_trusted": true
+    },
+    "drawer_open": {
+      "auc": 0.837,
+      "success_auc": 0.837,
+      "damage_auc": 0.7083,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "fixture_place": {
+      "auc": 0.9371,
+      "success_auc": 0.9371,
+      "damage_auc": 0.9608,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "handheld_driver_screw": {
+      "auc": 0.7368,
+      "success_auc": 0.7368,
+      "damage_auc": 0.9464,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "handheld_tweezer_smd": {
+      "auc": 0.8952,
+      "success_auc": 0.8952,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "hrc_shared_assembly": {
+      "auc": 0.9524,
+      "success_auc": 0.9524,
+      "damage_auc": null,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "kitting_pocket": {
+      "auc": 0.8146,
+      "success_auc": 0.8146,
+      "damage_auc": 0.7405,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "micro_optical_align": {
+      "auc": 1.0,
+      "success_auc": 1.0,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "micro_wire_harness": {
+      "auc": 0.9853,
+      "success_auc": 0.9853,
+      "damage_auc": 0.9874,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "pcb_ffc_zif": {
+      "auc": 0.94,
+      "success_auc": 0.94,
+      "damage_auc": null,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "peg_insert": {
+      "auc": 0.8378,
+      "success_auc": 0.8378,
+      "damage_auc": null,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "pouch_transfer": {
+      "auc": 0.9796,
+      "success_auc": 0.9796,
+      "damage_auc": 0.6486,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "small_peg_insert": {
+      "auc": 0.8538,
+      "success_auc": 0.8538,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "smt_micro_solder": {
+      "auc": 0.869,
+      "success_auc": 0.869,
+      "damage_auc": 0.9825,
+      "trusted": true,
+      "damage_trusted": true
+    },
+    "surgical_tissue_suture": {
+      "auc": 0.8496,
+      "success_auc": 0.8496,
+      "damage_auc": 0.693,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "tight_insert": {
+      "auc": 0.9337,
+      "success_auc": 0.9337,
+      "damage_auc": 0.7724,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "twist_lock": {
+      "auc": 0.9147,
+      "success_auc": 0.9147,
+      "damage_auc": 0.6047,
+      "trusted": true,
+      "damage_trusted": false
+    },
+    "wafer_die_bond": {
+      "auc": 0.9941,
+      "success_auc": 0.9941,
+      "damage_auc": 1.0,
+      "trusted": true,
+      "damage_trusted": true
+    }
+  },
+  "val_metrics": {
+    "bimanual_cable_cinch": {
+      "n_rows": 42,
+      "success_rate": 0.31,
+      "damage_rate": 0.238,
+      "success_auc": 0.939,
+      "damage_auc": 0.8844,
+      "auc": 0.939,
+      "success_brier": 0.1093,
+      "progress_rmse": 0.1431,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.506,
+        "latent:crush:corr@k0": 0.018
+      }
+    },
+    "bin_clearing": {
+      "n_rows": 171,
+      "success_rate": 0.088,
+      "damage_rate": 0.041,
+      "success_auc": 0.9274,
+      "damage_auc": 0.7509,
+      "auc": 0.9274,
+      "success_brier": 0.0606,
+      "progress_rmse": 0.1705,
+      "latent_corrs": {
+        "latent:mass:corr@k0": 0.531,
+        "latent:friction:corr@k0": -0.012,
+        "latent:grip_friction:corr@k0": 0.068,
+        "latent:stiffness:corr@k0": 0.793,
+        "latent:crush:corr@k0": 0.807,
+        "latent:mass:corr@k1": 0.555,
+        "latent:friction:corr@k1": -0.055,
+        "latent:grip_friction:corr@k1": 0.098,
+        "latent:stiffness:corr@k1": 0.973,
+        "latent:crush:corr@k1": 0.982,
+        "latent:mass:corr@k2": 0.522,
+        "latent:friction:corr@k2": 0.123,
+        "latent:grip_friction:corr@k2": -0.055,
+        "latent:stiffness:corr@k2": 0.922,
+        "latent:crush:corr@k2": 0.926,
+        "latent:mass:corr@k3": 0.535,
+        "latent:friction:corr@k3": 0.179,
+        "latent:grip_friction:corr@k3": 0.048,
+        "latent:stiffness:corr@k3": 0.953,
+        "latent:crush:corr@k3": 0.961
+      }
+    },
+    "connector_insert": {
+      "n_rows": 99,
+      "success_rate": 0.162,
+      "damage_rate": 0.0,
+      "success_auc": 0.9458,
+      "damage_auc": null,
+      "auc": 0.9458,
+      "success_brier": 0.0776,
+      "progress_rmse": 0.1894,
+      "latent_corrs": {
+        "latent:mass:corr@k0": 0.204,
+        "latent:friction:corr@k0": -0.024,
+        "latent:grip_friction:corr@k0": -0.121,
+        "latent:stiffness:corr@k0": 0.349,
+        "latent:clearance:corr@k0": -0.216,
+        "latent:mass:corr@k1": 0.937,
+        "latent:friction:corr@k1": -0.176,
+        "latent:grip_friction:corr@k1": -0.373,
+        "latent:stiffness:corr@k1": 0.914,
+        "latent:clearance:corr@k1": -0.314,
+        "latent:mass:corr@k2": 0.957,
+        "latent:friction:corr@k2": 0.221,
+        "latent:grip_friction:corr@k2": -0.148,
+        "latent:stiffness:corr@k2": 0.964,
+        "latent:clearance:corr@k2": 0.829,
+        "latent:mass:corr@k3": 0.962,
+        "latent:friction:corr@k3": 0.3,
+        "latent:grip_friction:corr@k3": -0.081,
+        "latent:stiffness:corr@k3": 0.932,
+        "latent:clearance:corr@k3": 0.593
+      }
+    },
+    "door_open": {
+      "n_rows": 89,
+      "success_rate": 0.124,
+      "damage_rate": 0.146,
+      "success_auc": 0.6247,
+      "damage_auc": 0.9302,
+      "auc": 0.6247,
+      "success_brier": 0.1266,
+      "progress_rmse": 0.2514,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.131,
+        "latent:grip_friction:corr@k0": 0.09,
+        "latent:damping:corr@k0": 0.074,
+        "latent:breakaway:corr@k0": 0.021,
+        "latent:crush:corr@k0": 0.113,
+        "latent:mass:corr@k1": 0.579,
+        "latent:grip_friction:corr@k1": -0.168,
+        "latent:stiffness:corr@k1": 0.0,
+        "latent:damping:corr@k1": 0.097,
+        "latent:breakaway:corr@k1": 0.043,
+        "latent:crush:corr@k1": 0.37,
+        "latent:mass:corr@k2": 0.649,
+        "latent:grip_friction:corr@k2": 0.322,
+        "latent:stiffness:corr@k2": 0.0,
+        "latent:damping:corr@k2": -0.152,
+        "latent:breakaway:corr@k2": 0.526,
+        "latent:crush:corr@k2": 0.401,
+        "latent:mass:corr@k3": 0.538,
+        "latent:grip_friction:corr@k3": 0.453,
+        "latent:stiffness:corr@k3": 0.0,
+        "latent:damping:corr@k3": -0.303,
+        "latent:breakaway:corr@k3": 0.592,
+        "latent:crush:corr@k3": 0.285
+      }
+    },
+    "drawer_open": {
+      "n_rows": 43,
+      "success_rate": 0.465,
+      "damage_rate": 0.07,
+      "success_auc": 0.837,
+      "damage_auc": 0.7083,
+      "auc": 0.837,
+      "success_brier": 0.1836,
+      "progress_rmse": 0.3898,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.375,
+        "latent:grip_friction:corr@k0": -0.163,
+        "latent:damping:corr@k0": -0.196,
+        "latent:breakaway:corr@k0": -0.09,
+        "latent:crush:corr@k0": 0.236
+      }
+    },
+    "fixture_place": {
+      "n_rows": 103,
+      "success_rate": 0.165,
+      "damage_rate": 0.01,
+      "success_auc": 0.9371,
+      "damage_auc": 0.9608,
+      "auc": 0.9371,
+      "success_brier": 0.0754,
+      "progress_rmse": 0.2537,
+      "latent_corrs": {
+        "latent:mass:corr@k0": 0.119,
+        "latent:friction:corr@k0": -0.013,
+        "latent:grip_friction:corr@k0": 0.082,
+        "latent:stiffness:corr@k0": 0.391,
+        "latent:crush:corr@k0": 0.699,
+        "latent:mass:corr@k1": 0.806,
+        "latent:friction:corr@k1": 0.039,
+        "latent:grip_friction:corr@k1": 0.526,
+        "latent:stiffness:corr@k1": 0.955,
+        "latent:crush:corr@k1": 0.942,
+        "latent:mass:corr@k2": 0.834,
+        "latent:friction:corr@k2": -0.272,
+        "latent:grip_friction:corr@k2": 0.511,
+        "latent:stiffness:corr@k2": 0.95,
+        "latent:crush:corr@k2": 0.943,
+        "latent:mass:corr@k3": 0.956,
+        "latent:friction:corr@k3": -0.065,
+        "latent:grip_friction:corr@k3": 0.561,
+        "latent:stiffness:corr@k3": 0.966,
+        "latent:crush:corr@k3": 0.98
+      }
+    },
+    "handheld_driver_screw": {
+      "n_rows": 32,
+      "success_rate": 0.406,
+      "damage_rate": 0.125,
+      "success_auc": 0.7368,
+      "damage_auc": 0.9464,
+      "auc": 0.7368,
+      "success_brier": 0.167,
+      "progress_rmse": 0.3474,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.101,
+        "latent:breakaway:corr@k0": 0.236,
+        "latent:torque_limit:corr@k0": -0.127,
+        "latent:thread_friction:corr@k0": -0.066
+      }
+    },
+    "handheld_tweezer_smd": {
+      "n_rows": 43,
+      "success_rate": 0.279,
+      "damage_rate": 0.07,
+      "success_auc": 0.8952,
+      "damage_auc": 1.0,
+      "auc": 0.8952,
+      "success_brier": 0.16,
+      "progress_rmse": 0.3205,
+      "latent_corrs": {
+        "latent:grip_friction:corr@k0": -0.23,
+        "latent:stiffness:corr@k0": 0.015,
+        "latent:crush:corr@k0": 0.019
+      }
+    },
+    "hrc_shared_assembly": {
+      "n_rows": 24,
+      "success_rate": 0.875,
+      "damage_rate": 0.0,
+      "success_auc": 0.9524,
+      "damage_auc": null,
+      "auc": 0.9524,
+      "success_brier": 0.0673,
+      "progress_rmse": 0.1661,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.2
+      }
+    },
+    "kitting_pocket": {
+      "n_rows": 215,
+      "success_rate": 0.033,
+      "damage_rate": 0.019,
+      "success_auc": 0.8146,
+      "damage_auc": 0.7405,
+      "auc": 0.8146,
+      "success_brier": 0.0308,
+      "progress_rmse": 0.2503,
+      "latent_corrs": {
+        "latent:mass:corr@k0": 0.293,
+        "latent:friction:corr@k0": -0.212,
+        "latent:grip_friction:corr@k0": 0.078,
+        "latent:stiffness:corr@k0": 0.889,
+        "latent:clearance:corr@k0": -0.08,
+        "latent:crush:corr@k0": 0.876,
+        "latent:mass:corr@k1": 0.569,
+        "latent:friction:corr@k1": 0.031,
+        "latent:grip_friction:corr@k1": 0.184,
+        "latent:stiffness:corr@k1": 0.927,
+        "latent:clearance:corr@k1": 0.001,
+        "latent:crush:corr@k1": 0.91,
+        "latent:mass:corr@k2": 0.564,
+        "latent:friction:corr@k2": 0.234,
+        "latent:grip_friction:corr@k2": 0.019,
+        "latent:stiffness:corr@k2": 0.912,
+        "latent:clearance:corr@k2": -0.122,
+        "latent:crush:corr@k2": 0.862,
+        "latent:mass:corr@k3": 0.522,
+        "latent:friction:corr@k3": 0.091,
+        "latent:grip_friction:corr@k3": -0.137,
+        "latent:stiffness:corr@k3": 0.932,
+        "latent:clearance:corr@k3": -0.072,
+        "latent:crush:corr@k3": 0.91
+      }
+    },
+    "micro_optical_align": {
+      "n_rows": 45,
+      "success_rate": 0.467,
+      "damage_rate": 0.067,
+      "success_auc": 1.0,
+      "damage_auc": 1.0,
+      "auc": 1.0,
+      "success_brier": 0.0563,
+      "progress_rmse": 0.0418,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.37,
+        "latent:offset_x:corr@k0": 0.037,
+        "latent:offset_y:corr@k0": -0.198,
+        "latent:crush:corr@k0": 0.079,
+        "latent:stiffness:corr@k1": 0.85,
+        "latent:offset_x:corr@k1": -0.118,
+        "latent:offset_y:corr@k1": -0.104,
+        "latent:crush:corr@k1": 0.89
+      }
+    },
+    "micro_wire_harness": {
+      "n_rows": 41,
+      "success_rate": 0.415,
+      "damage_rate": 0.171,
+      "success_auc": 0.9853,
+      "damage_auc": 0.9874,
+      "auc": 0.9853,
+      "success_brier": 0.0896,
+      "progress_rmse": 0.1623,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.385,
+        "latent:offset_y:corr@k0": 0.083,
+        "latent:crush:corr@k0": -0.146
+      }
+    },
+    "pcb_ffc_zif": {
+      "n_rows": 48,
+      "success_rate": 0.438,
+      "damage_rate": 0.0,
+      "success_auc": 0.94,
+      "damage_auc": null,
+      "auc": 0.94,
+      "success_brier": 0.0711,
+      "progress_rmse": 0.1417,
+      "latent_corrs": {
+        "latent:grip_friction:corr@k0": 0.04,
+        "latent:stiffness:corr@k0": 0.251,
+        "latent:breakaway:corr@k0": -0.226,
+        "latent:crush:corr@k0": 0.574,
+        "latent:grip_friction:corr@k1": 0.339,
+        "latent:stiffness:corr@k1": -0.011,
+        "latent:breakaway:corr@k1": 0.223,
+        "latent:crush:corr@k1": 0.345
+      }
+    },
+    "peg_insert": {
+      "n_rows": 49,
+      "success_rate": 0.245,
+      "damage_rate": 0.0,
+      "success_auc": 0.8378,
+      "damage_auc": null,
+      "auc": 0.8378,
+      "success_brier": 0.1282,
+      "progress_rmse": 0.2344,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.175,
+        "latent:friction:corr@k0": -0.183,
+        "latent:grip_friction:corr@k0": 0.14,
+        "latent:stiffness:corr@k0": 0.251,
+        "latent:clearance:corr@k0": -0.171,
+        "latent:crush:corr@k0": -0.195,
+        "latent:mass:corr@k1": 0.919,
+        "latent:friction:corr@k1": -0.108,
+        "latent:grip_friction:corr@k1": -0.029,
+        "latent:stiffness:corr@k1": 0.827,
+        "latent:clearance:corr@k1": -0.395,
+        "latent:crush:corr@k1": 0.034
+      }
+    },
+    "pouch_transfer": {
+      "n_rows": 52,
+      "success_rate": 0.058,
+      "damage_rate": 0.115,
+      "success_auc": 0.9796,
+      "damage_auc": 0.6486,
+      "auc": 0.9796,
+      "success_brier": 0.033,
+      "progress_rmse": 0.1713,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.412,
+        "latent:friction:corr@k0": -0.255,
+        "latent:stiffness:corr@k0": 0.012,
+        "latent:crush:corr@k0": 0.852,
+        "latent:mass:corr@k1": 0.714,
+        "latent:friction:corr@k1": 0.227,
+        "latent:stiffness:corr@k1": 0.895,
+        "latent:crush:corr@k1": 0.894,
+        "latent:mass:corr@k2": 0.773,
+        "latent:friction:corr@k2": 0.194,
+        "latent:stiffness:corr@k2": 0.97,
+        "latent:crush:corr@k2": 0.948,
+        "latent:mass:corr@k3": 0.783,
+        "latent:friction:corr@k3": -0.028,
+        "latent:stiffness:corr@k3": 0.96,
+        "latent:crush:corr@k3": 0.966
+      }
+    },
+    "small_peg_insert": {
+      "n_rows": 31,
+      "success_rate": 0.161,
+      "damage_rate": 0.032,
+      "success_auc": 0.8538,
+      "damage_auc": 1.0,
+      "auc": 0.8538,
+      "success_brier": 0.0964,
+      "progress_rmse": 0.3641,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.253,
+        "latent:friction:corr@k0": 0.437,
+        "latent:grip_friction:corr@k0": 0.004,
+        "latent:stiffness:corr@k0": 0.349,
+        "latent:clearance:corr@k0": 0.182,
+        "latent:crush:corr@k0": -0.005
+      }
+    },
+    "smt_micro_solder": {
+      "n_rows": 44,
+      "success_rate": 0.318,
+      "damage_rate": 0.136,
+      "success_auc": 0.869,
+      "damage_auc": 0.9825,
+      "auc": 0.869,
+      "success_brier": 0.1428,
+      "progress_rmse": 0.153,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.08,
+        "latent:offset_x:corr@k0": 0.181,
+        "latent:offset_y:corr@k0": -0.29,
+        "latent:damping:corr@k0": -0.348,
+        "latent:crush:corr@k0": 0.003,
+        "latent:stiffness:corr@k1": 0.244,
+        "latent:offset_x:corr@k1": 0.238,
+        "latent:offset_y:corr@k1": 0.225,
+        "latent:damping:corr@k1": -0.002,
+        "latent:crush:corr@k1": 0.423
+      }
+    },
+    "surgical_tissue_suture": {
+      "n_rows": 48,
+      "success_rate": 0.333,
+      "damage_rate": 0.104,
+      "success_auc": 0.8496,
+      "damage_auc": 0.693,
+      "auc": 0.8496,
+      "success_brier": 0.1378,
+      "progress_rmse": 0.1477,
+      "latent_corrs": {
+        "latent:grip_friction:corr@k0": -0.039,
+        "latent:stiffness:corr@k0": 0.697,
+        "latent:crush:corr@k0": 0.051,
+        "latent:grip_friction:corr@k1": 0.128,
+        "latent:stiffness:corr@k1": -0.083,
+        "latent:crush:corr@k1": -0.056
+      }
+    },
+    "tight_insert": {
+      "n_rows": 173,
+      "success_rate": 0.116,
+      "damage_rate": 0.058,
+      "success_auc": 0.9337,
+      "damage_auc": 0.7724,
+      "auc": 0.9337,
+      "success_brier": 0.0716,
+      "progress_rmse": 0.2991,
+      "latent_corrs": {
+        "latent:mass:corr@k0": -0.247,
+        "latent:friction:corr@k0": -0.149,
+        "latent:grip_friction:corr@k0": 0.052,
+        "latent:stiffness:corr@k0": 0.326,
+        "latent:clearance:corr@k0": -0.114,
+        "latent:crush:corr@k0": -0.003,
+        "latent:mass:corr@k1": 0.933,
+        "latent:friction:corr@k1": -0.029,
+        "latent:grip_friction:corr@k1": -0.099,
+        "latent:stiffness:corr@k1": 0.833,
+        "latent:clearance:corr@k1": -0.437,
+        "latent:crush:corr@k1": 0.037,
+        "latent:mass:corr@k2": 0.908,
+        "latent:friction:corr@k2": -0.019,
+        "latent:grip_friction:corr@k2": -0.061,
+        "latent:stiffness:corr@k2": 0.817,
+        "latent:clearance:corr@k2": 0.049,
+        "latent:crush:corr@k2": 0.082,
+        "latent:mass:corr@k3": 0.868,
+        "latent:friction:corr@k3": -0.04,
+        "latent:grip_friction:corr@k3": -0.105,
+        "latent:stiffness:corr@k3": 0.815,
+        "latent:clearance:corr@k3": -0.149,
+        "latent:crush:corr@k3": -0.357
+      }
+    },
+    "twist_lock": {
+      "n_rows": 89,
+      "success_rate": 0.202,
+      "damage_rate": 0.034,
+      "success_auc": 0.9147,
+      "damage_auc": 0.6047,
+      "auc": 0.9147,
+      "success_brier": 0.1405,
+      "progress_rmse": 0.2173,
+      "latent_corrs": {
+        "latent:grip_friction:corr@k0": 0.107,
+        "latent:damping:corr@k0": 0.009,
+        "latent:breakaway:corr@k0": -0.043,
+        "latent:crush:corr@k0": 0.046,
+        "latent:grip_friction:corr@k1": 0.224,
+        "latent:damping:corr@k1": -0.125,
+        "latent:breakaway:corr@k1": -0.076,
+        "latent:crush:corr@k1": 0.181,
+        "latent:grip_friction:corr@k2": 0.443,
+        "latent:damping:corr@k2": 0.028,
+        "latent:breakaway:corr@k2": -0.084,
+        "latent:crush:corr@k2": 0.22
+      }
+    },
+    "wafer_die_bond": {
+      "n_rows": 44,
+      "success_rate": 0.227,
+      "damage_rate": 0.068,
+      "success_auc": 0.9941,
+      "damage_auc": 1.0,
+      "auc": 0.9941,
+      "success_brier": 0.0601,
+      "progress_rmse": 0.1823,
+      "latent_corrs": {
+        "latent:stiffness:corr@k0": 0.395,
+        "latent:offset_x:corr@k0": 0.208,
+        "latent:offset_y:corr@k0": -0.007,
+        "latent:crush:corr@k0": 0.695,
+        "latent:stiffness:corr@k1": 0.93,
+        "latent:offset_x:corr@k1": 0.175,
+        "latent:offset_y:corr@k1": 0.094,
+        "latent:crush:corr@k1": 0.921
+      }
+    }
+  },
+  "val_metrics_generic": {
+    "bimanual_cable_cinch": {
+      "n_rows": 42,
+      "success_rate": 0.31,
+      "damage_rate": 0.238,
+      "success_auc": 0.9178,
+      "damage_auc": 0.8906,
+      "auc": 0.9178,
+      "success_brier": 0.1174,
+      "progress_rmse": 0.1429,
+      "latent_corrs": {}
+    },
+    "bin_clearing": {
+      "n_rows": 171,
+      "success_rate": 0.088,
+      "damage_rate": 0.041,
+      "success_auc": 0.9333,
+      "damage_auc": 0.7718,
+      "auc": 0.9333,
+      "success_brier": 0.0599,
+      "progress_rmse": 0.1167,
+      "latent_corrs": {}
+    },
+    "connector_insert": {
+      "n_rows": 99,
+      "success_rate": 0.162,
+      "damage_rate": 0.0,
+      "success_auc": 0.9465,
+      "damage_auc": null,
+      "auc": 0.9465,
+      "success_brier": 0.0772,
+      "progress_rmse": 0.1769,
+      "latent_corrs": {}
+    },
+    "door_open": {
+      "n_rows": 89,
+      "success_rate": 0.124,
+      "damage_rate": 0.146,
+      "success_auc": 0.697,
+      "damage_auc": 0.9221,
+      "auc": 0.697,
+      "success_brier": 0.1099,
+      "progress_rmse": 0.2401,
+      "latent_corrs": {}
+    },
+    "drawer_open": {
+      "n_rows": 43,
+      "success_rate": 0.465,
+      "damage_rate": 0.07,
+      "success_auc": 0.8326,
+      "damage_auc": 0.7167,
+      "auc": 0.8326,
+      "success_brier": 0.1816,
+      "progress_rmse": 0.3858,
+      "latent_corrs": {}
+    },
+    "fixture_place": {
+      "n_rows": 103,
+      "success_rate": 0.165,
+      "damage_rate": 0.01,
+      "success_auc": 0.9501,
+      "damage_auc": 0.9608,
+      "auc": 0.9501,
+      "success_brier": 0.0655,
+      "progress_rmse": 0.2602,
+      "latent_corrs": {}
+    },
+    "handheld_driver_screw": {
+      "n_rows": 32,
+      "success_rate": 0.406,
+      "damage_rate": 0.125,
+      "success_auc": 0.7571,
+      "damage_auc": 0.9375,
+      "auc": 0.7571,
+      "success_brier": 0.1644,
+      "progress_rmse": 0.3514,
+      "latent_corrs": {}
+    },
+    "handheld_tweezer_smd": {
+      "n_rows": 43,
+      "success_rate": 0.279,
+      "damage_rate": 0.07,
+      "success_auc": 0.8199,
+      "damage_auc": 0.9917,
+      "auc": 0.8199,
+      "success_brier": 0.1588,
+      "progress_rmse": 0.3307,
+      "latent_corrs": {}
+    },
+    "hrc_shared_assembly": {
+      "n_rows": 24,
+      "success_rate": 0.875,
+      "damage_rate": 0.0,
+      "success_auc": 0.9524,
+      "damage_auc": null,
+      "auc": 0.9524,
+      "success_brier": 0.0729,
+      "progress_rmse": 0.2061,
+      "latent_corrs": {}
+    },
+    "kitting_pocket": {
+      "n_rows": 215,
+      "success_rate": 0.033,
+      "damage_rate": 0.019,
+      "success_auc": 0.8929,
+      "damage_auc": 0.8353,
+      "auc": 0.8929,
+      "success_brier": 0.0305,
+      "progress_rmse": 0.2672,
+      "latent_corrs": {}
+    },
+    "micro_optical_align": {
+      "n_rows": 45,
+      "success_rate": 0.467,
+      "damage_rate": 0.067,
+      "success_auc": 1.0,
+      "damage_auc": 1.0,
+      "auc": 1.0,
+      "success_brier": 0.0556,
+      "progress_rmse": 0.0588,
+      "latent_corrs": {}
+    },
+    "micro_wire_harness": {
+      "n_rows": 41,
+      "success_rate": 0.415,
+      "damage_rate": 0.171,
+      "success_auc": 0.9853,
+      "damage_auc": 0.9874,
+      "auc": 0.9853,
+      "success_brier": 0.0889,
+      "progress_rmse": 0.1755,
+      "latent_corrs": {}
+    },
+    "pcb_ffc_zif": {
+      "n_rows": 48,
+      "success_rate": 0.438,
+      "damage_rate": 0.0,
+      "success_auc": 0.9665,
+      "damage_auc": null,
+      "auc": 0.9665,
+      "success_brier": 0.0736,
+      "progress_rmse": 0.1397,
+      "latent_corrs": {}
+    },
+    "peg_insert": {
+      "n_rows": 49,
+      "success_rate": 0.245,
+      "damage_rate": 0.0,
+      "success_auc": 0.8446,
+      "damage_auc": null,
+      "auc": 0.8446,
+      "success_brier": 0.1264,
+      "progress_rmse": 0.2298,
+      "latent_corrs": {}
+    },
+    "pouch_transfer": {
+      "n_rows": 52,
+      "success_rate": 0.058,
+      "damage_rate": 0.115,
+      "success_auc": 0.9388,
+      "damage_auc": 0.4203,
+      "auc": 0.9388,
+      "success_brier": 0.0339,
+      "progress_rmse": 0.1711,
+      "latent_corrs": {}
+    },
+    "small_peg_insert": {
+      "n_rows": 31,
+      "success_rate": 0.161,
+      "damage_rate": 0.032,
+      "success_auc": 0.8769,
+      "damage_auc": 0.8,
+      "auc": 0.8769,
+      "success_brier": 0.0981,
+      "progress_rmse": 0.3516,
+      "latent_corrs": {}
+    },
+    "smt_micro_solder": {
+      "n_rows": 44,
+      "success_rate": 0.318,
+      "damage_rate": 0.136,
+      "success_auc": 0.8714,
+      "damage_auc": 0.9123,
+      "auc": 0.8714,
+      "success_brier": 0.1319,
+      "progress_rmse": 0.1722,
+      "latent_corrs": {}
+    },
+    "surgical_tissue_suture": {
+      "n_rows": 48,
+      "success_rate": 0.333,
+      "damage_rate": 0.104,
+      "success_auc": 0.8711,
+      "damage_auc": 0.6977,
+      "auc": 0.8711,
+      "success_brier": 0.136,
+      "progress_rmse": 0.1497,
+      "latent_corrs": {}
+    },
+    "tight_insert": {
+      "n_rows": 173,
+      "success_rate": 0.116,
+      "damage_rate": 0.058,
+      "success_auc": 0.9209,
+      "damage_auc": 0.865,
+      "auc": 0.9209,
+      "success_brier": 0.0696,
+      "progress_rmse": 0.3067,
+      "latent_corrs": {}
+    },
+    "twist_lock": {
+      "n_rows": 89,
+      "success_rate": 0.202,
+      "damage_rate": 0.034,
+      "success_auc": 0.8427,
+      "damage_auc": 0.6163,
+      "auc": 0.8427,
+      "success_brier": 0.1367,
+      "progress_rmse": 0.2305,
+      "latent_corrs": {}
+    },
+    "wafer_die_bond": {
+      "n_rows": 44,
+      "success_rate": 0.227,
+      "damage_rate": 0.068,
+      "success_auc": 0.9824,
+      "damage_auc": 1.0,
+      "auc": 0.9824,
+      "success_brier": 0.0811,
+      "progress_rmse": 0.1861,
+      "latent_corrs": {}
+    }
+  },
+  "val_metrics_nomem": {
+    "bimanual_cable_cinch": {
+      "n_rows": 42,
+      "success_rate": 0.31,
+      "damage_rate": 0.238,
+      "success_auc": 0.9098,
+      "damage_auc": 0.8906,
+      "auc": 0.9098,
+      "success_brier": 0.1189,
+      "progress_rmse": 0.144,
+      "latent_corrs": {}
+    },
+    "bin_clearing": {
+      "n_rows": 171,
+      "success_rate": 0.088,
+      "damage_rate": 0.041,
+      "success_auc": 0.9188,
+      "damage_auc": 0.6646,
+      "auc": 0.9188,
+      "success_brier": 0.062,
+      "progress_rmse": 0.2138,
+      "latent_corrs": {}
+    },
+    "connector_insert": {
+      "n_rows": 99,
+      "success_rate": 0.162,
+      "damage_rate": 0.0,
+      "success_auc": 0.9398,
+      "damage_auc": null,
+      "auc": 0.9398,
+      "success_brier": 0.0772,
+      "progress_rmse": 0.1869,
+      "latent_corrs": {}
+    },
+    "door_open": {
+      "n_rows": 89,
+      "success_rate": 0.124,
+      "damage_rate": 0.146,
+      "success_auc": 0.6445,
+      "damage_auc": 0.9302,
+      "auc": 0.6445,
+      "success_brier": 0.1109,
+      "progress_rmse": 0.2367,
+      "latent_corrs": {}
+    },
+    "drawer_open": {
+      "n_rows": 43,
+      "success_rate": 0.465,
+      "damage_rate": 0.07,
+      "success_auc": 0.7913,
+      "damage_auc": 0.825,
+      "auc": 0.7913,
+      "success_brier": 0.2214,
+      "progress_rmse": 0.399,
+      "latent_corrs": {}
+    },
+    "fixture_place": {
+      "n_rows": 103,
+      "success_rate": 0.165,
+      "damage_rate": 0.01,
+      "success_auc": 0.9446,
+      "damage_auc": 0.8529,
+      "auc": 0.9446,
+      "success_brier": 0.0735,
+      "progress_rmse": 0.3071,
+      "latent_corrs": {}
+    },
+    "handheld_driver_screw": {
+      "n_rows": 32,
+      "success_rate": 0.406,
+      "damage_rate": 0.125,
+      "success_auc": 0.7733,
+      "damage_auc": 0.9375,
+      "auc": 0.7733,
+      "success_brier": 0.1631,
+      "progress_rmse": 0.3727,
+      "latent_corrs": {}
+    },
+    "handheld_tweezer_smd": {
+      "n_rows": 43,
+      "success_rate": 0.279,
+      "damage_rate": 0.07,
+      "success_auc": 0.8763,
+      "damage_auc": 1.0,
+      "auc": 0.8763,
+      "success_brier": 0.1467,
+      "progress_rmse": 0.3301,
+      "latent_corrs": {}
+    },
+    "hrc_shared_assembly": {
+      "n_rows": 24,
+      "success_rate": 0.875,
+      "damage_rate": 0.0,
+      "success_auc": 0.9524,
+      "damage_auc": null,
+      "auc": 0.9524,
+      "success_brier": 0.0685,
+      "progress_rmse": 0.1928,
+      "latent_corrs": {}
+    },
+    "kitting_pocket": {
+      "n_rows": 215,
+      "success_rate": 0.033,
+      "damage_rate": 0.019,
+      "success_auc": 0.8929,
+      "damage_auc": 0.8685,
+      "auc": 0.8929,
+      "success_brier": 0.0315,
+      "progress_rmse": 0.2577,
+      "latent_corrs": {}
+    },
+    "micro_optical_align": {
+      "n_rows": 45,
+      "success_rate": 0.467,
+      "damage_rate": 0.067,
+      "success_auc": 1.0,
+      "damage_auc": 1.0,
+      "auc": 1.0,
+      "success_brier": 0.0561,
+      "progress_rmse": 0.0534,
+      "latent_corrs": {}
+    },
+    "micro_wire_harness": {
+      "n_rows": 41,
+      "success_rate": 0.415,
+      "damage_rate": 0.171,
+      "success_auc": 0.9828,
+      "damage_auc": 0.9748,
+      "auc": 0.9828,
+      "success_brier": 0.0898,
+      "progress_rmse": 0.1727,
+      "latent_corrs": {}
+    },
+    "pcb_ffc_zif": {
+      "n_rows": 48,
+      "success_rate": 0.438,
+      "damage_rate": 0.0,
+      "success_auc": 0.9383,
+      "damage_auc": null,
+      "auc": 0.9383,
+      "success_brier": 0.0669,
+      "progress_rmse": 0.1416,
+      "latent_corrs": {}
+    },
+    "peg_insert": {
+      "n_rows": 49,
+      "success_rate": 0.245,
+      "damage_rate": 0.0,
+      "success_auc": 0.8491,
+      "damage_auc": null,
+      "auc": 0.8491,
+      "success_brier": 0.1272,
+      "progress_rmse": 0.2224,
+      "latent_corrs": {}
+    },
+    "pouch_transfer": {
+      "n_rows": 52,
+      "success_rate": 0.058,
+      "damage_rate": 0.115,
+      "success_auc": 0.9864,
+      "damage_auc": 0.6486,
+      "auc": 0.9864,
+      "success_brier": 0.0315,
+      "progress_rmse": 0.1709,
+      "latent_corrs": {}
+    },
+    "small_peg_insert": {
+      "n_rows": 31,
+      "success_rate": 0.161,
+      "damage_rate": 0.032,
+      "success_auc": 0.9077,
+      "damage_auc": 0.9,
+      "auc": 0.9077,
+      "success_brier": 0.0949,
+      "progress_rmse": 0.3417,
+      "latent_corrs": {}
+    },
+    "smt_micro_solder": {
+      "n_rows": 44,
+      "success_rate": 0.318,
+      "damage_rate": 0.136,
+      "success_auc": 0.8786,
+      "damage_auc": 0.9868,
+      "auc": 0.8786,
+      "success_brier": 0.1438,
+      "progress_rmse": 0.1758,
+      "latent_corrs": {}
+    },
+    "surgical_tissue_suture": {
+      "n_rows": 48,
+      "success_rate": 0.333,
+      "damage_rate": 0.104,
+      "success_auc": 0.8496,
+      "damage_auc": 0.7209,
+      "auc": 0.8496,
+      "success_brier": 0.131,
+      "progress_rmse": 0.1475,
+      "latent_corrs": {}
+    },
+    "tight_insert": {
+      "n_rows": 173,
+      "success_rate": 0.116,
+      "damage_rate": 0.058,
+      "success_auc": 0.9118,
+      "damage_auc": 0.8448,
+      "auc": 0.9118,
+      "success_brier": 0.0757,
+      "progress_rmse": 0.313,
+      "latent_corrs": {}
+    },
+    "twist_lock": {
+      "n_rows": 89,
+      "success_rate": 0.202,
+      "damage_rate": 0.034,
+      "success_auc": 0.8732,
+      "damage_auc": 0.5814,
+      "auc": 0.8732,
+      "success_brier": 0.1385,
+      "progress_rmse": 0.2166,
+      "latent_corrs": {}
+    },
+    "wafer_die_bond": {
+      "n_rows": 44,
+      "success_rate": 0.227,
+      "damage_rate": 0.068,
+      "success_auc": 0.9647,
+      "damage_auc": 1.0,
+      "auc": 0.9647,
+      "success_brier": 0.0795,
+      "progress_rmse": 0.1909,
+      "latent_corrs": {}
+    }
+  },
+  "cells": [
+    {
+      "cell": "pcb_ffc_zif/g1_dex3_fixed",
+      "family": "pcb_ffc_zif",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 2,
+          "TIMEOUT_OR_STALL": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 5.104999999999659,
+        "cycle_time_sim_s_p95": 5.3979999999996275,
+        "success_cycle_time_s_p50": 5.09999999999966,
+        "wall_time_s_mean": 1.3583875,
+        "throughput_good_jobs_per_sim_hr": 435.83535108961763,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.875,
+        "first_pass_yield_ci95": [
+          0.625,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.875,
+        "stage_progress_mean": 0.9375,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 5.134999999999657,
+        "cycle_time_sim_s_p95": 5.421499999999625,
+        "success_cycle_time_s_p50": 5.129999999999657,
+        "wall_time_s_mean": 1.086425,
+        "throughput_good_jobs_per_sim_hr": 606.2063988453621,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.875,
+        "first_pass_yield_ci95": [
+          0.625,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.875,
+        "stage_progress_mean": 0.9375,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 5.134999999999657,
+        "cycle_time_sim_s_p95": 5.421499999999625,
+        "success_cycle_time_s_p50": 5.129999999999657,
+        "wall_time_s_mean": 2.4246625,
+        "throughput_good_jobs_per_sim_hr": 606.2063988453621,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.125,
+        "ci95": [
+          -0.375,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 122.425,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 113.583,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 106.864,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 17,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "pcb_ffc_zif/g1_dex3_fixed [async 150ms]",
+      "family": "pcb_ffc_zif",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.15,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 2,
+          "TIMEOUT_OR_STALL": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 5.424999999999624,
+        "cycle_time_sim_s_p95": 5.698499999999594,
+        "success_cycle_time_s_p50": 5.419999999999625,
+        "wall_time_s_mean": 1.3137,
+        "throughput_good_jobs_per_sim_hr": 410.396716826294,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1,
+          "TIMEOUT_OR_STALL": 1,
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 5.534999999999613,
+        "cycle_time_sim_s_p95": 5.673999999999597,
+        "success_cycle_time_s_p50": 5.419999999999625,
+        "wall_time_s_mean": 1.1690125,
+        "throughput_good_jobs_per_sim_hr": 408.2558403266332,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1,
+          "TIMEOUT_OR_STALL": 1,
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 5.534999999999613,
+        "cycle_time_sim_s_p95": 5.673999999999597,
+        "success_cycle_time_s_p50": 5.419999999999625,
+        "wall_time_s_mean": 2.5520875,
+        "throughput_good_jobs_per_sim_hr": 408.2558403266332,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          -0.375,
+          0.375
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": 0.125,
+        "ci95": [
+          0.0,
+          0.375
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 100.224,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 92.763,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 130.873,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 19,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "handheld_tweezer_smd/g1_dex3_fixed",
+      "family": "handheld_tweezer_smd",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.5
+        ],
+        "good_parts_frac_mean": 0.25,
+        "stage_progress_mean": 0.625,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 4,
+          "FINE_FORCE_DAMAGE": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 9.52499999999985,
+        "cycle_time_sim_s_p95": 23.28199999999775,
+        "success_cycle_time_s_p50": 9.244999999999756,
+        "wall_time_s_mean": 2.3369999999999997,
+        "throughput_good_jobs_per_sim_hr": 71.11111111111332,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 4
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 17.725000000001053,
+        "cycle_time_sim_s_p95": 50.425000000016276,
+        "success_cycle_time_s_p50": 17.59500000000113,
+        "wall_time_s_mean": 4.2178125,
+        "throughput_good_jobs_per_sim_hr": 72.86711871267028,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 4
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 17.80500000000101,
+        "cycle_time_sim_s_p95": 50.050500000016484,
+        "success_cycle_time_s_p50": 17.75500000000104,
+        "wall_time_s_mean": 5.123150000000001,
+        "throughput_good_jobs_per_sim_hr": 73.0816077953607,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.25,
+        "ci95": [
+          -0.25,
+          0.75
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.25,
+        "ci95": [
+          -0.5,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 203.794,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 234.264,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 163.513,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 20,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "handheld_tweezer_smd/g1_dex3_fixed [async 150ms]",
+      "family": "handheld_tweezer_smd",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.15,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.5,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 4,
+          "FINE_FORCE_DAMAGE": 4
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 9.849999999999959,
+        "cycle_time_sim_s_p95": 15.981000000000488,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 2.1133625,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.8125,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 3
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 17.86000000000098,
+        "cycle_time_sim_s_p95": 44.29100000001398,
+        "success_cycle_time_s_p50": 17.760000000001035,
+        "wall_time_s_mean": 4.098225,
+        "throughput_good_jobs_per_sim_hr": 96.98275862067568,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.875,
+        "first_pass_yield_ci95": [
+          0.625,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.875,
+        "stage_progress_mean": 0.9375,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 17.895000000000962,
+        "cycle_time_sim_s_p95": 44.36100000001394,
+        "success_cycle_time_s_p50": 17.760000000001035,
+        "wall_time_s_mean": 4.5914874999999995,
+        "throughput_good_jobs_per_sim_hr": 140.34306081530613,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.875,
+        "ci95": [
+          0.625,
+          1.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.5,
+        "ci95": [
+          -0.875,
+          -0.125
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 181.208,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 162.231,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 170.619,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 17,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "handheld_driver_screw/g1_dex3_fixed",
+      "family": "handheld_driver_screw",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 9.144999999999722,
+        "cycle_time_sim_s_p95": 12.179500000000735,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 1.996925,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.875,
+        "first_pass_yield_ci95": [
+          0.625,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.875,
+        "stage_progress_mean": 0.9375,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 1.125,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 5.4749999999996195,
+        "cycle_time_sim_s_p95": 12.373500000000885,
+        "success_cycle_time_s_p50": 5.3799999999996295,
+        "wall_time_s_mean": 1.396925,
+        "throughput_good_jobs_per_sim_hr": 447.7611940298611,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.875,
+        "first_pass_yield_ci95": [
+          0.625,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.875,
+        "stage_progress_mean": 0.9375,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 1.125,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 5.4749999999996195,
+        "cycle_time_sim_s_p95": 12.17850000000082,
+        "success_cycle_time_s_p50": 5.3799999999996295,
+        "wall_time_s_mean": 1.6582124999999999,
+        "throughput_good_jobs_per_sim_hr": 450.16077170419135,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.875,
+        "ci95": [
+          0.625,
+          1.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 93.523,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 88.67,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 81.108,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 10,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "handheld_driver_screw/g1_dex3_fixed [async 150ms]",
+      "family": "handheld_driver_screw",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.15,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 6.489999999999507,
+        "cycle_time_sim_s_p95": 15.340000000000632,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 2.0861625,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.875,
+        "first_pass_yield_ci95": [
+          0.625,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.875,
+        "stage_progress_mean": 0.9375,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 1.125,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 5.489999999999617,
+        "cycle_time_sim_s_p95": 14.097000000000229,
+        "success_cycle_time_s_p50": 5.46999999999962,
+        "wall_time_s_mean": 1.538725,
+        "throughput_good_jobs_per_sim_hr": 441.17647058825156,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 1.125,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 5.489999999999617,
+        "cycle_time_sim_s_p95": 14.097000000000229,
+        "success_cycle_time_s_p50": 5.489999999999617,
+        "wall_time_s_mean": 1.8185250000000002,
+        "throughput_good_jobs_per_sim_hr": 504.2016806722875,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.125,
+        "ci95": [
+          0.0,
+          0.375
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 170.004,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 136.819,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 152.697,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 9,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "surgical_tissue_suture/g1_dex3_fixed",
+      "family": "surgical_tissue_suture",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5625,
+        "damage_scrap_rate": 0.375,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 3,
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 11.74000000000059,
+        "cycle_time_sim_s_p95": 16.591500000001563,
+        "success_cycle_time_s_p50": 11.74000000000059,
+        "wall_time_s_mean": 2.5305625000000003,
+        "throughput_good_jobs_per_sim_hr": 141.62077104641133,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.625,
+        "damage_scrap_rate": 0.375,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 3
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 10.69000000000024,
+        "cycle_time_sim_s_p95": 12.678500000000902,
+        "success_cycle_time_s_p50": 10.310000000000112,
+        "wall_time_s_mean": 1.9222750000000002,
+        "throughput_good_jobs_per_sim_hr": 203.9428959891165,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.75,
+        "first_pass_yield_ci95": [
+          0.5,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.75,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 11.65000000000056,
+        "cycle_time_sim_s_p95": 14.245500000001426,
+        "success_cycle_time_s_p50": 11.420000000000483,
+        "wall_time_s_mean": 3.9153125,
+        "throughput_good_jobs_per_sim_hr": 226.65267576074316,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.25,
+        "ci95": [
+          -0.25,
+          0.75
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.125,
+        "ci95": [
+          0.0,
+          0.375
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.125,
+        "ci95": [
+          -0.625,
+          0.375
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 142.784,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 181.417,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 93.01,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 18,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "surgical_tissue_suture/g1_dex3_fixed [async 150ms]",
+      "family": "surgical_tissue_suture",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.15,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.5,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 4
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 11.495000000000509,
+        "cycle_time_sim_s_p95": 13.949500000001327,
+        "success_cycle_time_s_p50": 13.29500000000111,
+        "wall_time_s_mean": 2.238,
+        "throughput_good_jobs_per_sim_hr": 150.89594467147867,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.6875,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 2,
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 12.52000000000085,
+        "cycle_time_sim_s_p95": 13.799500000001277,
+        "success_cycle_time_s_p50": 11.970000000000667,
+        "wall_time_s_mean": 2.328975,
+        "throughput_good_jobs_per_sim_hr": 179.76630380504125,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5625,
+        "damage_scrap_rate": 0.375,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 3,
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 14.110000000001381,
+        "cycle_time_sim_s_p95": 15.353000000001796,
+        "success_cycle_time_s_p50": 14.495000000001511,
+        "wall_time_s_mean": 4.4175625,
+        "throughput_good_jobs_per_sim_hr": 129.07852276800492,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          -0.5,
+          0.5
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": -0.125,
+        "ci95": [
+          -0.5,
+          0.25
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.125,
+        "ci95": [
+          -0.625,
+          0.375
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 182.621,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 184.799,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 160.976,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 20,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "bin_clearing/probe (lot)",
+      "family": "bin_clearing",
+      "robot": "probe",
+      "lot_mode": true,
+      "async_latency_s": 0.0,
+      "primary_metric": "good_parts_frac",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.5
+        ],
+        "good_parts_frac_mean": 0.4375,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.5,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 4,
+          "TIMEOUT_OR_STALL": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 10.5,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 53.525000000019446,
+        "cycle_time_sim_s_p95": 77.5335000000007,
+        "success_cycle_time_s_p50": 43.345000000007005,
+        "wall_time_s_mean": 2.1749,
+        "throughput_good_jobs_per_sim_hr": 15.459269120107459,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.375,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.75
+        ],
+        "good_parts_frac_mean": 0.78125,
+        "stage_progress_mean": 0.375,
+        "damage_scrap_rate": 0.375,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 2,
+          "FINE_FORCE_DAMAGE": 3
+        },
+        "availability": 1.0,
+        "mean_steps": 10.375,
+        "mean_probes_per_job": 0.875,
+        "cycle_time_sim_s_p50": 59.95500000002731,
+        "cycle_time_sim_s_p95": 84.67549999998405,
+        "success_cycle_time_s_p50": 51.20000000001661,
+        "wall_time_s_mean": 2.34695,
+        "throughput_good_jobs_per_sim_hr": 21.04729795568022,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.375,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.75
+        ],
+        "good_parts_frac_mean": 0.75,
+        "stage_progress_mean": 0.375,
+        "damage_scrap_rate": 0.375,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 2,
+          "FINE_FORCE_DAMAGE": 3
+        },
+        "availability": 1.0,
+        "mean_steps": 10.375,
+        "mean_probes_per_job": 0.875,
+        "cycle_time_sim_s_p50": 59.98500000002734,
+        "cycle_time_sim_s_p95": 86.52149999997975,
+        "success_cycle_time_s_p50": 51.20000000001661,
+        "wall_time_s_mean": 10.158425000000001,
+        "throughput_good_jobs_per_sim_hr": 20.767233919812607,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.3125,
+        "ci95": [
+          0.0,
+          0.6562
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": -0.0312,
+        "ci95": [
+          -0.0938,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.125,
+        "ci95": [
+          -0.375,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 152.509,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 182.662,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 202.588,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 85,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "bin_clearing/ur5e_2f85 (lot)",
+      "family": "bin_clearing",
+      "robot": "ur5e_2f85",
+      "lot_mode": true,
+      "async_latency_s": 0.0,
+      "primary_metric": "good_parts_frac",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.5
+        ],
+        "good_parts_frac_mean": 0.25,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.5,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1,
+          "SAFETY_FAULT": 5
+        },
+        "availability": 0.375,
+        "mean_steps": 5.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 34.1619999999962,
+        "cycle_time_sim_s_p95": 68.45619999999577,
+        "success_cycle_time_s_p50": 39.91200000000281,
+        "wall_time_s_mean": 3.7509625,
+        "throughput_good_jobs_per_sim_hr": 27.595511130190403,
+        "interlock_trips_total": 6,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.625
+        ],
+        "good_parts_frac_mean": 0.41666666666666663,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "SAFETY_FAULT": 6
+        },
+        "availability": 0.25,
+        "mean_steps": 4.625,
+        "mean_probes_per_job": 0.75,
+        "cycle_time_sim_s_p50": 34.894999999996685,
+        "cycle_time_sim_s_p95": 76.02949999999517,
+        "success_cycle_time_s_p50": 40.61100000000367,
+        "wall_time_s_mean": 4.072737500000001,
+        "throughput_good_jobs_per_sim_hr": 24.841120334526476,
+        "interlock_trips_total": 6,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.625
+        ],
+        "good_parts_frac_mean": 0.41666666666666663,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "SAFETY_FAULT": 6
+        },
+        "availability": 0.25,
+        "mean_steps": 5.0,
+        "mean_probes_per_job": 0.75,
+        "cycle_time_sim_s_p50": 34.894999999996685,
+        "cycle_time_sim_s_p95": 93.69519999995399,
+        "success_cycle_time_s_p50": 39.954000000002864,
+        "wall_time_s_mean": 7.5250375,
+        "throughput_good_jobs_per_sim_hr": 22.806028393509525,
+        "interlock_trips_total": 6,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.1667,
+        "ci95": [
+          -0.0833,
+          0.4583
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.5,
+        "ci95": [
+          -0.875,
+          -0.125
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 94.731,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 100.995,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 104.069,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 40,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "fixture_place/probe",
+      "family": "fixture_place",
+      "robot": "probe",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.75,
+        "first_pass_yield_ci95": [
+          0.5,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.75,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 3.375,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 12.569999999998473,
+        "cycle_time_sim_s_p95": 35.35025000000831,
+        "success_cycle_time_s_p50": 12.384999999998575,
+        "wall_time_s_mean": 1.058075,
+        "throughput_good_jobs_per_sim_hr": 149.7711829149801,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.75,
+        "first_pass_yield_ci95": [
+          0.5,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.75,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 1,
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 3.625,
+        "mean_probes_per_job": 0.875,
+        "cycle_time_sim_s_p50": 16.22249999999687,
+        "cycle_time_sim_s_p95": 34.83425000000007,
+        "success_cycle_time_s_p50": 15.832499999996664,
+        "wall_time_s_mean": 1.1034125,
+        "throughput_good_jobs_per_sim_hr": 139.72443236950426,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.625,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 2,
+          "CONTACT_ESTABLISHMENT": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 4.625,
+        "mean_probes_per_job": 0.875,
+        "cycle_time_sim_s_p50": 16.609999999997317,
+        "cycle_time_sim_s_p95": 39.01849999999976,
+        "success_cycle_time_s_p50": 15.69499999999674,
+        "wall_time_s_mean": 4.4925999999999995,
+        "throughput_good_jobs_per_sim_hr": 98.28278140271053,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": -0.125,
+        "ci95": [
+          -0.375,
+          0.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": -0.125,
+        "ci95": [
+          -0.375,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 111.201,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 174.046,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 106.817,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 37,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "fixture_place/ur5e_2f85",
+      "family": "fixture_place",
+      "robot": "ur5e_2f85",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.625,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 3
+        },
+        "availability": 1.0,
+        "mean_steps": 4.25,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 11.913999999998836,
+        "cycle_time_sim_s_p95": 41.05054999999503,
+        "success_cycle_time_s_p50": 11.520999999999054,
+        "wall_time_s_mean": 4.4641625000000005,
+        "throughput_good_jobs_per_sim_hr": 104.56908821564394,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.625,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 2,
+          "SAFETY_FAULT": 1
+        },
+        "availability": 0.875,
+        "mean_steps": 4.0,
+        "mean_probes_per_job": 0.875,
+        "cycle_time_sim_s_p50": 20.91850000000258,
+        "cycle_time_sim_s_p95": 40.954999999995245,
+        "success_cycle_time_s_p50": 11.686999999998962,
+        "wall_time_s_mean": 4.602125,
+        "throughput_good_jobs_per_sim_hr": 98.40528764411808,
+        "interlock_trips_total": 1,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.625,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 2,
+          "SAFETY_FAULT": 1
+        },
+        "availability": 0.875,
+        "mean_steps": 4.0,
+        "mean_probes_per_job": 0.875,
+        "cycle_time_sim_s_p50": 20.936000000002604,
+        "cycle_time_sim_s_p95": 40.954999999995245,
+        "success_cycle_time_s_p50": 11.686999999998962,
+        "wall_time_s_mean": 7.3233,
+        "throughput_good_jobs_per_sim_hr": 98.38646202282095,
+        "interlock_trips_total": 1,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 152.087,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 113.65,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 82.384,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 32,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "tight_insert/gen3_2f85",
+      "family": "tight_insert",
+      "robot": "gen3_2f85",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "CONTACT_ESTABLISHMENT": 3,
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 3.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 31.134000000007106,
+        "cycle_time_sim_s_p95": 50.303199999973465,
+        "success_cycle_time_s_p50": 20.23850000000175,
+        "wall_time_s_mean": 8.15285,
+        "throughput_good_jobs_per_sim_hr": 55.323971800150375,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "CONTACT_ESTABLISHMENT": 3,
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 3.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 31.03150000000651,
+        "cycle_time_sim_s_p95": 47.508049999979974,
+        "success_cycle_time_s_p50": 17.334999999998203,
+        "wall_time_s_mean": 7.368037500000001,
+        "throughput_good_jobs_per_sim_hr": 59.204927165612055,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.375,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.75
+        ],
+        "good_parts_frac_mean": 0.375,
+        "stage_progress_mean": 0.375,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "CONTACT_ESTABLISHMENT": 4,
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 3.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 37.13050000000416,
+        "cycle_time_sim_s_p95": 43.69654999998886,
+        "success_cycle_time_s_p50": 17.01299999999781,
+        "wall_time_s_mean": 7.8929875,
+        "throughput_good_jobs_per_sim_hr": 42.53576154767384,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": -0.125,
+        "ci95": [
+          -0.375,
+          0.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": -0.125,
+        "ci95": [
+          -0.375,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 85.36,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 72.326,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 64.045,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 24,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "tight_insert/ur5e_2f85",
+      "family": "tight_insert",
+      "robot": "ur5e_2f85",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 1,
+          "FINE_FORCE_DAMAGE": 1,
+          "CONTACT_ESTABLISHMENT": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 3.125,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 29.497500000004287,
+        "cycle_time_sim_s_p95": 40.19759999999702,
+        "success_cycle_time_s_p50": 18.268999999999345,
+        "wall_time_s_mean": 6.9915,
+        "throughput_good_jobs_per_sim_hr": 62.84779050736487,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 2,
+          "CONTACT_ESTABLISHMENT": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 2.875,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 29.106500000004758,
+        "cycle_time_sim_s_p95": 45.25324999998523,
+        "success_cycle_time_s_p50": 20.601000000002195,
+        "wall_time_s_mean": 7.420637500000001,
+        "throughput_good_jobs_per_sim_hr": 59.247799808269114,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 2,
+          "CONTACT_ESTABLISHMENT": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 2.875,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 29.24350000000493,
+        "cycle_time_sim_s_p95": 45.25324999998523,
+        "success_cycle_time_s_p50": 20.33350000000187,
+        "wall_time_s_mean": 7.7128,
+        "throughput_good_jobs_per_sim_hr": 59.07353013570638,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          -0.375,
+          0.375
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": 0.125,
+        "ci95": [
+          0.0,
+          0.375
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 69.631,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 57.622,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 56.59,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 23,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "peg_insert/ur5e_2f85",
+      "family": "peg_insert",
+      "robot": "ur5e_2f85",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.375,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.75
+        ],
+        "good_parts_frac_mean": 0.375,
+        "stage_progress_mean": 0.375,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 3,
+          "CONTACT_ESTABLISHMENT": 1,
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 15.840499999996673,
+        "cycle_time_sim_s_p95": 23.930050000006265,
+        "success_cycle_time_s_p50": 15.510999999996843,
+        "wall_time_s_mean": 4.37705,
+        "throughput_good_jobs_per_sim_hr": 74.83266584443301,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.375,
+        "first_pass_yield_ci95": [
+          0.12187500000000018,
+          0.75
+        ],
+        "good_parts_frac_mean": 0.375,
+        "stage_progress_mean": 0.375,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1,
+          "TIMEOUT_OR_STALL": 4
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 17.010999999997807,
+        "cycle_time_sim_s_p95": 21.38125000000315,
+        "success_cycle_time_s_p50": 15.196999999997017,
+        "wall_time_s_mean": 4.4174875,
+        "throughput_good_jobs_per_sim_hr": 75.7570443529468,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.375,
+        "first_pass_yield_ci95": [
+          0.12187500000000018,
+          0.75
+        ],
+        "good_parts_frac_mean": 0.375,
+        "stage_progress_mean": 0.375,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1,
+          "TIMEOUT_OR_STALL": 4
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 17.103499999997922,
+        "cycle_time_sim_s_p95": 21.90710000000379,
+        "success_cycle_time_s_p50": 15.196999999997017,
+        "wall_time_s_mean": 5.5920749999999995,
+        "throughput_good_jobs_per_sim_hr": 75.2324892898217,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          -0.5,
+          0.5
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          -0.375,
+          0.375
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 152.363,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 147.579,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 139.057,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 16,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "drawer_open/probe",
+      "family": "drawer_open",
+      "robot": "probe",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 8.929999999999652,
+        "cycle_time_sim_s_p95": 8.966499999999664,
+        "success_cycle_time_s_p50": 8.929999999999652,
+        "wall_time_s_mean": 0.2049875,
+        "throughput_good_jobs_per_sim_hr": 402.85354595049824,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 8.929999999999652,
+        "cycle_time_sim_s_p95": 8.966499999999664,
+        "success_cycle_time_s_p50": 8.929999999999652,
+        "wall_time_s_mean": 0.1979375,
+        "throughput_good_jobs_per_sim_hr": 402.85354595049824,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 8.929999999999652,
+        "cycle_time_sim_s_p95": 8.966499999999664,
+        "success_cycle_time_s_p50": 8.929999999999652,
+        "wall_time_s_mean": 1.10675,
+        "throughput_good_jobs_per_sim_hr": 402.85354595049824,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 182.519,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 174.012,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 152.404,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 8,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "pouch_transfer/ur5e_2f85",
+      "family": "pouch_transfer",
+      "robot": "ur5e_2f85",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.625
+        ],
+        "good_parts_frac_mean": 0.25,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "CONTACT_ESTABLISHMENT": 1,
+          "SAFETY_FAULT": 4,
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 0.5,
+        "mean_steps": 4.25,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 23.716500000006,
+        "cycle_time_sim_s_p95": 47.74609999997942,
+        "success_cycle_time_s_p50": 11.854999999998869,
+        "wall_time_s_mean": 7.6263125,
+        "throughput_good_jobs_per_sim_hr": 31.87053480528343,
+        "interlock_trips_total": 4,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.625
+        ],
+        "good_parts_frac_mean": 0.25,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.375,
+        "failure_taxonomy": {
+          "SAFETY_FAULT": 4,
+          "FINE_FORCE_DAMAGE": 2
+        },
+        "availability": 0.5,
+        "mean_steps": 3.75,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 26.83750000000982,
+        "cycle_time_sim_s_p95": 45.624249999984194,
+        "success_cycle_time_s_p50": 13.266999999998086,
+        "wall_time_s_mean": 7.4469125,
+        "throughput_good_jobs_per_sim_hr": 32.9545090464677,
+        "interlock_trips_total": 4,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "SAFETY_FAULT": 3,
+          "CONTACT_ESTABLISHMENT": 1
+        },
+        "availability": 0.625,
+        "mean_steps": 3.5,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 17.685000000001025,
+        "cycle_time_sim_s_p95": 57.48334999999373,
+        "success_cycle_time_s_p50": 13.069999999998196,
+        "wall_time_s_mean": 7.8444375,
+        "throughput_good_jobs_per_sim_hr": 72.45210111093303,
+        "interlock_trips_total": 7,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.25,
+        "ci95": [
+          -0.5,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 70.456,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 78.076,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 56.94,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 28,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "kitting_pocket/ur5e_2f85",
+      "family": "kitting_pocket",
+      "robot": "ur5e_2f85",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 2,
+          "CONTACT_ESTABLISHMENT": 1,
+          "TIMEOUT_OR_STALL": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 8.75,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 66.65499999995421,
+        "cycle_time_sim_s_p95": 141.18565000031006,
+        "success_cycle_time_s_p50": 61.029499999950396,
+        "wall_time_s_mean": 18.294562499999998,
+        "throughput_good_jobs_per_sim_hr": 23.938239342478422,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.375,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.75
+        ],
+        "good_parts_frac_mean": 0.375,
+        "stage_progress_mean": 0.375,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "CONTACT_ESTABLISHMENT": 3,
+          "TIMEOUT_OR_STALL": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 9.75,
+        "mean_probes_per_job": 2.375,
+        "cycle_time_sim_s_p50": 68.88249999996485,
+        "cycle_time_sim_s_p95": 141.56155000031185,
+        "success_cycle_time_s_p50": 67.89299999996013,
+        "wall_time_s_mean": 19.4760875,
+        "throughput_good_jobs_per_sim_hr": 16.19428341794397,
+        "interlock_trips_total": 2,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.5
+        ],
+        "good_parts_frac_mean": 0.25,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "TIMEOUT_OR_STALL": 2,
+          "SAFETY_FAULT": 3,
+          "CONTACT_ESTABLISHMENT": 1
+        },
+        "availability": 0.625,
+        "mean_steps": 8.625,
+        "mean_probes_per_job": 1.75,
+        "cycle_time_sim_s_p50": 67.32999999995744,
+        "cycle_time_sim_s_p95": 105.85520000014138,
+        "success_cycle_time_s_p50": 62.748499999958554,
+        "wall_time_s_mean": 22.2424875,
+        "throughput_good_jobs_per_sim_hr": 12.403164874235973,
+        "interlock_trips_total": 3,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": -0.25,
+        "ci95": [
+          -0.75,
+          0.25
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": -0.125,
+        "ci95": [
+          -0.375,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.25,
+        "ci95": [
+          -0.5,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 35.255,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 40.445,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 36.038,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 70,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "connector_insert/ur5e_2f85",
+      "family": "connector_insert",
+      "robot": "ur5e_2f85",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.125,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.375
+        ],
+        "good_parts_frac_mean": 0.125,
+        "stage_progress_mean": 0.125,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "CONTACT_ESTABLISHMENT": 4,
+          "TIMEOUT_OR_STALL": 3
+        },
+        "availability": 1.0,
+        "mean_steps": 7.25,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 55.11049999996226,
+        "cycle_time_sim_s_p95": 60.2852999999502,
+        "success_cycle_time_s_p50": 15.688999999996744,
+        "wall_time_s_mean": 10.823475,
+        "throughput_good_jobs_per_sim_hr": 8.920717126543915,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.5
+        ],
+        "good_parts_frac_mean": 0.25,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "CONTACT_ESTABLISHMENT": 3,
+          "TIMEOUT_OR_STALL": 3
+        },
+        "availability": 1.0,
+        "mean_steps": 6.5,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 48.64849999997732,
+        "cycle_time_sim_s_p95": 55.294649999961834,
+        "success_cycle_time_s_p50": 16.347499999997982,
+        "wall_time_s_mean": 8.84245,
+        "throughput_good_jobs_per_sim_hr": 21.09649007147543,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.5
+        ],
+        "good_parts_frac_mean": 0.25,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "CONTACT_ESTABLISHMENT": 4,
+          "TIMEOUT_OR_STALL": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 6.5,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 52.36749999996866,
+        "cycle_time_sim_s_p95": 60.266799999950244,
+        "success_cycle_time_s_p50": 16.347499999997982,
+        "wall_time_s_mean": 11.0944375,
+        "throughput_good_jobs_per_sim_hr": 20.02831781603555,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.125,
+        "ci95": [
+          0.0,
+          0.375
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 49.009,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 44.911,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 60.758,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 52,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "door_open/ur5e_2f85",
+      "family": "door_open",
+      "robot": "ur5e_2f85",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 0.5,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 4
+        },
+        "availability": 1.0,
+        "mean_steps": 3.25,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 39.37700000000415,
+        "cycle_time_sim_s_p95": 51.9261000000175,
+        "success_cycle_time_s_p50": 21.402999999997775,
+        "wall_time_s_mean": 2.8760624999999997,
+        "throughput_good_jobs_per_sim_hr": 50.07023741636635,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.75,
+        "first_pass_yield_ci95": [
+          0.375,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.75,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 2.5,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 32.91099999999426,
+        "cycle_time_sim_s_p95": 54.282400000020374,
+        "success_cycle_time_s_p50": 30.86299999999455,
+        "wall_time_s_mean": 2.54515,
+        "throughput_good_jobs_per_sim_hr": 82.56943860426459,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.75,
+        "first_pass_yield_ci95": [
+          0.375,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.75,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.25,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 2
+        },
+        "availability": 1.0,
+        "mean_steps": 2.5,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 32.91099999999426,
+        "cycle_time_sim_s_p95": 54.27040000002036,
+        "success_cycle_time_s_p50": 30.86299999999455,
+        "wall_time_s_mean": 3.1163625,
+        "throughput_good_jobs_per_sim_hr": 82.56943860426459,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.625
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.25,
+        "ci95": [
+          -0.625,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 164.857,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 124.079,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 154.722,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 20,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "smt_micro_solder/probe",
+      "family": "smt_micro_solder",
+      "robot": "probe",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.0,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 10.820000000000283,
+        "cycle_time_sim_s_p95": 10.820000000000283,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 0.293725,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.875,
+        "first_pass_yield_ci95": [
+          0.625,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.875,
+        "stage_progress_mean": 0.9375,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 10.475000000000168,
+        "cycle_time_sim_s_p95": 10.799000000000275,
+        "success_cycle_time_s_p50": 10.48000000000017,
+        "wall_time_s_mean": 0.27475000000000005,
+        "throughput_good_jobs_per_sim_hr": 300.42918454935136,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.875,
+        "first_pass_yield_ci95": [
+          0.625,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.875,
+        "stage_progress_mean": 0.9375,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 10.475000000000168,
+        "cycle_time_sim_s_p95": 10.799000000000275,
+        "success_cycle_time_s_p50": 10.48000000000017,
+        "wall_time_s_mean": 1.0950125000000002,
+        "throughput_good_jobs_per_sim_hr": 300.42918454935136,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.875,
+        "ci95": [
+          0.625,
+          1.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 87.139,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 85.6,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 78.154,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 17,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "wafer_die_bond/probe",
+      "family": "wafer_die_bond",
+      "robot": "probe",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.0,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 10.42000000000015,
+        "cycle_time_sim_s_p95": 10.42000000000015,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 0.269175,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 11.570000000000533,
+        "cycle_time_sim_s_p95": 11.726000000000585,
+        "success_cycle_time_s_p50": 11.570000000000533,
+        "wall_time_s_mean": 0.355175,
+        "throughput_good_jobs_per_sim_hr": 312.601758384877,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 11.525000000000517,
+        "cycle_time_sim_s_p95": 11.626000000000552,
+        "success_cycle_time_s_p50": 11.525000000000517,
+        "wall_time_s_mean": 1.2284125000000001,
+        "throughput_good_jobs_per_sim_hr": 313.8964577656539,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 142.664,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 134.618,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 79.774,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 16,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "micro_wire_harness/probe",
+      "family": "micro_wire_harness",
+      "robot": "probe",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.25,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.5
+        ],
+        "good_parts_frac_mean": 0.25,
+        "stage_progress_mean": 0.25,
+        "damage_scrap_rate": 0.75,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 6
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 6.634999999999492,
+        "cycle_time_sim_s_p95": 6.666499999999488,
+        "success_cycle_time_s_p50": 6.619999999999493,
+        "wall_time_s_mean": 0.1376875,
+        "throughput_good_jobs_per_sim_hr": 135.5421686747092,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 11.785000000000604,
+        "cycle_time_sim_s_p95": 11.820000000000617,
+        "success_cycle_time_s_p50": 11.785000000000604,
+        "wall_time_s_mean": 0.25005,
+        "throughput_good_jobs_per_sim_hr": 305.4406617880848,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 11.785000000000604,
+        "cycle_time_sim_s_p95": 11.820000000000617,
+        "success_cycle_time_s_p50": 11.785000000000604,
+        "wall_time_s_mean": 1.1838875,
+        "throughput_good_jobs_per_sim_hr": 305.4406617880848,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.75,
+        "ci95": [
+          0.5,
+          1.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.75,
+        "ci95": [
+          -1.0,
+          -0.5
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 102.394,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 114.661,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 170.41,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 16,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "hrc_shared_assembly/probe",
+      "family": "hrc_shared_assembly",
+      "robot": "probe",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 9.569999999999865,
+        "cycle_time_sim_s_p95": 9.702999999999909,
+        "success_cycle_time_s_p50": 9.569999999999865,
+        "wall_time_s_mean": 0.32815,
+        "throughput_good_jobs_per_sim_hr": 375.78288100209284,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 35.109999999996944,
+        "cycle_time_sim_s_p95": 47.83350000001249,
+        "success_cycle_time_s_p50": 35.109999999996944,
+        "wall_time_s_mean": 1.26195,
+        "throughput_good_jobs_per_sim_hr": 97.5675858798016,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 26.04999999999644,
+        "cycle_time_sim_s_p95": 28.039999999995338,
+        "success_cycle_time_s_p50": 26.04999999999644,
+        "wall_time_s_mean": 1.72805,
+        "throughput_good_jobs_per_sim_hr": 136.4670204700724,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 151.385,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 136.411,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 175.438,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 8,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "micro_optical_align/probe",
+      "family": "micro_optical_align",
+      "robot": "probe",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.0,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 10.340000000000122,
+        "cycle_time_sim_s_p95": 10.340000000000122,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 0.47092500000000004,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 11.53000000000052,
+        "cycle_time_sim_s_p95": 11.53000000000052,
+        "success_cycle_time_s_p50": 11.53000000000052,
+        "wall_time_s_mean": 0.2940625,
+        "throughput_good_jobs_per_sim_hr": 312.22896790978643,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 11.53000000000052,
+        "cycle_time_sim_s_p95": 11.53000000000052,
+        "success_cycle_time_s_p50": 11.53000000000052,
+        "wall_time_s_mean": 1.232275,
+        "throughput_good_jobs_per_sim_hr": 312.22896790978643,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 91.454,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 89.552,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 172.351,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 16,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "bimanual_cable_cinch/g1_dex3_fixed",
+      "family": "bimanual_cable_cinch",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 3.1799999999998714,
+        "cycle_time_sim_s_p95": 3.2394999999998646,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 0.969625,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.8125,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 3
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 8.139999999999388,
+        "cycle_time_sim_s_p95": 8.238499999999421,
+        "success_cycle_time_s_p50": 8.149999999999391,
+        "wall_time_s_mean": 1.5722125,
+        "throughput_good_jobs_per_sim_hr": 277.22162328663734,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.375,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.75
+        ],
+        "good_parts_frac_mean": 0.375,
+        "stage_progress_mean": 0.6875,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 5
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 8.11499999999938,
+        "cycle_time_sim_s_p95": 8.238499999999421,
+        "success_cycle_time_s_p50": 8.179999999999401,
+        "wall_time_s_mean": 1.9346125,
+        "throughput_good_jobs_per_sim_hr": 166.64095047061912,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.375,
+        "ci95": [
+          0.125,
+          0.75
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": -0.25,
+        "ci95": [
+          -0.625,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 89.971,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 88.597,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 77.568,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 21,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    },
+    {
+      "cell": "bimanual_cable_cinch/g1_dex3_fixed [async 150ms]",
+      "family": "bimanual_cable_cinch",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.15,
+      "primary_metric": "success",
+      "n": 8,
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 3.3149999999998565,
+        "cycle_time_sim_s_p95": 3.3529999999998523,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 0.8461625,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.625,
+        "first_pass_yield_ci95": [
+          0.25,
+          0.878124999999983
+        ],
+        "good_parts_frac_mean": 0.625,
+        "stage_progress_mean": 0.8125,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 2,
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 8.379999999999468,
+        "cycle_time_sim_s_p95": 8.50649999999951,
+        "success_cycle_time_s_p50": 8.489999999999505,
+        "wall_time_s_mean": 1.4625,
+        "throughput_good_jobs_per_sim_hr": 273.97260273974393,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "learned_gated": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.5,
+        "first_pass_yield_ci95": [
+          0.125,
+          0.875
+        ],
+        "good_parts_frac_mean": 0.5,
+        "stage_progress_mean": 0.75,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 3,
+          "FINE_FORCE_DAMAGE": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 8.379999999999468,
+        "cycle_time_sim_s_p95": 8.502999999999508,
+        "success_cycle_time_s_p50": 8.434999999999487,
+        "wall_time_s_mean": 1.904725,
+        "throughput_good_jobs_per_sim_hr": 219.31160523912493,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "delta_learned_vs_scripted": {
+        "mean": 0.5,
+        "ci95": [
+          0.125,
+          0.875
+        ]
+      },
+      "delta_learned_vs_adaptive": {
+        "mean": -0.125,
+        "ci95": [
+          -0.375,
+          0.0
+        ]
+      },
+      "delta_damage_vs_scripted": {
+        "mean": -0.875,
+        "ci95": [
+          -1.0,
+          -0.625
+        ]
+      },
+      "registry": {
+        "loaded_models": 3,
+        "verifications": [
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s0.pt",
+            "ok": true,
+            "sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "expected_sha256": "3528503846f4e0e6a474ea9acadf67ba0a1d67c809318e69db0efd57f6f97cb5",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 129.019,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s1.pt",
+            "ok": true,
+            "sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "expected_sha256": "11ca7c49a5825075fb31449fba1fb4d4d656cd603fde5945789c7829bab35aaa",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 74.912,
+            "errors": []
+          },
+          {
+            "path": "results/factory/models_v7/checkpoints/physmem_v2_fullstack_typed_s2.pt",
+            "ok": true,
+            "sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "expected_sha256": "27691150bfe852c88887325653dc5ccd22608a2dd249e677b4eb0d3bd6dbd4d8",
+            "schema": "unknown",
+            "variant": "typed",
+            "n_params": 7821107,
+            "finite_weights": true,
+            "smoke_latency_ms": 74.402,
+            "errors": []
+          }
+        ],
+        "trusted_families": [
+          "bimanual_cable_cinch",
+          "bin_clearing",
+          "connector_insert",
+          "drawer_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "hrc_shared_assembly",
+          "kitting_pocket",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "pcb_ffc_zif",
+          "peg_insert",
+          "pouch_transfer",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "surgical_tissue_suture",
+          "tight_insert",
+          "twist_lock",
+          "wafer_die_bond"
+        ],
+        "damage_trusted_families": [
+          "bimanual_cable_cinch",
+          "door_open",
+          "fixture_place",
+          "handheld_driver_screw",
+          "handheld_tweezer_smd",
+          "micro_optical_align",
+          "micro_wire_harness",
+          "small_peg_insert",
+          "smt_micro_solder",
+          "wafer_die_bond"
+        ],
+        "inference_calls": 20,
+        "fallback_count": 0,
+        "last_error": null
+      },
+      "estop_latched": false
+    }
+  ],
+  "closed_loop_ablation": [
+    {
+      "cell": "pcb_ffc_zif/g1_dex3_fixed",
+      "family": "pcb_ffc_zif",
+      "robot": "g1_dex3_fixed",
+      "n": 8,
+      "typed": {
+        "score": 0.875,
+        "damage": 0.125,
+        "inf_calls": 17
+      },
+      "generic": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 16
+      },
+      "nomem": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 16
+      }
+    },
+    {
+      "cell": "pcb_ffc_zif/g1_dex3_fixed [async 150ms]",
+      "family": "pcb_ffc_zif",
+      "robot": "g1_dex3_fixed",
+      "n": 8,
+      "typed": {
+        "score": 0.625,
+        "damage": 0.125,
+        "inf_calls": 19
+      },
+      "generic": {
+        "score": 0.5,
+        "damage": 0.0,
+        "inf_calls": 20
+      },
+      "nomem": {
+        "score": 0.625,
+        "damage": 0.0,
+        "inf_calls": 19
+      }
+    },
+    {
+      "cell": "handheld_tweezer_smd/g1_dex3_fixed [async 150ms]",
+      "family": "handheld_tweezer_smd",
+      "robot": "g1_dex3_fixed",
+      "n": 8,
+      "typed": {
+        "score": 0.875,
+        "damage": 0.0,
+        "inf_calls": 17
+      },
+      "generic": {
+        "score": 0.625,
+        "damage": 0.0,
+        "inf_calls": 19
+      },
+      "nomem": {
+        "score": 0.5,
+        "damage": 0.125,
+        "inf_calls": 20
+      }
+    },
+    {
+      "cell": "handheld_driver_screw/g1_dex3_fixed [async 150ms]",
+      "family": "handheld_driver_screw",
+      "robot": "g1_dex3_fixed",
+      "n": 8,
+      "typed": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 9
+      },
+      "generic": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 9
+      },
+      "nomem": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 9
+      }
+    },
+    {
+      "cell": "bimanual_cable_cinch/g1_dex3_fixed [async 150ms]",
+      "family": "bimanual_cable_cinch",
+      "robot": "g1_dex3_fixed",
+      "n": 8,
+      "typed": {
+        "score": 0.5,
+        "damage": 0.125,
+        "inf_calls": 20
+      },
+      "generic": {
+        "score": 0.625,
+        "damage": 0.125,
+        "inf_calls": 19
+      },
+      "nomem": {
+        "score": 0.625,
+        "damage": 0.125,
+        "inf_calls": 19
+      }
+    },
+    {
+      "cell": "bin_clearing/probe (lot)",
+      "family": "bin_clearing",
+      "robot": "probe",
+      "n": 8,
+      "typed": {
+        "score": 0.75,
+        "damage": 0.375,
+        "inf_calls": 85
+      },
+      "generic": {
+        "score": 0.7188,
+        "damage": 0.375,
+        "inf_calls": 88
+      },
+      "nomem": {
+        "score": 0.7812,
+        "damage": 0.375,
+        "inf_calls": 89
+      }
+    },
+    {
+      "cell": "fixture_place/probe",
+      "family": "fixture_place",
+      "robot": "probe",
+      "n": 8,
+      "typed": {
+        "score": 0.625,
+        "damage": 0.0,
+        "inf_calls": 37
+      },
+      "generic": {
+        "score": 0.875,
+        "damage": 0.0,
+        "inf_calls": 34
+      },
+      "nomem": {
+        "score": 0.625,
+        "damage": 0.0,
+        "inf_calls": 37
+      }
+    },
+    {
+      "cell": "smt_micro_solder/probe",
+      "family": "smt_micro_solder",
+      "robot": "probe",
+      "n": 8,
+      "typed": {
+        "score": 0.875,
+        "damage": 0.0,
+        "inf_calls": 17
+      },
+      "generic": {
+        "score": 0.75,
+        "damage": 0.125,
+        "inf_calls": 18
+      },
+      "nomem": {
+        "score": 0.75,
+        "damage": 0.125,
+        "inf_calls": 18
+      }
+    },
+    {
+      "cell": "wafer_die_bond/probe",
+      "family": "wafer_die_bond",
+      "robot": "probe",
+      "n": 8,
+      "typed": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 16
+      },
+      "generic": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 16
+      },
+      "nomem": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 16
+      }
+    },
+    {
+      "cell": "micro_optical_align/probe",
+      "family": "micro_optical_align",
+      "robot": "probe",
+      "n": 8,
+      "typed": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 16
+      },
+      "generic": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 16
+      },
+      "nomem": {
+        "score": 1.0,
+        "damage": 0.0,
+        "inf_calls": 16
+      }
+    }
+  ],
+  "aggregate": {
+    "cells_total": 27,
+    "total_paired_jobs": 216,
+    "mean_scripted": 0.3542,
+    "mean_adaptive": 0.6786,
+    "mean_learned": 0.6728,
+    "mean_delta_vs_scripted": 0.3187,
+    "mean_delta_vs_adaptive": -0.0058,
+    "mean_scripted_damage": 0.4444,
+    "mean_adaptive_damage": 0.1111,
+    "mean_learned_damage": 0.0787,
+    "total_inference_calls": 679,
+    "total_fallbacks": 0,
+    "estop_count": 0
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "bin_clearing": {
+    "auc": 0.9647,
+    "success_auc": 0.9647,
+    "damage_auc": 0.8698,
+    "trusted": true
+  },
+  "connector_insert": {
+    "auc": 0.9293,
+    "success_auc": 0.9293,
+    "damage_auc": null,
+    "trusted": true
+  },
+  "door_open": {
+    "auc": 0.7161,
+    "success_auc": 0.7161,
+    "damage_auc": 0.879,
+    "trusted": false
+  },
+  "drawer_open": {
+    "auc": 0.8176,
+    "success_auc": 0.8176,
+    "damage_auc": 0.7115,
+    "trusted": true
+  },
+  "fixture_place": {
+    "auc": 0.9446,
+    "success_auc": 0.9446,
+    "damage_auc": 0.3507,
+    "trusted": true
+  },
+  "handheld_driver_screw": {
+    "auc": 0.4953,
+    "success_auc": 0.4953,
+    "damage_auc": 0.8084,
+    "trusted": false
+  },
+  "handheld_tweezer_smd": {
+    "auc": 0.5273,
+    "success_auc": 0.5273,
+    "damage_auc": 0.9484,
+    "trusted": false
+  },
+  "kitting_pocket": {
+    "auc": 0.8818,
+    "success_auc": 0.8818,
+    "damage_auc": 0.9669,
+    "trusted": true
+  },
+  "pcb_ffc_zif": {
+    "auc": 0.9272,
+    "success_auc": 0.9272,
+    "damage_auc": 0.6316,
+    "trusted": true
+  },
+  "peg_insert": {
+    "auc": 0.8475,
+    "success_auc": 0.8475,
+    "damage_auc": 0.1875,
+    "trusted": true
+  },
+  "pouch_transfer": {
+    "auc": 0.9964,
+    "success_auc": 0.9964,
+    "damage_auc": 0.8986,
+    "trusted": true
+  },
+  "small_peg_insert": {
+    "auc": 0.8423,
+    "success_auc": 0.8423,
+    "damage_auc": 0.8902,
+    "trusted": true
+  },
+  "surgical_tissue_suture": {
+    "auc": 0.8762,
+    "success_auc": 0.8762,
+    "damage_auc": 0.6321,
+    "trusted": true
+  },
+  "tight_insert": {
+    "auc": 0.879,
+    "success_auc": 0.879,
+    "damage_auc": 0.8114,
+    "trusted": true
+  },
+  "twist_lock": {
+    "auc": 0.7894,
+    "success_auc": 0.7894,
+    "damage_auc": 0.7455,
+    "trusted": true
+  }
+}

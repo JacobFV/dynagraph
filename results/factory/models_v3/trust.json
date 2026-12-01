@@ -1,0 +1,107 @@
+{
+  "bin_clearing": {
+    "auc": 0.9539,
+    "success_auc": 0.9539,
+    "damage_auc": 0.9146,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "connector_insert": {
+    "auc": 0.9388,
+    "success_auc": 0.9388,
+    "damage_auc": null,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "door_open": {
+    "auc": 0.7399,
+    "success_auc": 0.7399,
+    "damage_auc": 0.9156,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "drawer_open": {
+    "auc": 0.8149,
+    "success_auc": 0.8149,
+    "damage_auc": 0.64,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "fixture_place": {
+    "auc": 0.9489,
+    "success_auc": 0.9489,
+    "damage_auc": 0.3208,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "handheld_driver_screw": {
+    "auc": 0.7946,
+    "success_auc": 0.7946,
+    "damage_auc": 0.9429,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "handheld_tweezer_smd": {
+    "auc": 0.8875,
+    "success_auc": 0.8875,
+    "damage_auc": 0.9722,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "kitting_pocket": {
+    "auc": 0.8532,
+    "success_auc": 0.8532,
+    "damage_auc": 0.9722,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "pcb_ffc_zif": {
+    "auc": 0.9044,
+    "success_auc": 0.9044,
+    "damage_auc": 0.6867,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "peg_insert": {
+    "auc": 0.8106,
+    "success_auc": 0.8106,
+    "damage_auc": 0.2857,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "pouch_transfer": {
+    "auc": 0.9949,
+    "success_auc": 0.9949,
+    "damage_auc": 0.9242,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "small_peg_insert": {
+    "auc": 0.9062,
+    "success_auc": 0.9062,
+    "damage_auc": 0.8857,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "surgical_tissue_suture": {
+    "auc": 0.8632,
+    "success_auc": 0.8632,
+    "damage_auc": 0.6528,
+    "trusted": true,
+    "damage_trusted": false
+  },
+  "tight_insert": {
+    "auc": 0.8813,
+    "success_auc": 0.8813,
+    "damage_auc": 0.8418,
+    "trusted": true,
+    "damage_trusted": true
+  },
+  "twist_lock": {
+    "auc": 0.8177,
+    "success_auc": 0.8177,
+    "damage_auc": 0.7408,
+    "trusted": true,
+    "damage_trusted": false
+  }
+}

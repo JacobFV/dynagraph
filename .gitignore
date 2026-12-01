@@ -5,7 +5,10 @@ results/**/*.pt
 results/**/*.npz
 data/
 ckpt/
-assets/
+/assets/
+results/factory/data/
+results/factory/visuomotor_s1*/demos_*.pt
+results/factory/dynagraph_developmental_journey_infographic.*
 logs/
 *.pt
 *.safetensors

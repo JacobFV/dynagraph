@@ -69,12 +69,18 @@ def _move(ctx, eff, pts, v, q=None, gripper=None, stop_last=True, until=None, ma
         p0 = ref[0]
     q = q0 if q is None else q
     wps, durations, prev, qprev = [], [], np.asarray(p0, float), q0
+    if not np.isfinite(prev).all():
+        return 'unstable'
     for i, p in enumerate(pts):
+        pa = np.asarray(p, float)
+        if not np.isfinite(pa).all():
+            return 'unstable'
         qq = q if not isinstance(q, list) else q[i]
         ang = float(np.linalg.norm(quat_err(qq, qprev)))
-        durations.append(_T(float(np.linalg.norm(np.asarray(p) - prev)), v, ang))
-        wps.append((np.asarray(p, float), qq))
-        prev, qprev = np.asarray(p, float), qq
+        dur = _T(float(np.linalg.norm(pa - prev)), v, ang)
+        durations.append(float(np.clip(dur if np.isfinite(dur) else 10.0, 0.05, 12.0)))
+        wps.append((pa, qq))
+        prev, qprev = pa, qq
     if durs is not None:
         durations = list(durs)
     tr = BlendedTrajectory(effector=eff, waypoints=wps, durations=durations, gripper=gripper, via_vel=via_vel)

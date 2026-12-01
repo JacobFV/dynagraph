@@ -99,12 +99,24 @@ class SkillContext:
     def run(self, until: Optional[Callable] = None, max_t: Optional[float] = None, effector=None, monitor=None):
         """step until the controller is done (time is up / guard tripped) or until() is true. NO convergence waits:
         the stop condition is time or an event. -> 'done' | 'until' | 'timeout' | 'unstable'"""
-        t_end = self.data.time + (max_t if max_t is not None else self.max_time)
+        raw_max = max_t if max_t is not None else self.max_time
+        eff_max = float(raw_max) if (raw_max is not None and np.isfinite(raw_max) and raw_max > 0) else 10.0
+        t_end = self.data.time + min(eff_max, 30.0)
         while True:
             self.step()
             if monitor is not None:
                 monitor(self)
-            if not np.isfinite(self.data.qacc).all() or self.data.warning[mujoco.mjtWarning.mjWARN_BADQACC].number:
+            bad_warn = (
+                self.data.warning[mujoco.mjtWarning.mjWARN_BADQACC].number
+                or self.data.warning[mujoco.mjtWarning.mjWARN_BADQVEL].number
+                or self.data.warning[mujoco.mjtWarning.mjWARN_BADQPOS].number
+            )
+            if (
+                bad_warn
+                or not np.isfinite(self.data.qacc).all()
+                or not np.isfinite(self.data.qvel).all()
+                or not np.isfinite(self.data.qpos).all()
+            ):
                 return 'unstable'
             if until is not None and until(self):
                 return 'until'

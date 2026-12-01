@@ -52,6 +52,8 @@ PROPERTIES = [
     ("breakaway", "param", "log", math.log(8.0), 0.7, "N", "force"),
     ("bulk_friction", "param", "lin", 0.5, 0.2, "1", "passive"),
     ("crush", "param", "log", math.log(40.0), 0.8, "N", "force"),
+    ("torque_limit", "param", "log", math.log(0.30), 0.8, "N*m", "force"),
+    ("thread_friction", "param", "log", math.log(0.12), 0.7, "N*m", "force"),
     # V3 additions
     ("spring_k", "param", "log", math.log(47.4), 0.7, "N/m", "force"),        # elastic stiffness (absolute)
     ("k_over_m", "param", "log", math.log(100.0), 1.0, "1/s^2", "passive"),   # from oscillation period
@@ -68,7 +70,7 @@ PROPERTIES = [
 ]
 PROP_NAMES = [p[0] for p in PROPERTIES]
 PROP_INDEX = {n: i for i, n in enumerate(PROP_NAMES)}
-V2_LATENTS = PROP_NAMES[:11]          # identical order to spec.LATENTS (checked in tests)
+V2_LATENTS = PROP_NAMES[:13]          # identical order to spec.LATENTS (checked in tests)
 
 # provenance of a belief value (known input of every entity token)
 PROVENANCE = ["anchor", "tracker", "known", "stale", "model", "prior"]

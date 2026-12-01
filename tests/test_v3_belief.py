@@ -137,6 +137,7 @@ def test_paired_estimator_is_independent_of_future_command(store):
 
 
 def test_inkling_typed_writes_backpropagate_with_language_adapters_off(store):
+    pytest.importorskip("transformers.models.inkling2_loop.modeling_inkling2_loop")
     from physmem.models.inkling import tiny_text_model
     from physmem.models.v3.inkling import InklingBeliefStore
 

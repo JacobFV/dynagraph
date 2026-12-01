@@ -1,0 +1,12 @@
+{
+  "results/factory/models_v6/checkpoints/physmem_v2_fullstack_typed_s0.pt": "f67cbcbda7c1d8412240b975c774d7a5ae56f9db01d386a3b2821cd477e695e1",
+  "physmem_v2_fullstack_typed_s0.pt": "f67cbcbda7c1d8412240b975c774d7a5ae56f9db01d386a3b2821cd477e695e1",
+  "results/factory/models_v6/checkpoints/physmem_v2_fullstack_typed_s1.pt": "71906e042e74cc9ba694a83020aa4dd1361a8145ede5c3238f58a2c2931d0604",
+  "physmem_v2_fullstack_typed_s1.pt": "71906e042e74cc9ba694a83020aa4dd1361a8145ede5c3238f58a2c2931d0604",
+  "results/factory/models_v6/checkpoints/physmem_v2_fullstack_typed_s2.pt": "0d6c4602f26ee0d4b68f47e1a886ed01c1de7aab50d748f371524013fe6d3a2a",
+  "physmem_v2_fullstack_typed_s2.pt": "0d6c4602f26ee0d4b68f47e1a886ed01c1de7aab50d748f371524013fe6d3a2a",
+  "results/factory/models_v6/checkpoints/physmem_v2_fullstack_generic_s0.pt": "3f6f4b32facccbc89966b45ceb47138b7fb2d7e1a7cd2367ffc8ee7d70f93687",
+  "physmem_v2_fullstack_generic_s0.pt": "3f6f4b32facccbc89966b45ceb47138b7fb2d7e1a7cd2367ffc8ee7d70f93687",
+  "results/factory/models_v6/checkpoints/physmem_v2_fullstack_nomem_s0.pt": "63e69f58d3b80a459d72fa5276d611f7215896b9638a2203a0136b95defb1b45",
+  "physmem_v2_fullstack_nomem_s0.pt": "63e69f58d3b80a459d72fa5276d611f7215896b9638a2203a0136b95defb1b45"
+}

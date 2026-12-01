@@ -1,6 +1,6 @@
 # dynagraph: Typed Physical Memory with Recurrent Refinement for Robot Manipulation
 
-**Jacob Valdez** · work in progress (November 2026) · [MIT License](LICENSE) · paper draft in [`paper/`](paper/)
+**Jacob Valdez** ([jvboid.dev](https://jvboid.dev)) · **[Project Site & Live MuJoCo Rollouts (GitHub Pages)](https://jacobfv.github.io/dynagraph/)** · work in progress (November 2026) · [MIT License](LICENSE) · paper draft in [`paper/`](paper/)
 
 **New to the project? Start with [`docs/STATUS.md`](docs/STATUS.md)** (orientation, branch map, what's in flight)
 and [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) (the full dated record).
@@ -93,6 +93,7 @@ See [project status](docs/STATUS.md) for the active experiments and collected re
 | Inkling System I/II | `src/physmem/models/inkling_quant.py`, `sys12.py`, `sys12_train.py` | Quantized Inkling-2-Mini (~21 GB resident). `<sys1>`/`<sys2>` mode tokens. Gated LoRA + memory cross-attention active only in System I. System II logits bit-identical to base |
 | Environments | `src/physmem/envs/`, `skills/`, `embodiments/`, `robots/` | Procedural, site-dressed MuJoCo stations with hidden per-part and per-lot physics. Scripted, probe-then-act, force-ramp and labelled-oracle policies |
 | Imitation baseline | `src/physmem/models/v2/imitation/` | ACT-style action-chunking policy trained on the same demonstrations |
+| Factory runtime & FAT | `src/physmem/factory/`, `configs/factory_cell.yaml` | Deterministic workcell runtime: safety supervisor & FSM interlocks, actor-legal HAL (`SimCellDriver`, `MockHardwareDriver`), Bayesian lot memory, SHA-256 + VAL-gated `ModelRegistry`, JSONL/OEE telemetry, MES/SCADA HTTP API, and automated Factory Acceptance Tests |
 
 ## Evaluation protocol
 
@@ -125,6 +126,27 @@ python -m venv .venv && . .venv/bin/activate
 pip install -e .
 pytest -q                      # unit + invariance tests
 physmem doctor                 # environment check
+```
+
+### Factory runtime, frontier multi-physics & full-stack qualification (simulation / mock HIL)
+
+- **Interactive Project Page (15 real MuJoCo 4.0.1 EGL rollouts):** [https://jacobfv.github.io/dynagraph/](https://jacobfv.github.io/dynagraph/) (`docs/index.html`)
+- **Documentation:** [`docs/FACTORY_READINESS.md`](docs/FACTORY_READINESS.md), [`docs/FRONTIER_2027_BENCHMARKS.md`](docs/FRONTIER_2027_BENCHMARKS.md), [`docs/SOTA_2026_DEXTEROUS.md`](docs/SOTA_2026_DEXTEROUS.md), [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md)
+- **35-Family `PhysMemV2-v17-XL` (`28.13M` params, `d=512`, `K=4`, [`results/factory/learned_v17_xl/fullstack_report.md`](results/factory/learned_v17_xl/fullstack_report.md)):**
+  - `34/35` FULL VAL trusted + `1` S1-guard (`0` untrusted), **46-cell held-out TEST (`368` paired jobs): `0.208 → 0.684` (`3.29×` scripted), scrap `67.4% → 9.2%` (`-1.4%` safer than adaptive `10.6%`), `1,037` neural calls, `0` fallbacks, `0` Hard E-STOPs**.
+  - **24-cell closed-loop 3-way ablation (`192` jobs):** `Typed 0.783` > `Generic 0.757 (+0.026)` & `NoMem 0.757 (+0.026)`.
+  - **6-cell zero-shot unseen-robot transfer:** `0.688` (`+0.083` vs adaptive `0.604`; `v17` `11.69M` hit `0.708`, `+0.104` vs adaptive including unseen Franka Panda at `100 nm` / `250 nm` / `800 nm`).
+- **Horizon C `PhysMem-ACT` v3 (10 Hz raw `64×64` wrist-RGB + tactile S1, [`results/factory/visuomotor_s1_fixture_v3/visuomotor_s1_report.md`](results/factory/visuomotor_s1_fixture_v3/visuomotor_s1_report.md), [`results/factory/visuomotor_s1_pouch/visuomotor_s1_report.md`](results/factory/visuomotor_s1_pouch/visuomotor_s1_report.md)):**
+  - Zero-drift hemisphere-aligned quaternion ensembling + FiLM typed-belief conditioning achieves binary `env.solved()` wins over iso-parameter `Blind-ACT` on **both** CNC `fixture_place` (`0.042 vs 0.000` at `2 mm / 3°`, `-57.0%` val grip-force MAE `11.29→4.85 N`, `-50%` damage `0.333→0.167`, `+38.9 N / +16.2 N` frozen-RGB counterfactuals) and 3D deformable `pouch_transfer` (`0.083 vs 0.042`, `0.000` dmg, `-21.6%` force MAE).
+- **Tier-11 Frontier (`50 nm` EUV Nano-Stage at `7,000×` finer than vision + holonomic `TidyBot` mobile-base handover, [`results/factory/tier11/fat_report.md`](results/factory/tier11/fat_report.md)):**
+  - **PASS** (`14/14` safety/adversarial/Byzantine/OOD/VOI gates, **`4/4` stations at `1.000`**, **`0.000` scrap** across 32 paired jobs, `0` Hard E-STOPs). Full repo test suite: **`321 passed, 0 failed, 3 skipped`**.
+
+```bash
+physmem factory preflight --config configs/factory_cell.yaml
+physmem factory run --config configs/factory_cell.yaml --jobs 5 --out results/factory/shift.json
+physmem factory fat --suite tier11 --seeds 8 --workers 4 --out results/factory/tier11
+physmem factory fat --suite all --seeds 8 --workers 8 --out results/factory/all
+physmem factory serve --config configs/factory_cell.yaml --host 127.0.0.1 --port 8080
 ```
 
 Heavy training and evaluation were run on a single NVIDIA GB10 (≈117 GB unified memory). The Inkling

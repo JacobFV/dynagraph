@@ -28,9 +28,25 @@ HAND = ('thumb_0', 'thumb_1', 'thumb_2', 'middle_0', 'middle_1', 'index_0', 'ind
 # stand posture (legs bent) and a ready arm posture with the hands in front of the torso
 STAND = {'hip_pitch': -0.3, 'knee': 0.6, 'ankle_pitch': -0.3}
 ARM_HOME = {'left': (0.2, 0.25, 0.0, 1.0, 0.0, 0.0, 0.0), 'right': (0.2, -0.25, 0.0, 1.0, 0.0, 0.0, 0.0)}
-# Dex3 power grasp (left; right mirrors the signs of thumb_1/2 and fingers)
+# Dex3 power grasp & dexterous synergies (left hand; right mirrors thumb_1/2 and fingers via _hand_val)
 GRASP_L = dict(thumb_0=0.0, thumb_1=0.6, thumb_2=1.2, middle_0=-1.2, middle_1=-1.3, index_0=-1.2, index_1=-1.3)
 OPEN_L = dict(thumb_0=0.0, thumb_1=-0.3, thumb_2=0.0, middle_0=0.0, middle_1=0.0, index_0=0.0, index_1=0.0)
+DEX3_POSTURES_L: dict[str, dict[str, float]] = {
+    'open': OPEN_L,
+    'power_grasp': GRASP_L,
+    # Precision thumb-index opposition (middle finger retracted clear of PCB / ribbon cable)
+    'precision_pinch': dict(thumb_0=0.35, thumb_1=0.55, thumb_2=0.75, index_0=-0.85, index_1=-0.85, middle_0=-0.10, middle_1=-0.10),
+    # 3-finger tripod grip for handheld tools (tweezers / inline screwdriver barrel)
+    'tripod_tool': dict(thumb_0=0.20, thumb_1=0.50, thumb_2=0.85, index_0=-0.95, index_1=-0.80, middle_0=-1.05, middle_1=-1.00),
+    # Index extended straight for flipping micro-ZIF latches / pressing board clips (thumb + middle curled clear)
+    'index_poke': dict(thumb_0=-0.20, thumb_1=0.65, thumb_2=1.10, index_0=-0.05, index_1=-0.05, middle_0=-1.30, middle_1=-1.35),
+    # Articulated tweezer open vs closed squeeze (middle stabilizes shank, thumb+index compress tweezer arms)
+    'tweezer_open': dict(thumb_0=0.25, thumb_1=0.20, thumb_2=0.40, index_0=-0.50, index_1=-0.40, middle_0=-0.95, middle_1=-0.95),
+    'tweezer_close': dict(thumb_0=0.30, thumb_1=0.72, thumb_2=1.15, index_0=-1.20, index_1=-1.15, middle_0=-1.05, middle_1=-1.05),
+    # Handheld electric screwdriver trigger idle vs engaged (thumb+middle stabilize torque, index pulls trigger)
+    'trigger_idle': dict(thumb_0=0.10, thumb_1=0.55, thumb_2=1.05, index_0=-0.35, index_1=-0.25, middle_0=-1.20, middle_1=-1.25),
+    'trigger_press': dict(thumb_0=0.10, thumb_1=0.55, thumb_2=1.05, index_0=-1.15, index_1=-1.20, middle_0=-1.20, middle_1=-1.25),
+}
 
 G1_GAINS = dict(com_kp=50.0, root_z_kp=100.0, root_kp=200.0, torso_kp=100.0, hand_kp=400.0, hand_ki=1500.0,
                 hand_i_max=0.004, hand_e_max=0.05, hand_kr=200.0, hand_w=3000.0, hand_wr=300.0, post_kp=40.0,
@@ -199,6 +215,20 @@ class G1Embodiment:
             pg = [g for g in e['ft_geoms'] if m.geom_bodyid[g] in e['pad']]
             e['pad_mask'] = np.zeros(m.ngeom, bool)
             e['pad_mask'][pg] = True
+            # Per-finger tactile geom masks (thumb / index / middle / palm) mirroring Dex3-1 tactile arrays
+            s_name = e['cfg'].name
+            finger_masks = {}
+            for fname, bnames in (
+                ('thumb', (f'{s_name}_hand_thumb_0_link', f'{s_name}_hand_thumb_1_link', f'{s_name}_hand_thumb_2_link')),
+                ('index', (f'{s_name}_hand_index_0_link', f'{s_name}_hand_index_1_link')),
+                ('middle', (f'{s_name}_hand_middle_0_link', f'{s_name}_hand_middle_1_link')),
+                ('palm', (f'{s_name}_wrist_yaw_link',)),
+            ):
+                bids = {m.body(P + bn).id for bn in bnames}
+                fmask = np.zeros(m.ngeom, bool)
+                fmask[[g for g in e['ft_geoms'] if m.geom_bodyid[g] in bids]] = True
+                finger_masks[fname] = fmask
+            e['finger_masks'] = finger_masks
         self.feet_mask = np.zeros(m.ngeom, bool)
         self.dofs = np.array(sorted(int(d) for d in self.act_dof), int)
         self.feet_bodies = [m.body(P + f'{s}_ankle_roll_link').id for s in SIDES]
@@ -298,6 +328,42 @@ class G1Embodiment:
             mujoco.mj_contactForce(model, data, int(k), f6)
             tot += abs(f6[0])
         return tot
+
+    def finger_tactile(self, model, data, eff) -> dict[str, dict]:
+        """Per-finger actor-legal tactile array readout: normal (N), shear (N), slip_ratio, contacts, world force."""
+        e = self.eff[eff]
+        out: dict[str, dict] = {}
+        f6 = np.zeros(6)
+        om = self.own_mask
+        g1 = data.contact.geom1 if data.ncon else None
+        g2 = data.contact.geom2 if data.ncon else None
+        for fname, fmask in e['finger_masks'].items():
+            fn, fs, ncon = 0.0, 0.0, 0
+            fw_tot = np.zeros(3)
+            if data.ncon:
+                idx = np.where((fmask[g1] & ~om[g2]) | (fmask[g2] & ~om[g1]))[0]
+                for k in idx:
+                    mujoco.mj_contactForce(model, data, int(k), f6)
+                    fn += abs(float(f6[0]))
+                    fs += float(math.hypot(f6[1], f6[2]))
+                    fw = data.contact.frame[k].reshape(3, 3).T @ f6[:3]
+                    if fmask[g1[k]]:
+                        fw = -fw
+                    fw_tot += fw
+                    ncon += 1
+            out[fname] = {
+                'normal_n': fn,
+                'shear_n': fs,
+                'slip_ratio': fs / max(fn, 1e-3) if ncon > 0 else 0.0,
+                'contacts': ncon,
+                'force_world': fw_tot,
+            }
+        return out
+
+    def posture_vector(self, eff: str, posture: str) -> np.ndarray:
+        """Return the 7-DoF Dex3 joint target vector for a named synergy posture on `eff` ('left' or 'right')."""
+        tab = DEX3_POSTURES_L[posture]
+        return np.array([_hand_val(eff, j, tab) for j in HAND], float)
 
     def max_grip_force(self, eff):
         return self.DEX3_PINCH_N
@@ -422,6 +488,31 @@ class WholeBodyController:
 
     def set_gripper(self, effector: str, g: float):
         self.st[effector]['grip'] = float(np.clip(g, 0.0, 1.0))
+        self.st[effector].pop('finger_target', None)
+        self.st[effector].pop('finger_torque_scale', None)
+
+    def set_hand_posture(
+        self,
+        effector: str,
+        posture: str | np.ndarray,
+        *,
+        blend_to: str | np.ndarray | None = None,
+        alpha: float = 0.0,
+        torque_scale: float | None = None,
+    ) -> None:
+        """Command explicit 7-DoF dexterous finger posture (or smooth blend between two postures) on Dex3-1."""
+        q0 = self.emb.posture_vector(effector, posture) if isinstance(posture, str) else np.asarray(posture, float)
+        if blend_to is not None:
+            q1 = self.emb.posture_vector(effector, blend_to) if isinstance(blend_to, str) else np.asarray(blend_to, float)
+            a = float(np.clip(alpha, 0.0, 1.0))
+            q = (1.0 - a) * q0 + a * q1
+        else:
+            q = q0.copy()
+        self.st[effector]['finger_target'] = q
+        if torque_scale is not None:
+            self.st[effector]['finger_torque_scale'] = float(np.clip(torque_scale, 0.05, 1.0))
+        else:
+            self.st[effector].pop('finger_torque_scale', None)
 
     def command_base(self, target, duration):
         raise NotImplementedError('G1: no walking in v2 (standing balance only)')
@@ -704,15 +795,22 @@ class WholeBodyController:
         # ---- fingers: torque-limited joint PD toward open..power-grasp posture, plus their own bias
         for name, e in emb.eff.items():
             s = self.st[name]
+            qh = data.qpos[e['gqadr']]
+            vh = data.qvel[e['gdofs']]
+            full = emb.act_hi[e['gacts']] * emb.act_gear[e['gacts']]
+            if 'finger_target' in s:
+                tgt = s['finger_target']
+                u = g['finger_kp'] * (tgt - qh) - g['finger_kd'] * vh + data.qfrc_bias[e['gdofs']]
+                tscale = s.get('finger_torque_scale')
+                lim = full * float(tscale) if tscale is not None else full
+                tau_act[e['gacts']] = np.clip(u, -lim, lim) / emb.act_gear[e['gacts']]
+                continue
             gg = s['grip']
             tgt = e['gopen'] + gg * (e['gclosed'] - e['gopen'])
             if gg >= 0.99:
                 tgt = tgt + 0.3 * (e['gclosed'] - e['gopen'])  # overdrive: squeeze when blocked by the object
-            qh = data.qpos[e['gqadr']]
-            vh = data.qvel[e['gdofs']]
             u = g['finger_kp'] * (tgt - qh) - g['finger_kd'] * vh + data.qfrc_bias[e['gdofs']]
             lim = e['gforce']
-            full = emb.act_hi[e['gacts']] * emb.act_gear[e['gacts']]
             if gg >= 0.5:
                 # close at full torque until the pads touch, then regulate the SQUEEZE from tactile feedback: the
                 # finger torque limit adapts so (pad normal force / 2) tracks the requested grip force. A torque limit

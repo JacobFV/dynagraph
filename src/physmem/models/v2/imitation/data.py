@@ -260,8 +260,8 @@ class Executor:
         self._mode = None
         self.binary_grip = binary_grip
 
-    def apply(self, a, p_target=None):
-        """a: il action; p_target: optional WORLD position target (ACT absolute-position mode) replacing ref + dp."""
+    def apply(self, a, p_target=None, q_target=None):
+        """a: il action; p_target/q_target: optional WORLD pose targets (ACT absolute mode)."""
         env = self.env
         r, eff = _robot(env)
         from physmem.embodiments.trajectory import BlendedTrajectory
@@ -292,7 +292,7 @@ class Executor:
                 kw = dict(stiffness=float(math.exp(a[16] * 10.0)) if a[16] > 0.1 else 500.0, rot_stiffness=20.0)
             r.ctrl.set_mode(m, eff, **kw)
             self._mode = m
-        q1 = _qmul(rotvec2q(dr), rq)
+        q1 = np.asarray(q_target, float) if q_target is not None else _qmul(rotvec2q(dr), rq)
         pt = np.asarray(p_target, float) if p_target is not None else rp + dp
         tr = BlendedTrajectory(effector=eff, waypoints=[(pt, q1 / np.linalg.norm(q1))], durations=[DT])
         tr.no_retime = True

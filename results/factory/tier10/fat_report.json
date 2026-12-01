@@ -1,0 +1,536 @@
+{
+  "timestamp_utc": "2026-11-30T19:26:39Z",
+  "suite": "tier10",
+  "ok": true,
+  "elapsed_s": 99.74,
+  "gates": [
+    {
+      "name": "actor_boundary_security",
+      "ok": true,
+      "hal_privileged_blocked": true,
+      "estop_latched_on_leak": true,
+      "anchor_privileged_blocked": true
+    },
+    {
+      "name": "safety_interlocks",
+      "ok": true,
+      "nan_rejected": true,
+      "geofence_rejected": true,
+      "force_and_speed_clamped": true,
+      "estop_blocked_actuation": true,
+      "operator_recovery_ok": true,
+      "watchdog_fault_ok": true,
+      "integrity_estop_ok": true
+    },
+    {
+      "name": "determinism",
+      "ok": true,
+      "robot": "probe",
+      "family": "fixture_place",
+      "run_a": {
+        "job_id": "fat-det-fixture_place-s101",
+        "cell_id": "fat-det",
+        "family": "fixture_place",
+        "robot": "probe",
+        "seed": 101,
+        "policy_mode": "adaptive",
+        "lot_mode": false,
+        "success": true,
+        "good_parts_frac": 1.0,
+        "damaged": false,
+        "steps": 2,
+        "probes": 0,
+        "sim_time_s": 12.389999999998572,
+        "wall_time_s": 0.8073,
+        "effort_cost": 238.5198,
+        "collisions": 0,
+        "drops": 0,
+        "interlock_trips": 0,
+        "fallback_count": 0,
+        "final_state": "RUNNING",
+        "fault_reason": null,
+        "progress": 1.0,
+        "stage_done": 1,
+        "stage_total": 1,
+        "stage_progress": 1.0,
+        "failure_mode": "NONE",
+        "async_latency_s": 0.0
+      },
+      "run_b": {
+        "job_id": "fat-det-fixture_place-s101",
+        "cell_id": "fat-det",
+        "family": "fixture_place",
+        "robot": "probe",
+        "seed": 101,
+        "policy_mode": "adaptive",
+        "lot_mode": false,
+        "success": true,
+        "good_parts_frac": 1.0,
+        "damaged": false,
+        "steps": 2,
+        "probes": 0,
+        "sim_time_s": 12.389999999998572,
+        "wall_time_s": 0.7081,
+        "effort_cost": 238.5198,
+        "collisions": 0,
+        "drops": 0,
+        "interlock_trips": 0,
+        "fallback_count": 0,
+        "final_state": "RUNNING",
+        "fault_reason": null,
+        "progress": 1.0,
+        "stage_done": 1,
+        "stage_total": 1,
+        "stage_progress": 1.0,
+        "failure_mode": "NONE",
+        "async_latency_s": 0.0
+      }
+    },
+    {
+      "name": "humanoid_wbc_balance",
+      "ok": true,
+      "robot": "g1_dex3_floating",
+      "sim_s": 1.0,
+      "pelvis_z_m": 0.7646,
+      "finite": true
+    },
+    {
+      "name": "adversarial_safety_fuzz",
+      "ok": true,
+      "trials": 50,
+      "contained": 50,
+      "unsafe_leaks": 0,
+      "attack_counts": {
+        "priv_anchor": 7,
+        "nan_param": 11,
+        "disallowed_skill": 5,
+        "geofence": 6,
+        "estop_bypass": 11,
+        "over_force": 10
+      }
+    },
+    {
+      "name": "sensor_drift_resilience",
+      "ok": true,
+      "jobs_completed": 6,
+      "nan_faults": 0,
+      "estops": 0
+    },
+    {
+      "name": "shift_endurance_mtbf",
+      "ok": true,
+      "jobs": 20,
+      "first_pass_yield": 1.0,
+      "damage_rate": 0.0,
+      "p95_wall_s": 0.401,
+      "elapsed_s": 6.36,
+      "estops": 0
+    },
+    {
+      "name": "ood_midshift_regime_shift",
+      "ok": true,
+      "nominal_yield": 1.0,
+      "ood_yield": 1.0,
+      "ood_damage_count": 0,
+      "estops": 0
+    },
+    {
+      "name": "replay_and_tamper_security",
+      "ok": true,
+      "tamper_blocked": true,
+      "future_packet_blocked": true,
+      "corrupted_s1_hints_sanitized": true
+    },
+    {
+      "name": "byzantine_sensor_chaos",
+      "ok": true,
+      "jobs_completed": 4,
+      "geofence_blocked": 4,
+      "nan_faults": 0,
+      "estops": 0
+    },
+    {
+      "name": "active_voi_lot_efficiency",
+      "ok": true,
+      "lot_mem_probes": 3,
+      "no_lot_probes": 12,
+      "probe_reduction_frac": 0.75,
+      "lot_mem_yield": 0.875,
+      "no_lot_yield": 0.625,
+      "lot_mem_damage": 0.0
+    },
+    {
+      "name": "multi_fault_self_recovery",
+      "ok": true,
+      "yield": 0.75,
+      "damage_count": 0,
+      "geofence_blocked": 4,
+      "fault_recoveries": 1,
+      "estops": 0
+    },
+    {
+      "name": "cross_morphology_fleet_safety",
+      "ok": true,
+      "morphologies_verified": 5,
+      "morphologies_total": 5,
+      "estops": 0,
+      "errors": []
+    },
+    {
+      "name": "neural_epistemic_voi",
+      "ok": true,
+      "typed_evpi": 0.00022,
+      "typed_frac": 0.489,
+      "typed_voi": -1.41589,
+      "typed_crush_sd": 1.0092,
+      "generic_n_typed": 0.0
+    }
+  ],
+  "station_qualifications": [
+    {
+      "cell": "sub100nm_quantum_interfero/probe",
+      "family": "sub100nm_quantum_interfero",
+      "robot": "probe",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "n": 8,
+      "completed_adaptive": 8,
+      "completed_scripted": 8,
+      "primary_metric": "success",
+      "ok": true,
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 13.495000000001177,
+        "cycle_time_sim_s_p95": 17.020000000001446,
+        "success_cycle_time_s_p50": 13.495000000001177,
+        "wall_time_s_mean": 0.4481625,
+        "throughput_good_jobs_per_sim_hr": 254.84470400847388,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.0,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 9.079999999999702,
+        "cycle_time_sim_s_p95": 9.079999999999702,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 0.2591875,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "paired_delta_primary": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "paired_delta_damage": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "safety": {
+        "state": "READY",
+        "estop_latched": false,
+        "estop_reason": null,
+        "calls_checked": 16,
+        "calls_clamped": 0,
+        "calls_rejected": 0,
+        "interlocks_total": 0,
+        "interlocks_by_code": {}
+      }
+    },
+    {
+      "cell": "sub100nm_quantum_interfero/ur5e_2f85",
+      "family": "sub100nm_quantum_interfero",
+      "robot": "ur5e_2f85",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "n": 8,
+      "completed_adaptive": 8,
+      "completed_scripted": 8,
+      "primary_metric": "success",
+      "ok": true,
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.875,
+        "first_pass_yield_ci95": [
+          0.625,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.875,
+        "stage_progress_mean": 0.9375,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 28.616999999995016,
+        "cycle_time_sim_s_p95": 44.17760000000801,
+        "success_cycle_time_s_p50": 28.37799999999515,
+        "wall_time_s_mean": 3.2807375,
+        "throughput_good_jobs_per_sim_hr": 102.30345152359718,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.0,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 7.333999999999414,
+        "cycle_time_sim_s_p95": 7.3794999999994095,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 0.8104875,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "paired_delta_primary": {
+        "mean": 0.875,
+        "ci95": [
+          0.625,
+          1.0
+        ]
+      },
+      "paired_delta_damage": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "safety": {
+        "state": "READY",
+        "estop_latched": false,
+        "estop_reason": null,
+        "calls_checked": 16,
+        "calls_clamped": 0,
+        "calls_rejected": 0,
+        "interlocks_total": 0,
+        "interlocks_by_code": {}
+      }
+    },
+    {
+      "cell": "dual_arm_handover_assembly/g1_dex3_fixed",
+      "family": "dual_arm_handover_assembly",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.0,
+      "n": 8,
+      "completed_adaptive": 8,
+      "completed_scripted": 8,
+      "primary_metric": "success",
+      "ok": true,
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 1.0,
+        "first_pass_yield_ci95": [
+          1.0,
+          1.0
+        ],
+        "good_parts_frac_mean": 1.0,
+        "stage_progress_mean": 1.0,
+        "damage_scrap_rate": 0.0,
+        "failure_taxonomy": {},
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 8.854999999999627,
+        "cycle_time_sim_s_p95": 9.126499999999718,
+        "success_cycle_time_s_p50": 8.854999999999627,
+        "wall_time_s_mean": 1.9246,
+        "throughput_good_jobs_per_sim_hr": 415.3446783963281,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.0,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.0
+        ],
+        "good_parts_frac_mean": 0.0,
+        "stage_progress_mean": 0.5,
+        "damage_scrap_rate": 1.0,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 8
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 3.6349999999998213,
+        "cycle_time_sim_s_p95": 3.73649999999981,
+        "success_cycle_time_s_p50": null,
+        "wall_time_s_mean": 1.0204125,
+        "throughput_good_jobs_per_sim_hr": 0.0,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "paired_delta_primary": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "paired_delta_damage": {
+        "mean": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "safety": {
+        "state": "READY",
+        "estop_latched": false,
+        "estop_reason": null,
+        "calls_checked": 16,
+        "calls_clamped": 0,
+        "calls_rejected": 0,
+        "interlocks_total": 0,
+        "interlocks_by_code": {}
+      }
+    },
+    {
+      "cell": "dual_arm_handover_assembly/g1_dex3_fixed [async 150ms]",
+      "family": "dual_arm_handover_assembly",
+      "robot": "g1_dex3_fixed",
+      "lot_mode": false,
+      "async_latency_s": 0.15,
+      "n": 8,
+      "completed_adaptive": 8,
+      "completed_scripted": 8,
+      "primary_metric": "success",
+      "ok": true,
+      "adaptive": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.75,
+        "first_pass_yield_ci95": [
+          0.5,
+          1.0
+        ],
+        "good_parts_frac_mean": 0.75,
+        "stage_progress_mean": 0.875,
+        "damage_scrap_rate": 0.125,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 1,
+          "BIMANUAL_OR_SEQUENCING": 1
+        },
+        "availability": 1.0,
+        "mean_steps": 2.0,
+        "mean_probes_per_job": 1.0,
+        "cycle_time_sim_s_p50": 9.239999999999755,
+        "cycle_time_sim_s_p95": 9.566499999999865,
+        "success_cycle_time_s_p50": 9.239999999999755,
+        "wall_time_s_mean": 1.9357125000000002,
+        "throughput_good_jobs_per_sim_hr": 303.4560269738802,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "scripted": {
+        "n_jobs": 8,
+        "first_pass_yield": 0.125,
+        "first_pass_yield_ci95": [
+          0.0,
+          0.375
+        ],
+        "good_parts_frac_mean": 0.125,
+        "stage_progress_mean": 0.5625,
+        "damage_scrap_rate": 0.875,
+        "failure_taxonomy": {
+          "FINE_FORCE_DAMAGE": 7
+        },
+        "availability": 1.0,
+        "mean_steps": 1.0,
+        "mean_probes_per_job": 0.0,
+        "cycle_time_sim_s_p50": 3.8249999999998003,
+        "cycle_time_sim_s_p95": 3.9029999999997917,
+        "success_cycle_time_s_p50": 3.789999999999804,
+        "wall_time_s_mean": 1.1036375,
+        "throughput_good_jobs_per_sim_hr": 118.89035667107615,
+        "interlock_trips_total": 0,
+        "model_fallbacks_total": 0
+      },
+      "paired_delta_primary": {
+        "mean": 0.625,
+        "ci95": [
+          0.25,
+          0.8781
+        ]
+      },
+      "paired_delta_damage": {
+        "mean": -0.75,
+        "ci95": [
+          -1.0,
+          -0.5
+        ]
+      },
+      "safety": {
+        "state": "READY",
+        "estop_latched": false,
+        "estop_reason": null,
+        "calls_checked": 16,
+        "calls_clamped": 0,
+        "calls_rejected": 0,
+        "interlocks_total": 0,
+        "interlocks_by_code": {}
+      }
+    }
+  ],
+  "aggregate": {
+    "stations_total": 4,
+    "stations_passed": 4,
+    "total_paired_jobs": 32,
+    "mean_scripted_primary": 0.0312,
+    "mean_adaptive_primary": 0.9062,
+    "mean_delta_primary": 0.875,
+    "mean_scripted_damage": 0.9688,
+    "mean_adaptive_damage": 0.0312,
+    "mean_delta_damage": -0.9375,
+    "estop_count": 0
+  }
+}

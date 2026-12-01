@@ -1,9 +1,27 @@
 [project]
 name = "physmem"
-version = "0.1.0"
-description = "typed physical memory + recurrent refinement sprint (gb10)"
+version = "0.2.0"
+description = "dynagraph: typed physical memory, recurrent refinement, and factory-ready industrial manipulation runtime"
+readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.12"
-dependencies = ["torch==2.9.1", "numpy", "scipy", "mujoco", "matplotlib", "pyyaml", "safetensors", "transformers", "imageio", "imageio-ffmpeg", "pytest"]
+dependencies = [
+    "torch>=2.5",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "mujoco>=3.2",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "safetensors>=0.4",
+    "imageio>=2.34",
+    "imageio-ffmpeg>=0.5",
+]
+
+[project.optional-dependencies]
+inkling = ["transformers>=4.48"]
+humanoid = ["proxsuite>=0.6"]
+dev = ["pytest>=8.0"]
+all = ["transformers>=4.48", "proxsuite>=0.6", "pytest>=8.0"]
 
 [project.scripts]
 physmem = "physmem.cli:main"
