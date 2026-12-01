@@ -17,6 +17,11 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: Install headless OpenGL (OSMesa) for MuJoCo
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libosmesa6-dev libgl1 libglfw3
+
       - name: Install package and dev dependencies
         run: |
           python -m pip install --upgrade pip
