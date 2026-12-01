@@ -175,7 +175,7 @@ class FactoryPolicy:
             if voi_diag:
                 s1_notes["epistemic_voi"] = voi_diag
             typed_crush_cap = None
-            if len(history) > 0 and call is not None and call.target is not None and self.registry.planners:
+            if self.cfg.use_tactile_s1_regulator and len(history) > 0 and call is not None and call.target is not None and self.registry.planners:
                 pl0 = self.registry.planners[0]
                 if getattr(pl0, "mode", None) == "typed":
                     mem = (

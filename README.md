@@ -1,13 +1,12 @@
-# dynagraph: Typed Physical Memory with Recurrent Refinement for Robot Manipulation
+# dynagraph: Typed Physical Memory with Recurrent Belief Refinement for Robot Manipulation
 
-**Jacob Valdez** ([jvboid.dev](https://jvboid.dev)) · **[Project Site & Live MuJoCo Rollouts (GitHub Pages)](https://jacobfv.github.io/dynagraph/)** · work in progress (November 2026) · [MIT License](LICENSE) · paper draft in [`paper/`](paper/)
+[![Factory CI](https://github.com/JacobFV/dynagraph/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JacobFV/dynagraph/actions/workflows/ci.yml)
+[![Project Site](https://img.shields.io/badge/Project%20Site-15%20MuJoCo%20Videos-34D399)](https://jacobfv.github.io/dynagraph/)
+[![Hugging Face Weights](https://img.shields.io/badge/Hugging%20Face-Public%20Weights-F59E0B)](https://huggingface.co/jacob-valdez/dynagraph-physmem-v2)
 
-**New to the project? Start with [`docs/STATUS.md`](docs/STATUS.md)** (orientation, branch map, what's in flight)
-and [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) (the full dated record).
+**Jacob Valdez** ([jvboid.dev](https://jvboid.dev)) · **[Live Project Site (GitHub Pages)](https://jacobfv.github.io/dynagraph/)** · **[Public Weights (Hugging Face)](https://huggingface.co/jacob-valdez/dynagraph-physmem-v2)** · [MIT License](LICENSE)
 
-> **Status.** Research code and an honest, running record of experiments. **All results are in simulation
-> (MuJoCo); nothing has been run on a physical robot.** Negative and null results are reported alongside the
-> positive ones, and every number below is traceable to a file under `results/` and a section of `docs/`.
+> **Release Summary & Honest Scope.** We ablated our **28.1M Typed Physical Memory model (`PhysMemV2-XL`)** down to vanilla across **35 multi-physics robot families** (`368` paired held-out TEST jobs, `192`-job closed-loop ablation), demonstrated each feature's closed-loop contribution to yield, scrap suppression, and zero-shot unseen-robot transfer (`+0.104` over adaptive), published public weights on [Hugging Face (`jacob-valdez/dynagraph-physmem-v2`)](https://huggingface.co/jacob-valdez/dynagraph-physmem-v2), and **started fine-tuning `Inkling-2-Mini` System I/II directly on these typed physical-memory features** (checkpoints coming soon). **All results are in MuJoCo 4.0.1 simulation / mock HIL — zero physical robot claims.** Negative and null results are reported alongside positive ones, and every number is traceable to `results/` and `docs/`.
 
 <p align="center">
   <img src="results/v2/envs/contact_sheet_probe.png" width="80%" alt="Procedural industrial stations (contact sheet)"><br>

@@ -327,13 +327,15 @@ class InklingSys1V2(PhysMemV2):
     trained MODEL-V2 typed checkpoint. Trainable: memory-token adapters, the System I core adapters (or the compact
     transformer) and a freshly initialised outcome head."""
 
-    def __init__(self, base: PhysMemV2, core: nn.Module, d=128):
-        super().__init__("typed", d=d, phys=base.phys, n_skills=base.n_skills)
+    def __init__(self, base: PhysMemV2, core: nn.Module, d=None):
+        d = int(d if d is not None else getattr(base, "d", 128))
+        n_refine = int(getattr(base, "n_refine", 0))
+        super().__init__("typed", d=d, phys=base.phys, n_skills=base.n_skills, n_refine=n_refine)
         sd = base.state_dict()
         self.load_state_dict(sd)                       # memory + scalers (+ head weights, re-initialised below)
         dev = next(base.parameters()).device
         self.to(dev)
-        fresh = PhysMemV2("typed", d=d, phys=base.phys, n_skills=base.n_skills).to(dev)
+        fresh = PhysMemV2("typed", d=d, phys=base.phys, n_skills=base.n_skills, n_refine=n_refine).to(dev)
         self.head.load_state_dict(fresh.head.state_dict())   # head trained from scratch in every arm
         del fresh
         self.scene.tf = None                           # MODEL-V2's context transformer is replaced by System I

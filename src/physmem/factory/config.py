@@ -195,6 +195,7 @@ class PolicyConfig:
     fallback_on_model_error: bool = True
     max_inference_ms: float = 500.0
     competence_min_auc: float = 0.80
+    use_tactile_s1_regulator: bool = True
 
     VALID_MODES = ("adaptive", "learned_gated", "scripted", "probe_then_act", "force_ramp")
 

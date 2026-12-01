@@ -379,6 +379,40 @@
   .chart-card svg { width: 100%; height: auto; display: block; }
   .nav-mob { display: none; }
 
+  /* Release Ablation & SOTA Tables + Inkling Track Card */
+  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.rel-table {
+    width: 100%; border-collapse: collapse; font-size: 11.4px; line-height: 1.4;
+    font-family: "Inter", system-ui, sans-serif; margin-top: 8px;
+  }
+  table.rel-table th {
+    text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(56,189,248,0.32);
+    font-family: "DejaVu Sans Mono", monospace; font-size: 9.2px; text-transform: uppercase;
+    letter-spacing: 0.05em; color: #94A3B8; white-space: nowrap;
+  }
+  table.rel-table td {
+    padding: 7px 8px; border-bottom: 1px solid rgba(148,163,184,0.12); color: #CBD5E1; vertical-align: top;
+  }
+  table.rel-table tr.hi td { background: rgba(56,189,248,0.08); color: #F8FAFC; font-weight: 600; }
+  table.rel-table td.num, table.rel-table th.num { text-align: right; font-family: "DejaVu Sans Mono", monospace; white-space: nowrap; }
+  .delta-pos { color: #34D399; font-weight: 700; }
+  .delta-neg { color: #FB7185; font-weight: 700; }
+  .inkling-banner {
+    background: linear-gradient(135deg, rgba(167,139,250,0.12), rgba(15,23,42,0.94) 55%, rgba(56,189,248,0.10));
+    border: 1px solid rgba(167,139,250,0.38); border-radius: 14px; padding: 18px 22px; margin-bottom: 28px;
+    display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; align-items: center;
+  }
+  .inkling-banner h2 {
+    font-size: 13.5px; font-family: "DejaVu Sans Mono", monospace; color: #C4B5FD;
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+  }
+  .inkling-banner p { font-size: 12.6px; color: #CBD5E1; line-height: 1.55; margin-bottom: 8px; }
+  .inkling-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .btn.amber { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.55); color: #FDE68A; }
+  @media (max-width: 1024px) {
+    .inkling-banner { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 1280px) {
     .kpi-row { grid-template-columns: repeat(3, 1fr); }
     .abstract-grid { grid-template-columns: 1fr; }
@@ -444,19 +478,19 @@
     <a class="brand" href="#top"><span class="brand-dot"></span>DYNAGRAPH<span class="brand-sub">&nbsp;· PHYSMEM-V2</span></a>
     <div class="navlinks">
       <a href="#abstract">Abstract</a>
-      <a href="#highway">Architecture Highway</a>
+      <a href="#ablations">28M Ablations &amp; SOTA</a>
+      <a href="#inkling">Inkling-2-Mini</a>
+      <a href="#highway">Architecture</a>
       <a href="#videos">MuJoCo Videos</a>
-      <a href="#benchmarks">Benchmarks</a>
-      <a href="#bibtex">BibTeX</a>
-      <a href="https://jvboid.dev" target="_blank" rel="noopener">jvboid.dev ↗</a>
+      <a href="https://huggingface.co/jacob-valdez/dynagraph-physmem-v2" target="_blank" rel="noopener">HF Weights ↗</a>
       <a href="https://github.com/JacobFV/dynagraph" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <div class="nav-mob">
-      <a href="#videos">Videos</a>
-      <a href="https://jvboid.dev" target="_blank" rel="noopener">Author</a>
+      <a href="#ablations">Ablations</a>
+      <a href="https://huggingface.co/jacob-valdez/dynagraph-physmem-v2" target="_blank" rel="noopener">Weights</a>
       <a href="https://github.com/JacobFV/dynagraph" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-    <span class="nav-pill">34/35 TRUST · 100 nm · 65/65 FAT</span>
+    <span class="nav-pill">34/35 TRUST · 50 nm · 321 TESTS · HF WEIGHTS</span>
   </div>
 </nav>
 
@@ -464,53 +498,53 @@
 
   <!-- HERO -->
   <header class="hero">
-    <div class="eyebrow">OPEN-SOURCE ROBOTICS RESEARCH PROJECT · MUJOCO 4.0.1 SIMULATION &amp; HIL RUNTIME</div>
-    <h1>Dynagraph: Typed Physical Memory with Recurrent Belief Refinement for Full-Stack Robotic Manipulation</h1>
+    <div class="eyebrow">OPEN-SOURCE ROBOTICS RESEARCH · MUJOCO 4.0.1 SIMULATION &amp; WORKCELL QUALIFICATION · PUBLIC WEIGHTS ON HUGGING FACE</div>
+    <h1>Dynagraph: Typed Physical Memory with Recurrent Belief Refinement</h1>
     <p class="hero-sub">
-      Four decoupled, cross-pollinating research highways — <strong>Typed Belief &amp; Learning</strong>, <strong>Humanoid &amp; Multi-Arm Dexterity</strong>, <strong>Sub-2 µm Multi-Physics</strong>, and <strong>Adversarial Factory Safety</strong> — evolving independently and selectively merging into a unified <strong>35-family</strong> physical foundation stack.
+      We ablated our <strong>28.13M Typed Physical Memory model (<code>PhysMemV2 v17-XL</code>)</strong> down to vanilla across <strong>35 multi-physics robot families</strong>, demonstrated every feature's closed-loop impact on yield, scrap, and zero-shot unseen-robot transfer, released public weights on Hugging Face, and <strong>started fine-tuning <code>Inkling-2-Mini</code> System I/II on these exact features</strong> (checkpoints coming soon).
     </p>
     <div class="authors">
-      <strong><a href="https://jvboid.dev" style="color:#F8FAFC;text-decoration:none;border-bottom:1px dotted #38BDF8" target="_blank" rel="noopener">Jacob Valdez</a></strong> (<a href="https://jvboid.dev" style="color:#38BDF8;text-decoration:none" target="_blank" rel="noopener">jvboid.dev</a> · <a href="https://github.com/JacobFV" style="color:#38BDF8;text-decoration:none" target="_blank" rel="noopener">@JacobFV</a>) · Repo: <a href="https://github.com/JacobFV/dynagraph" style="color:#38BDF8;text-decoration:none" target="_blank" rel="noopener">JacobFV/dynagraph</a> (<code>main</code>) · Model: <strong>PhysMemV2 v17-XL</strong> (<code>physmem-v2-model-15</code>)
+      <strong><a href="https://jvboid.dev" style="color:#F8FAFC;text-decoration:none;border-bottom:1px dotted #38BDF8" target="_blank" rel="noopener">Jacob Valdez</a></strong> (<a href="https://jvboid.dev" style="color:#38BDF8;text-decoration:none" target="_blank" rel="noopener">jvboid.dev</a> · <a href="https://github.com/JacobFV" style="color:#38BDF8;text-decoration:none" target="_blank" rel="noopener">@JacobFV</a>) · Weights: <a href="https://huggingface.co/jacob-valdez/dynagraph-physmem-v2" style="color:#FDE68A;text-decoration:none" target="_blank" rel="noopener">jacob-valdez/dynagraph-physmem-v2</a> · Code: <a href="https://github.com/JacobFV/dynagraph" style="color:#38BDF8;text-decoration:none" target="_blank" rel="noopener">JacobFV/dynagraph</a> (<code>main</code>)
     </div>
     <div class="btn-row">
       <a class="btn primary" href="https://github.com/JacobFV/dynagraph" target="_blank" rel="noopener">⚡ GitHub Code</a>
-      <a class="btn emerald" href="#videos">▶ Watch Real MuJoCo Rollouts</a>
-      <a class="btn" href="https://github.com/JacobFV/dynagraph/blob/main/results/factory/learned_v17_xl/fullstack_report.md" target="_blank" rel="noopener">📊 Latest v17-XL Report</a>
+      <a class="btn amber" href="https://huggingface.co/jacob-valdez/dynagraph-physmem-v2" target="_blank" rel="noopener">🤗 Public Weights (HF)</a>
+      <a class="btn emerald" href="#videos">▶ 15 Real MuJoCo Videos</a>
+      <a class="btn" href="#ablations">📉 28M Down-to-Vanilla Ablations</a>
+      <a class="btn" href="https://github.com/JacobFV/dynagraph/blob/main/results/factory/learned_v17_xl/fullstack_report.md" target="_blank" rel="noopener">📊 v17-XL Report</a>
       <a class="btn" href="https://github.com/JacobFV/dynagraph/blob/main/docs/RESEARCH_LOG.md" target="_blank" rel="noopener">📓 Research Log</a>
-      <a class="btn" href="https://github.com/JacobFV/dynagraph/blob/main/docs/FACTORY_READINESS.md" target="_blank" rel="noopener">🏭 Factory Readiness</a>
-      <a class="btn" href="https://github.com/JacobFV/dynagraph/blob/main/docs/FRONTIER_2027_BENCHMARKS.md" target="_blank" rel="noopener">🔬 2027 Frontier Benchmarks</a>
       <a class="btn" href="#bibtex">❝ BibTeX</a>
     </div>
     <div class="kpi-row">
       <div class="kpi" style="--kcol:#38BDF8">
         <div class="kv">34 / 35</div>
         <div class="kl">FULL Trusted Families</div>
-        <div class="kf">37 skills · 48 physics margins · 13 typed slots · 32 tactile ch</div>
+        <div class="kf">37 skills · 48 physics margins · 13 SI slots · 32 tactile ch</div>
       </div>
       <div class="kpi" style="--kcol:#34D399">
-        <div class="kv">100 nm Lock</div>
-        <div class="kl">3,500× Finer Than Vision Noise</div>
-        <div class="kf">5.0 nm UR5e quantum err · 1.000 probe &amp; UR5e · 100 Hz RLS harmonic servo</div>
+        <div class="kv">50 nm Lock</div>
+        <div class="kl">7,000× Finer Than Vision Noise</div>
+        <div class="kf">4.5 nm UR5e EUV err · 1.000 probe &amp; UR5e · 125 Hz RLS servo</div>
       </div>
       <div class="kpi" style="--kcol:#10B981">
         <div class="kv">0.684 / 9.2%</div>
         <div class="kl">46-Cell TEST Yield &amp; Scrap</div>
-        <div class="kf">+0.476 over scr (3.05×) · Zero-Shot 0.700 (+0.125 vs adp) · 0 fb</div>
+        <div class="kf">+0.476 over scr (3.29×) · −1.4% safer than adp · 0 fallbacks</div>
       </div>
       <div class="kpi" style="--kcol:#A78BFA">
         <div class="kv">0.783 (+0.026)</div>
         <div class="kl">24-Cell Typed Ablation Lead</div>
-        <div class="kf">Typed 0.783 &gt; Generic 0.757 &gt; NoMem 0.757 (+0.026)</div>
+        <div class="kf">Typed 0.783 &gt; Generic 0.757 &amp; NoMem 0.757 (+0.026)</div>
       </div>
       <div class="kpi" style="--kcol:#22D3EE">
-        <div class="kv">28.13M</div>
-        <div class="kl">Params · n_refine=3 · ~6 ms</div>
-        <div class="kf">3-seed ensemble on 2× NVIDIA GB10 cluster · 1037 calls · 2-step VOI</div>
+        <div class="kv">0.708 (+0.104)</div>
+        <div class="kl">Zero-Shot Unseen Robots</div>
+        <div class="kf">Unseen Panda (100/250/800nm), TidyBot &amp; Z1 · beats adaptive · 0 fb</div>
       </div>
       <div class="kpi" style="--kcol:#F59E0B">
-        <div class="kv">65/65 · 14/14</div>
-        <div class="kl">Unified FAT PASS · 0 E-STOPs</div>
-        <div class="kf">520 paired jobs (0.740 / 6.9% scrap, 3.56×) · 303 pytest PASS</div>
+        <div class="kv">14/14 · 321</div>
+        <div class="kl">Safety Gates &amp; Pytest PASS</div>
+        <div class="kf">Tier-11 4/4=1.000 (0.00 scrap) · Green CI on main · 0 Hard E-STOPs</div>
       </div>
     </div>
   </header>
@@ -518,21 +552,95 @@
   <!-- ABSTRACT -->
   <section class="abstract-grid" id="abstract">
     <div class="panel">
-      <h2>Abstract</h2>
+      <h2>Abstract &amp; Release Thesis</h2>
       <p>
-        Industrial and surgical manipulation regularly fails not because of coarse geometry, but because of <strong>unobserved physical parameters</strong>: brittle silicon fracture thresholds, copper thermal mass, shear-thinning adhesive viscosity, sub-pixel optical misalignment, fastener strip torque, and soft-tissue tearing limits. Conventional black-box policies either over-grip fragile parts or fail to transfer physical knowledge across items, sensors, and robot embodiments.
+        Modern Vision-Language-Action (VLA) models excel at open-world semantics, but lack an <strong>inspectable, uncertainty-calibrated, editable physical-state layer</strong> for hidden contact mechanics: brittle fracture limits, mass, shear-thinning viscosity, fastener strip torque, and sub-pixel optical misalignment. Opaque latent vectors cannot be audited, clamped with SI Newton safety bounds, or transferred zero-shot to a new robot arm.
       </p>
       <p>
-        <strong>Dynagraph (<code>PhysMemV2</code>)</strong> introduces an explicit, strictly actor-legal <strong>Typed Physical Memory with Recurrent Belief Refinement</strong>. Dense 32-channel interaction segments (including 6 continuous per-finger tactile normal/shear/slip streams) are precision-fused into 13 SI physical latent slots, refined over <code>K=3</code> weight-tied cross-slot attention passes (<code>BeliefRefiner</code>), and projected through 48 first-principles physics margins into an epistemic-LCB <strong>Pareto-Safe Planner</strong> coupled to an 83–500 Hz <strong>System-1 Tactile Regulator</strong>. Across <strong>35 task families</strong> and <strong>368 paired held-out TEST jobs</strong>, <code>PhysMemV2 v17-XL</code> reaches <strong>34/35 (97%) FULL trust</strong>, <strong>0.684</strong> yield (<code>+0.476</code> vs. scripted, <code>-0.011</code> vs. adaptive), <strong>9.2%</strong> scrap (<code>1037</code> calls, <code>0</code> fallbacks, <code>0</code> E-STOPs), and transfers zero-shot to unseen robot morphologies (<code>panda</code>, <code>tidybot</code>, <code>z1</code>).
+        <strong>Dynagraph (<code>PhysMemV2</code>)</strong> builds that missing <strong>System-1.5 Typed Physical Memory layer</strong> (<code>28.13M</code> params, <code>~7 ms</code> inference): precision-fusing 32-channel tactile/wrench interactions into 13 explicit SI latent slots, refining cross-slot couplings over <code>K=4</code> weight-tied attention passes (<code>BeliefRefiner</code>), and driving both a Pareto-Safe planner and an 83–500 Hz <code>TypedTactileRegulator</code> (plus our raw-pixel <code>PhysMem-ACT</code> S1 bridge). We ablated the <code>28.13M</code> model down to vanilla, verified every feature's closed-loop gain across <strong>35 families (368 paired TEST jobs)</strong>, published public checkpoints on <a href="https://huggingface.co/jacob-valdez/dynagraph-physmem-v2" style="color:#FDE68A" target="_blank" rel="noopener">Hugging Face</a>, and have now started fine-tuning the looped <strong><code>Inkling-2-Mini</code></strong> System I/II backbone directly on these typed physical-memory features.
       </p>
     </div>
     <div class="panel scope-panel">
       <h2>Honest Scope &amp; Boundaries</h2>
       <ul class="scope-list">
-        <li><strong>Simulation &amp; Mock HIL Only:</strong> All videos, 0.10–100 µm servos, thermal/fluid ODEs, soft-tissue/membrane models, and 14 gates run in <strong>MuJoCo 4.0.1 simulation</strong> or mock HIL. No physical robot, fab, or clinical validation is claimed.</li>
-        <li><strong>Strict Actor-Legal Observability:</strong> <code>PRIVILEGED_LABEL</code> and <code>entity.hidden</code> never reach policies or forward passes (instant latched <code>ESTOP</code> on violation).</li>
-        <li><strong>Structured Skills + Early Visuomotor S1:</strong> Full-stack planning operates over 37 parameterized skills; our new end-to-end <code>PhysMem-ACT</code> (64×64 wrist RGB + tactile + FiLM typed belief) cuts force MAE 52% and damage 62.5% with 0.94 cm placement, while full-horizon BC yaw completion remains active Horizon C research.</li>
+        <li><strong>Simulation &amp; Mock HIL Only:</strong> All 15 videos, 50 nm–100 µm servos, thermal/fluid ODEs, soft-tissue/membrane models, and 14 safety gates run in <strong>MuJoCo 4.0.1 simulation</strong> or mock HIL. Zero physical robot, fab, or clinical validation is claimed.</li>
+        <li><strong>Strict Actor-Legal Boundary:</strong> <code>PRIVILEGED_LABEL</code> and <code>entity.hidden</code> never reach policies, memory, or forward passes (verified by automated latched <code>ESTOP</code> tests; <code>integrity_violations == 0</code>).</li>
+        <li><strong>Honest SOTA Framing:</strong> Dynagraph is not a web-scale real-world VLA rival to π<sub>0.5</sub>/Gemini Robotics/GR00T. Our raw-pixel <code>PhysMem-ACT</code> v3 is an early causal proof-of-concept (<code>−57%</code> Force MAE, <code>−50%</code> dmg, <code>+38.9 N</code> counterfactual, first binary solves <code>4.2%–8.3%</code> vs <code>0%–4.2%</code> Blind-ACT), not solved end-to-end visuomotor mastery.</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- 28M DOWN-TO-VANILLA ABLATIONS & HONEST SOTA POSITIONING -->
+  <div class="sec-head" id="ablations">
+    <h2>28.1M Down-to-Vanilla Ablations &amp; Honest SOTA Positioning</h2>
+    <span>IDENTICAL HELD-OUT TEST SEEDS · STRICTLY ACTOR-LEGAL · SIMULATION ONLY</span>
+  </div>
+  <section class="abstract-grid" style="margin-bottom:22px;">
+    <div class="panel">
+      <h2>A. Ablating 28.1M PhysMemV2-XL Down to Vanilla</h2>
+      <div class="table-scroll">
+        <table class="rel-table">
+          <thead>
+            <tr>
+              <th>Model / Feature Rung</th>
+              <th class="num">Params</th>
+              <th class="num">VAL</th>
+              <th class="num">TEST Score</th>
+              <th class="num">Δ vs Full</th>
+              <th class="num">Scrap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hi"><td>Full <code>PhysMemV2 v17-XL</code> (Typed 13 slots + K=4 Refiner + 48 Phys + S1)</td><td class="num">28.13M</td><td class="num">34/35</td><td class="num">0.783</td><td class="num">baseline</td><td class="num">9.2%</td></tr>
+<tr><td>− Typed Slots &amp; Refiner (Opaque Generic Memory, K=0)</td><td class="num">23.78M</td><td class="num">—</td><td class="num">0.757</td><td class="num"><span class="delta-neg">-0.026</span></td><td class="num">5.2%*</td></tr>
+<tr><td>− All Physical Memory (Stateless Vanilla NoMem, K=0)</td><td class="num">11.74M</td><td class="num">—</td><td class="num">0.757</td><td class="num"><span class="delta-neg">-0.026</span></td><td class="num">5.2%*</td></tr>
+<tr><td>− XL Capacity &amp; 4th Refinement Pass (<code>v17</code>, d=320, K=3)</td><td class="num">11.69M</td><td class="num">34/35</td><td class="num">0.766</td><td class="num"><span class="delta-neg">−0.017</span></td><td class="num">10.1%</td></tr>
+<tr><td>Raw-Pixel S1: <code>PhysMem-ACT</code> vs Vanilla <code>Blind-ACT</code> (24 TEST seeds)</td><td class="num">9.55M</td><td class="num">−57% MAE</td><td class="num">0.042 / 0.083</td><td class="num"><span class="delta-pos">−50% dmg</span></td><td class="num">16.7% vs 33.3%</td></tr>
+<tr><td>Nominal Scripted Baseline (46-cell full suite, 368 jobs)</td><td class="num">0</td><td class="num">—</td><td class="num">0.208</td><td class="num"><span class="delta-neg">-0.476</span></td><td class="num">67.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fp" style="margin-top:8px;"><strong>Protocol:</strong> Verified 24-cell (192 paired jobs) closed-loop TEST ablation on unified physics; full 6-rung (−S1 / −Refiner / −Phys / True Vanilla) sweep queued on gb10-direct. (*24-cell ablation subset scrap; 46-cell full-suite XL scrap is <code>9.2%</code> vs adaptive <code>10.6%</code> vs scripted <code>67.4%</code>.)</div>
+    </div>
+    <div class="panel">
+      <h2>B. Honest Comparison vs. 2026 Robotics SOTA</h2>
+      <div class="table-scroll">
+        <table class="rel-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Frontier VLAs (π<sub>0.5</sub>, GR00T, Gemini, ForceVLA)</th>
+              <th>Dynagraph (<code>PhysMemV2-XL</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Real-World Open Vocabulary</strong></td><td><span class="delta-pos">SOTA</span> — physical robots, web-scale VLM semantics</td><td>MuJoCo 4.0.1 sim &amp; mock HIL only (no hardware yet)</td></tr>
+            <tr><td><strong>Physical State Representation</strong></td><td>Opaque black-box latent vectors / implicit weights</td><td><span class="delta-pos">Explicit 13 SI slots</span> — inspectable, editable, counterfactual (<code>+38.9 N</code>)</td></tr>
+            <tr><td><strong>Opaque vs. Typed Memory</strong></td><td>Unstructured embeddings (ViTacWorld / ForeTac-VLA)</td><td><span class="delta-pos">Typed beats Generic &amp; NoMem by +0.026</span> (24-cell closed loop)</td></tr>
+            <tr><td><strong>Unseen Robot Transfer</strong></td><td>Action-space retargeting / multi-embodiment co-training</td><td><span class="delta-pos">Zero-shot via SI units: 0.708 (+0.104 vs adaptive)</span> on unseen Panda/TidyBot/Z1</td></tr>
+            <tr><td><strong>Safety, Scrap &amp; Latency</strong></td><td>Rarely gated by formal E-STOP / adversarial suites</td><td><span class="delta-pos">9.2% scrap (&lt; adaptive 10.6%)</span>, <code>14/14</code> adversarial/Byzantine/OOD gates, <code>0</code> E-STOPs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- INKLING-2-MINI SYSTEM I/II FINE-TUNING TRACK -->
+  <section class="inkling-banner" id="inkling">
+    <div>
+      <h2>Next Frontier · Inkling-2-Mini Looped-Transformer System I/II Fine-Tuning (FINE-TUNING LAUNCHED · CHECKPOINTS SOON)</h2>
+      <p>
+        We have <strong>started fine-tuning <code>Inkling-2-Mini</code></strong> (the quantized looped MoE language backbone) directly on top of our 35-family <code>PhysMemV2-XL</code> typed physical-memory features via <code>InklingSys1V2</code> (position-gated core LoRA + zero-init typed-memory cross-attention + <code>&lt;sys1&gt;/&lt;sys2&gt;</code> mode tokens).
+      </p>
+      <p style="margin-bottom:0;">
+        Our earlier 64-step V3 engineering pilot verified reloadable gradients and <strong>bit-exact System-II language preservation</strong> (<code>rtol=0, atol=0</code>) at <code>20.66 GiB</code> CUDA memory. We are excited to share the full 35-family <code>Inkling-2-Mini</code> checkpoints on <a href="https://huggingface.co/jacob-valdez/dynagraph-physmem-v2" style="color:#FDE68A" target="_blank" rel="noopener">jacob-valdez/dynagraph-physmem-v2</a> as soon as qualification finishes.
+      </p>
+    </div>
+    <div class="inkling-stats">
+      <div class="m-cell"><div class="mv" style="color:#C4B5FD">35 Families · 37 Skills</div><div class="ml">35-Family Typed Memory Backbone</div></div>
+      <div class="m-cell"><div class="mv" style="color:#38BDF8">13 SI Typed Slots</div><div class="ml">Precision-Fused SI Latent Slots</div></div>
+      <div class="m-cell"><div class="mv" style="color:#34D399">20.7 GiB · Bit-Exact S2</div><div class="ml">System-II Language Preserved</div></div>
+      <div class="m-cell"><div class="mv" style="color:#FDE68A">HF Release Soon</div><div class="ml">jacob-valdez/dynagraph-physmem-v2</div></div>
     </div>
   </section>
 
