@@ -90,3 +90,62 @@ def test_packed_nvfp4_matches_reference_dequant():
     a = pw.dequant(sel, use_triton=True)
     b = pw.dequant(sel, use_triton=False)
     assert torch.equal(a, b)
+
+
+def test_parse_operator_physics_edit():
+    from physmem.models.sys12 import parse_operator_physics_edit
+    ed = parse_operator_physics_edit("Borosilicate wafer cartridge: max force 1.5 N, mass 250 g, friction 0.22.")
+    assert abs(ed["crush"] - 1.5) < 1e-6
+    assert abs(ed["mass"] - 0.25) < 1e-6
+    assert abs(ed["friction"] - 0.22) < 1e-6
+
+
+@pytest.mark.parametrize("variant,phys", [("typed", True), ("generic", True), ("nomem", False)])
+def test_inkling_multi_arm_end_to_end_from_scratch(variant, phys):
+    from physmem.models.sys12 import InklingSys1V2, sys1_loss
+    from physmem.models.v2 import spec as S
+    from physmem.models.v2.model import V2Batch, V2Labels
+
+    tm = tiny_text_model()
+    core = _core(tm, passes=2)
+    model = InklingSys1V2(base=None, core=core, d=32, variant=variant, phys=phys, train_memory=True, device="cuda")
+
+    B, N, K = 2, 3, 2
+    b = V2Batch(
+        ent=torch.randn(B, N, S.ENT_DIM, device="cuda"),
+        ent_mask=torch.ones(B, N, dtype=torch.bool, device="cuda"),
+        target=torch.zeros(B, dtype=torch.long, device="cuda"),
+        emb=torch.randn(B, S.EMB_DIM, device="cuda"),
+        seg=torch.randn(B, K, S.SEG_T, S.N_CH, device="cuda"),
+        seg_call=torch.zeros(B, K, S.CALLN_DIM, device="cuda"),
+        seg_an=torch.randn(B, K, S.N_AN, device="cuda"),
+        seg_age=torch.zeros(B, K, device="cuda"),
+        seg_mask=torch.ones(B, K, dtype=torch.bool, device="cuda"),
+        seg_on_target=torch.ones(B, K, dtype=torch.bool, device="cuda"),
+        call=torch.zeros(B, S.CALLN_DIM, device="cuda"),
+    )
+    b.call[:, 3] = 1.0
+    lab = V2Labels(
+        z=torch.randn(B, S.N_LATENT, device="cuda"),
+        z_mask=torch.ones(B, S.N_LATENT, dtype=torch.bool, device="cuda"),
+        cont=torch.randn(B, S.N_CONT, device="cuda"),
+        cont_mask=torch.ones(B, S.N_CONT, dtype=torch.bool, device="cuda"),
+        events=torch.zeros(B, S.N_EVENTS, dtype=torch.bool, device="cuda"),
+        events_mask=torch.ones(B, S.N_EVENTS, dtype=torch.bool, device="cuda"),
+        effort=torch.zeros(B, device="cuda"),
+        family=torch.zeros(B, dtype=torch.long, device="cuda"),
+        k=torch.full((B,), K, dtype=torch.long, device="cuda"),
+    )
+    loss, logs = sys1_loss(model, b, lab, family="pcb_ffc_zif")
+    assert torch.isfinite(loss), f"non-finite loss for {variant}: {logs}"
+    loss.backward()
+    core.disarm()
+
+    if variant == "typed":
+        with torch.no_grad():
+            mu_lo = torch.full((B, S.N_LATENT), -2.5, device="cuda")
+            mu_hi = torch.full((B, S.N_LATENT), 2.5, device="cuda")
+            lv = torch.full((B, S.N_LATENT), -8.0, device="cuda")
+            o1 = model(b, z_override=(mu_lo, lv), family="pcb_ffc_zif")
+            o2 = model(b, z_override=(mu_hi, lv), family="pcb_ffc_zif")
+            assert not torch.allclose(o1["ev_logits"], o2["ev_logits"]), "typed slot override must steer output"

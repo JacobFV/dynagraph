@@ -53,6 +53,7 @@ FAMILY_TEXT = {
     "tool_return": "return the tool to its holder",
     "peg_insert": "insert the peg into the hole",
     "small_peg_insert": "insert the small peg into the tight hole",
+    "tight_insert": "insert the tight-clearance peg into the bore without jamming",
     "connector_insert": "plug the connector into its socket",
     "twist_lock": "insert and twist the part to lock it",
     "kitting_pocket": "place each part into its kitting pocket",
@@ -60,6 +61,32 @@ FAMILY_TEXT = {
     "shelf_restock": "put the items onto the shelf",
     "small_parts_pick": "pick the small parts and place them in the tray",
     "bulk_sweep": "sweep the bulk material into the target area",
+    "pcb_ffc_zif": "seat the flexible FFC ribbon into the PCB connector and close the ZIF latch",
+    "handheld_tweezer_smd": "grasp the miniature SMD component with tweezers and place it on the PCB pads",
+    "handheld_driver_screw": "drive the fastener to seating depth without stripping the threads",
+    "bimanual_cable_cinch": "route and cinch the cable tie bimanually to the target tension without crushing the harness",
+    "dual_arm_handoff_fault": "hand off the fragile workpiece between both hands under sensor disturbance without dropping or crushing it",
+    "surgical_tissue_suture": "retract the compliant tissue and pass the suture needle below tissue tear limits",
+    "smt_micro_solder": "align and reflow the 100 micron SMT component without bridging neighboring leads or cracking the pad",
+    "wafer_die_bond": "align and bond the fragile silicon die onto the wafer substrate below fracture force",
+    "micro_wire_harness": "mate the micro wire-harness plug into its header without bending the pins",
+    "hrc_shared_assembly": "assemble the part safely in a shared human-robot workspace under contact force limits",
+    "micro_optical_align": "actively align the optical fiber to 50 micron precision without fracturing the ferrule",
+    "nano_piezo_align": "align the MEMS stage to 25 micron precision under thermal drift and brittle contact limits",
+    "sub10um_thermal_shock": "lock the optical stage below 10 microns during thermal shock without damaging the optics",
+    "deformable_suture_tension": "tension the deformable suture bimanually within atraumatic tissue limits",
+    "sub5um_wafer_probe_card": "land the wafer probe card within 5 microns without overdriving the brittle probe needles",
+    "bimanual_pcb_rework": "reflow the solder joint with the right hand and extract the QFP chip with the left without peeling pads",
+    "viscous_micro_dispense": "dispense the shear-thinning adhesive bead accurately without overflowing or crashing the nozzle",
+    "sub2um_piezo_flexure": "position the piezo-flexure nanopositioner within 2 microns while respecting flexure fracture limits",
+    "sub1um_optical_litho": "align the optical lithography wafer stage within 800 nanometers under floor vibration",
+    "g1_floating_loco_manip": "maintain dynamic standing balance under torso impulse while holding the fragile payload",
+    "sub250nm_atomic_afm": "engage the atomic-force cantilever within 250 nanometers without snapping the silicon tip",
+    "bimanual_membrane_drape": "tension and drape the thin elastomer membrane bimanually without tearing it",
+    "sub100nm_quantum_interfero": "lock the quantum optical cavity within 100 nanometers under seismic vibration and fragile cavity limits",
+    "dual_arm_handover_assembly": "probe fragility with the right hand, hand off the optical cartridge to the left hand, and dock compliantly",
+    "sub50nm_euv_nanostage": "lock the EUV wafer nanostage within 50 nanometers while protecting the ultra-fragile pellicle",
+    "mobile_base_station_handover": "probe the canister at station A, traverse the mobile base to station B, and dock compliantly",
 }
 
 
@@ -319,31 +346,105 @@ class CompactSys1Core(nn.Module):
         return self.out(torch.cat([h[:, 0], hm], -1))
 
 
+_OP_EDIT_PATTERNS = {
+    "crush": re.compile(r"(?:crush|fragil\w*|force\s*(?:limit|cap|ceil\w*)|max\s*force)\s*(?:[:=]|is|of|at|to)?\s*([0-9]+(?:\.[0-9]+)?)\s*n\b", re.I),
+    "mass": re.compile(r"(?:mass|weight|weighs)\s*(?:[:=]|is|of|at|to)?\s*([0-9]+(?:\.[0-9]+)?)\s*(kg|g)\b", re.I),
+    "friction": re.compile(r"(?:sliding\s*)?friction\s*(?:[:=]|is|of|at|to)?\s*([0-9]+(?:\.[0-9]+)?)", re.I),
+    "grip_friction": re.compile(r"grip\s*friction\s*(?:[:=]|is|of|at|to)?\s*([0-9]+(?:\.[0-9]+)?)", re.I),
+    "stiffness": re.compile(r"stiffness\s*(?:[:=]|is|of|at|to)?\s*([0-9]+(?:\.[0-9]+)?)\s*(?:n/m)?", re.I),
+    "torque_limit": re.compile(r"torque\s*(?:limit|cap|max)?\s*(?:[:=]|is|of|at|to)?\s*([0-9]+(?:\.[0-9]+)?)\s*(?:n\*?m)?", re.I),
+}
+
+
+def parse_operator_physics_edit(text: str) -> dict[str, float]:
+    """Parse actor-legal System-II operator language into SI physical-slot edits {latent_name: si_value}.
+
+    Example: 'This optical cartridge is borosilicate glass; force cap is 1.5 N and mass is 250 g.'
+             -> {'crush': 1.5, 'mass': 0.25}
+    """
+    edits: dict[str, float] = {}
+    if not text:
+        return edits
+    for name, pat in _OP_EDIT_PATTERNS.items():
+        m = pat.search(text)
+        if not m:
+            continue
+        val = float(m.group(1))
+        if name == "mass" and m.lastindex and m.lastindex >= 2 and m.group(2).lower() == "g":
+            val *= 1e-3
+        if val > 0:
+            edits[name] = val
+    return edits
+
+
 # ------------------------------------------------------------------------------------------- full System I model
 class InklingSys1V2(PhysMemV2):
-    """MODEL-V2-compatible typed world model whose context comes from System I (Inkling core or compact control).
+    """MODEL-V2-compatible world model whose context comes from System I (Inkling looped core or compact control).
 
-    Memory front end (scene entity MLP + slot pool + embodiment MLP, segment sysID, prior, fusion) = frozen copy of a
-    trained MODEL-V2 typed checkpoint. Trainable: memory-token adapters, the System I core adapters (or the compact
-    transformer) and a freshly initialised outcome head."""
+    Supports all 3 controlled memory arms inside Inkling-2-Mini:
+      - variant='typed'  : explicit 13 typed SI physical slots (z_mu, z_logvar, seg_count) cross-attended by Inkling
+      - variant='generic': unstructured opaque pooled memory vector cross-attended by Inkling (no SI slots)
+      - variant='nomem'  : stateless vanilla Inkling (scene tokens only, no physical memory)
 
-    def __init__(self, base: PhysMemV2, core: nn.Module, d=None):
-        d = int(d if d is not None else getattr(base, "d", 128))
-        n_refine = int(getattr(base, "n_refine", 0))
-        super().__init__("typed", d=d, phys=base.phys, n_skills=base.n_skills, n_refine=n_refine)
-        sd = base.state_dict()
-        self.load_state_dict(sd)                       # memory + scalers (+ head weights, re-initialised below)
-        dev = next(base.parameters()).device
+    Can either wrap a pretrained `base` PhysMemV2 front-end (frozen or unfrozen via `train_memory=True`) OR train
+    100% end-to-end from scratch (`base=None`, `train_memory=True`) with zero dependency on any standalone model."""
+
+    def __init__(
+        self,
+        base: Optional[PhysMemV2] = None,
+        core: Optional[nn.Module] = None,
+        d: Optional[int] = None,
+        *,
+        variant: Optional[str] = None,
+        phys: Optional[bool] = None,
+        n_skills: Optional[int] = None,
+        n_refine: Optional[int] = None,
+        train_memory: bool = False,
+        device: Optional[torch.device | str] = None,
+    ):
+        assert core is not None, "InklingSys1V2 requires a System I core (Sys1Core or CompactSys1Core)"
+        if base is not None:
+            d = int(d if d is not None else getattr(base, "d", base.scene.ent[0].out_features))
+            variant = str(variant if variant is not None else base.variant)
+            phys = bool(base.phys if phys is None else phys)
+            n_skills = int(base.n_skills if n_skills is None else n_skills)
+            n_refine = int(getattr(base, "n_refine", 0) if n_refine is None else n_refine)
+            dev = next(base.parameters()).device if device is None else torch.device(device)
+        else:
+            d = int(d if d is not None else getattr(core, "d", 256))
+            variant = str(variant or "typed")
+            phys = bool(True if phys is None else phys)
+            n_skills = int(n_skills or len(S.SKILLS))
+            n_refine = int(0 if n_refine is None else n_refine)
+            dev = torch.device(device) if device is not None else getattr(core, "dev", torch.device("cpu"))
+            train_memory = True
+
+        super().__init__(variant, d=d, phys=phys, n_skills=n_skills, n_refine=n_refine)
+        self.d = d
+        self.train_memory = bool(train_memory)
         self.to(dev)
-        fresh = PhysMemV2("typed", d=d, phys=base.phys, n_skills=base.n_skills, n_refine=n_refine).to(dev)
-        self.head.load_state_dict(fresh.head.state_dict())   # head trained from scratch in every arm
-        del fresh
+        if base is not None and base.variant == variant and base.phys == phys and int(getattr(base, "n_refine", 0)) == n_refine:
+            self.load_state_dict(base.state_dict())
+            fresh = PhysMemV2(variant, d=d, phys=phys, n_skills=n_skills, n_refine=n_refine).to(dev)
+            self.head.load_state_dict(fresh.head.state_dict())   # head trained from scratch in every arm
+            del fresh
+        elif base is not None:
+            # Transfer fitted scalers even when switching variant/phys/n_refine (e.g., generic/nomem ablations)
+            for buf in ("cont_mean", "cont_std", "eff_mean", "eff_std", "ev_supervised", "z_var_scale", "call_mean", "call_std"):
+                if hasattr(base, buf):
+                    getattr(self, buf).copy_(getattr(base, buf).to(dev))
+            self.train_memory = True
+
         self.scene.tf = None                           # MODEL-V2's context transformer is replaced by System I
         self.scene.out = None
         for n, p in self.named_parameters():
-            p.requires_grad_(n.startswith("head."))
+            if self.train_memory:
+                p.requires_grad_(True)
+            else:
+                p.requires_grad_(n.startswith("head."))
         self.type_emb = nn.Parameter(torch.randn(L, d, device=dev) * 0.1)
         self.typed_tok = mlp(3, d, d).to(dev)
+        self.generic_tok = mlp(d, d, d).to(dev) if variant == "generic" else None
         self.core = core
         self.family = "bin_clearing"     # System II context of the current call (set by the router / trainer)
         self.passes_override = None
@@ -359,18 +460,40 @@ class InklingSys1V2(PhysMemV2):
         return torch.cat([tgt[:, None], sc.emb(emb)[:, None], slots], 1), tgt
 
     def memory_tokens(self, scene_tok, mem, seg_count):
-        zt = torch.stack([mem["z_mu"], mem["z_logvar"], seg_count[:, None].expand(-1, L)], -1)   # (B,L,3)
-        typed = self.typed_tok(zt) + self.type_emb[None]
-        toks = torch.cat([scene_tok, typed], 1)
+        if self.variant == "typed":
+            zt = torch.stack([mem["z_mu"], mem["z_logvar"], seg_count[:, None].expand(-1, L)], -1)   # (B,L,3)
+            typed = self.typed_tok(zt) + self.type_emb[None]
+            toks = torch.cat([scene_tok, typed], 1)
+        elif self.variant == "generic":
+            g = self.generic_tok(mem["mem"])[:, None, :]
+            toks = torch.cat([scene_tok, g], 1)
+        else:
+            toks = scene_tok
         return toks, torch.ones(toks.shape[:2], dtype=torch.bool, device=toks.device)
 
-    def system1(self, b, act=None, family=None, passes=None):
+    def _apply_slot_override(self, mem: dict, z_override=None, z_mask_override=None) -> dict:
+        if z_override is None:
+            return mem
+        assert self.variant == "typed", "Physical-slot causal interventions require variant='typed'"
+        mu, lv = z_override
+        if z_mask_override is not None:
+            mu = torch.where(z_mask_override, mu, mem["z_mu"])
+            lv = torch.where(z_mask_override, lv, mem["z_logvar"])
+        return dict(mem, z_mu=mu, z_logvar=lv, zin=self.slot_input(mu, lv))
+
+    def system1(self, b, act=None, family=None, passes=None, z_override=None, z_mask_override=None):
         """b normalized V2Batch -> (ctx (B,d), mem dict, tgt). act: (B, n_skill) skill one-hot of the System II
         choice (default: the skill columns of b.call)."""
-        with torch.no_grad():
+        if self.train_memory and torch.is_grad_enabled():
             scene_tok, tgt = self.scene_tokens(b.ent, b.ent_mask, b.target, b.emb)
             mem = PhysMemV2.memory(self, b, tgt)
             n = torch.log1p((b.seg_mask & b.seg_on_target).float().sum(1))
+        else:
+            with torch.no_grad():
+                scene_tok, tgt = self.scene_tokens(b.ent, b.ent_mask, b.target, b.emb)
+                mem = PhysMemV2.memory(self, b, tgt)
+                n = torch.log1p((b.seg_mask & b.seg_on_target).float().sum(1))
+        mem = self._apply_slot_override(mem, z_override=z_override, z_mask_override=z_mask_override)
         toks, tmask = self.memory_tokens(scene_tok, mem, n)
         if act is None:
             act = b.call[:, :self.n_skills]
@@ -380,24 +503,53 @@ class InklingSys1V2(PhysMemV2):
 
     def forward(self, b, z_override=None, z_mask_override=None, return_mem=False, family=None):
         b = self.norm_batch(b)
-        if z_override is not None:
-            raise NotImplementedError("interventions: override mem then call head_eval (see sys12_train.interv)")
-        ctx, mem, _ = self.system1(b, family=family)
+        ctx, mem, _ = self.system1(b, family=family, z_override=z_override, z_mask_override=z_mask_override)
         o = self.head_eval(ctx, b.call_raw, mem["zin"], b.emb, b.ent, b.ent_mask)
         o["ctx"], o["mem"] = ctx, mem
         return o
 
 
-def sys1_loss(model: InklingSys1V2, b, lab, family, tf_prob=0.5):
-    """MODEL-V2 head losses (same as v2_loss without the sysID terms: the memory is frozen)."""
+def sys1_loss(model: InklingSys1V2, b, lab, family, tf_prob=0.5, w_sysid=1.0, w_info=0.1):
+    """Joint System-I loss supporting frozen-memory OR end-to-end unfrozen training across typed/generic/nomem arms."""
     b = model.norm_batch(b)
     ctx, mem, _ = model.system1(b, family=family)
-    z_mu, z_lv = mem["z_mu"].detach(), mem["z_logvar"].detach()
-    B = z_mu.shape[0]
-    zm = lab.z_mask
-    tf = (torch.rand(B, 1, device=z_mu.device) < tf_prob) & zm
-    z_s = z_mu + torch.exp(0.5 * z_lv) * torch.randn_like(z_mu)
-    zin = model.slot_input(torch.where(tf, lab.z, z_s), torch.full_like(z_lv, TF_LOGVAR))
+    loss = 0.0
+    logs: dict[str, float] = {}
+    if model.variant == "typed":
+        zm = lab.z_mask
+        if model.train_memory:
+            seg_m = (b.seg_mask & b.seg_on_target)[..., None] & zm[:, None]
+            l_seg = gauss_nll(mem["seg_mu"], mem["seg_logvar"], lab.z[:, None].expand_as(mem["seg_mu"]), seg_m)
+            if "refine_passes" in mem:
+                passes = mem["refine_passes"]
+                l_post = sum(gauss_nll(pmu, plv, lab.z, zm) for pmu, plv in passes) / len(passes)
+            else:
+                l_post = gauss_nll(mem["z_mu"], mem["z_logvar"], lab.z, zm)
+            l_prior = gauss_nll(mem["prior_mu"], mem["prior_logvar"], lab.z, zm)
+            loss = loss + w_sysid * (l_seg + l_post + 0.5 * l_prior)
+            logs.update(l_seg=float(l_seg.detach()), l_post=float(l_post.detach()), l_prior=float(l_prior.detach()))
+            if model.info is not None and w_info > 0:
+                hm = b.seg_mask & b.seg_on_target
+                if hm.any():
+                    pred = model.info(torch.cat([ctx.detach()[:, None].expand(-1, b.seg_call.shape[1], -1), b.seg_call], -1))
+                    l_info = (((pred - mem["seg_logvar"].detach()) ** 2) * (hm[..., None] & zm[:, None])).sum() / (
+                        (hm[..., None] & zm[:, None]).sum().clamp(min=1)
+                    )
+                    loss = loss + w_info * l_info
+                    logs["l_info"] = float(l_info.detach())
+        z_mu, z_lv = mem["z_mu"], mem["z_logvar"]
+        if model.train_memory and getattr(model, "n_refine", 0) > 0:
+            z_mu = 0.15 * z_mu + 0.85 * z_mu.detach()
+            z_lv = 0.15 * z_lv + 0.85 * z_lv.detach()
+        else:
+            z_mu, z_lv = z_mu.detach(), z_lv.detach()
+        B = z_mu.shape[0]
+        tf = (torch.rand(B, 1, device=z_mu.device) < tf_prob) & zm
+        z_s = z_mu + torch.exp(0.5 * z_lv) * torch.randn_like(z_mu)
+        zin = model.slot_input(torch.where(tf, lab.z, z_s), torch.full_like(z_lv, TF_LOGVAR))
+    else:
+        zin = mem["zin"]
+
     o = model.head_eval(ctx, b.call_raw, zin, b.emb, b.ent, b.ent_mask)
     yc = (lab.cont - model.cont_mean) / model.cont_std
     l_cont = gauss_nll(o["cont_mu"], o["cont_logvar"], yc, lab.cont_mask)
@@ -406,27 +558,41 @@ def sys1_loss(model: InklingSys1V2, b, lab, family, tf_prob=0.5):
         em.sum().clamp(min=1)
     ye = (lab.effort - model.eff_mean) / model.eff_std
     l_eff = gauss_nll(o["eff_mu"], o["eff_logvar"], ye, torch.ones_like(ye, dtype=torch.bool))
-    loss = l_cont + l_ev + 0.5 * l_eff
-    logs = dict(l_cont=float(l_cont), l_ev=float(l_ev), l_eff=float(l_eff))
+    loss = loss + l_cont + l_ev + 0.5 * l_eff
+    logs.update(l_cont=float(l_cont.detach()), l_ev=float(l_ev.detach()), l_eff=float(l_eff.detach()))
     if "ev_res" in o:
         l_res = 0.01 * ((o["ev_res"] ** 2).mean() + (o["cont_res"] ** 2).mean())
         loss = loss + l_res
-    logs["loss"] = float(loss)
+        logs["l_res"] = float(l_res.detach())
+    logs["loss"] = float(loss.detach())
     return loss, logs
 
 
 # ------------------------------------------------------------------------------------------- planner plumbing
 def sys1_planner(model: InklingSys1V2, cfg=None):
-    """a MODEL-V2 CEMPlanner whose _prepare runs System I once per (decision, query) and caches the context."""
+    """a MODEL-V2 CEMPlanner whose _prepare runs System I once per (decision, query) and caches the context.
+
+    Supports all 3 variants ('typed', 'generic', 'nomem') and explicit System-II language-to-slot overrides
+    via `planner.set_slot_override(si_edits)`."""
     from physmem.planner import CEMPlanner, PlannerConfig
     from physmem.models.v2.tensorize import single_batch
 
     class Sys1Planner(CEMPlanner):
+        def __init__(self, m, mode, pcfg):
+            super().__init__(m, mode, pcfg)
+            self._slot_overrides: dict[str, float] = {}
+
+        def set_slot_override(self, si_edits: Optional[dict[str, float]] = None):
+            """Override named physical SI slots (System II -> System I causal steering)."""
+            self._slot_overrides = dict(si_edits or {})
+            self._cache = None
+
         def _prepare(self, history, frame, emb, query_target=None):
             m = self.model
             import numpy as np
+            ov_key = tuple(sorted(self._slot_overrides.items()))
             key = (len(history), id(history[-1]) if history else None, query_target, getattr(self, "skill", "pick"),
-                   id(frame))
+                   id(frame), ov_key)
             c = getattr(self, "_cache", None)
             if c is not None and c[0] == key:          # System1Head.readout re-asks the same memory: reuse it
                 self._scene = c[2]
@@ -436,14 +602,30 @@ def sys1_planner(model: InklingSys1V2, cfg=None):
                                  query_target=query_target)
                 b = m.norm_batch(b)
                 act = torch.zeros(1, m.n_skills, device=self.dev)
-                act[0, S.SKILLS.index(getattr(self, "skill", "pick"))] = 1.0
-                ctx, mem, _ = m.system1(b, act=act)
+                sk_name = getattr(self, "skill", "pick")
+                if sk_name in S.SKILLS:
+                    act[0, S.SKILLS.index(sk_name)] = 1.0
+                z_ov = None
+                z_mask_ov = None
+                if self._slot_overrides and m.variant == "typed":
+                    mu = torch.zeros(1, L, device=self.dev)
+                    lv = torch.full((1, L), TF_LOGVAR, device=self.dev)
+                    mask = torch.zeros(1, L, dtype=torch.bool, device=self.dev)
+                    for name, si_val in self._slot_overrides.items():
+                        if name in S.LATENT_INDEX:
+                            idx = S.LATENT_INDEX[name]
+                            mu[0, idx] = float(S.latent_to_z(name, si_val))
+                            mask[0, idx] = True
+                    if mask.any():
+                        z_ov = (mu, lv)
+                        z_mask_ov = mask
+                ctx, mem, _ = m.system1(b, act=act, z_override=z_ov, z_mask_override=z_mask_ov)
             self._scene = (b.emb, b.ent, b.ent_mask)
             self.n_sys1_calls = getattr(self, "n_sys1_calls", 0) + 1
             self._cache = (key, (ctx, mem), self._scene)
             return ctx, mem
 
-    return Sys1Planner(model, "typed", cfg or PlannerConfig(n_z=16, voi=False))
+    return Sys1Planner(model, model.variant, cfg or PlannerConfig(n_z=16, voi=False))
 
 
 # ------------------------------------------------------------------------------------------- System II router
